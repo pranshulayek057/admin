@@ -1,4 +1,4 @@
-# Pranshu Layek Admin v1.5.1
+# Pranshu Layek Admin v1.6.0
 
 Control center for Label Cropper: approve devices, plans, work reports, notifications and messages. Works on phone and PC with the same live data.
 
@@ -11,6 +11,7 @@ First time: tap **First time? Set up admin**, choose a 6-digit PIN and write dow
 - Approve, reject, revoke or remove every new phone and PC. Phones linked by an approved PC's QR start at once and show in the list.
 - Plans with weekly, monthly, yearly, day-wise, custom or lifetime validity, plus hold, resume and cancel.
 - Work reports (hours, labels, boxes, parcels) as PDF or Excel, notifications, optional messages to devices, and 19 themes.
+- App lock: a 4-digit PIN on each device, asked when Admin opens and after it has been in the background for the chosen time.
 
 ## Privacy
 

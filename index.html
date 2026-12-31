@@ -334,11 +334,11 @@ button{cursor:pointer}
 </div>
 <script>
 /* Pranshu Layek Admin: control center for Label Cropper. (c) Pranshu Layek. All rights reserved. */
-const VER = '1.5.1';
+const VER = '1.6.0';
 const CFG = {"apiKey":"AIzaSyDENrjcJw-ndnfqeDxwb-HCXDa_jvRG3p8","authDomain":"cv-label-admin.firebaseapp.com","projectId":"cv-label-admin","storageBucket":"cv-label-admin.firebasestorage.app","messagingSenderId":"846315656811","appId":"1:846315656811:web:d49094424cde26f201832e"};
 const FB = 'https://www.gstatic.com/firebasejs/11.0.2/';
 const DAY = 864e5;
-const WHATS_NEW = ['&#9878;&#65039; <b>Legal information</b> in Settings: licence, open-source licences and privacy.', '&#129529; <b>Plans shows only businesses that still have devices.</b> Businesses with no device left are hidden.', '&#127912; <b>14 new themes:</b> 6 elegant and 8 bright, colourful ones. Pick one from the theme button at the top.', '&#128202; <b>Tap any number</b> (Total devices, Approved, Online now, Pending, Work today, Plans ending) to see the full list.', '&#9208;&#65039; <b>Hold, resume or cancel a plan</b> in Plans. When you resume, the paused days are added back.', '&#128317; New dropdowns that match your theme, with search for long lists.', '&#127760; Admin is in standard English, and every new device needs your approval.'];
+const WHATS_NEW = ['&#128274; <b>App lock:</b> a 4-digit PIN on each device, asked each time Admin opens. Set it up or change it in Settings.', '&#9878;&#65039; <b>Legal information</b> in Settings: licence, open-source licences and privacy.', '&#129529; <b>Plans shows only businesses that still have devices.</b> Businesses with no device left are hidden.', '&#127912; <b>14 new themes:</b> 6 elegant and 8 bright, colourful ones. Pick one from the theme button at the top.', '&#128202; <b>Tap any number</b> (Total devices, Approved, Online now, Pending, Work today, Plans ending) to see the full list.', '&#9208;&#65039; <b>Hold, resume or cancel a plan</b> in Plans. When you resume, the paused days are added back.', '&#128317; New dropdowns that match your theme, with search for long lists.', '&#127760; Admin is in standard English, and every new device needs your approval.'];
 const IC = { home: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z', inbox: 'M4 4h16v12h-5l-2 3h-2l-2-3H4zM4 13h5l1 2h4l1-2h5', devices: 'M3 5h13v10H3zM7 19h5M19 8h2v11h-4V8z', plan: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5', chart: 'M4 20V10M10 20V4M16 20v-7M22 20H2', msg: 'M4 5h16v11H9l-5 4z', set: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2', check: 'M5 12l4 4 10-10', dl: 'M12 4v11M7 10l5 5 5-5M5 20h14', qr: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2z', bell: 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4', srch: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5', lock: 'M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3', x: 'M6 6l12 12M18 6L6 18', back: 'M15 6l-6 6 6 6' };
 const THEMES = [
   ['saffron', 'Saffron', '#14171C', '#E05A0B', 'light', 'Classic'], ['royal', 'Royal Blue', '#0E1B3D', '#2F5BEA', 'light', 'Classic'], ['emerald', 'Emerald', '#0B2620', '#0B8457', 'light', 'Classic'], ['light', 'Clean Light', '#FFFFFF', '#1F2937', 'light', 'Classic'], ['dark', 'Dark', '#0A0C0F', '#FF7A2F', 'dark', 'Classic'],
@@ -363,6 +363,10 @@ const slug = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[^a
 const ls = { get(k, d) { try { const v = localStorage.getItem('cvadm.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('cvadm.' + k, JSON.stringify(v)); } catch (e) { /* ignore */ } } };
 async function sha(s) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return Array.from(new Uint8Array(b)).map((x) => x.toString(16).padStart(2, '0')).join(''); }
 const pinHash = (p) => sha('cvadm1|' + p);
+/* app lock: a 4-digit PIN kept only on this device, as a salted hash */
+const alHash = (salt, p) => sha('cval1|' + salt + '|' + p);
+const alGet = () => ls.get('al', null);
+function alLock() { if (S.pop) closePop(); closeDrawer(); S.menu = ''; L.pin = ''; L.after = ''; lockScreen('al', { admin: true }); }
 const recHash = (c) => sha('cvrec1|' + String(c).toUpperCase().replace(/[^A-Z0-9]/g, ''));
 function recCode() { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', u = crypto.getRandomValues(new Uint8Array(12)); let s = ''; u.forEach((x, i) => { s += A[x % A.length] + (i === 3 || i === 7 ? '-' : ''); }); return s; }
 function devLabel() { const u = navigator.userAgent || ''; return /Android|iPhone|iPad|Mobile/i.test(u) ? 'Admin phone' : 'Admin PC'; }
@@ -408,6 +412,9 @@ async function boot() {
   if (!CFG) { lockScreen('nocfg'); return; }
   try { await fbInit(); } catch (e) { console.error(e); lockScreen('neterr'); return; }
   const admin = await isAdmin();
+  const A = alGet();
+  if (admin && A && A.on) { lockScreen('al', { admin }); return; }
+  if (admin && !A && !ls.get('alAsk', 0) && Date.now() - ls.get('un', 0) < 30 * 60000) { L.alSkip = true; lockScreen('alnew1', { admin }); return; }
   if (admin && Date.now() - ls.get('un', 0) < 30 * 60000) { start(); return; }
   lockScreen(admin ? 'pin' : 'pin', { admin });
 }
@@ -415,15 +422,19 @@ let L = { mode: '', pin: '', first: '', admin: false, code: '' };
 function failInfo() { const f = ls.get('fail', { n: 0, until: 0 }); return f; }
 function lockScreen(mode, o) {
   L = Object.assign({ first: '' }, L, o || {}, { mode, pin: '' });
+  L.len = /^al/.test(mode) ? 4 : 6;
   $('#app').hidden = true; $('#boot').hidden = true;
   const w = $('#lock'); w.hidden = false;
   let h = '<div class="lockbox"><div class="brand"><span class="logo">PL</span>Pranshu Layek Admin</div>';
-  const pad = '<div class="dots" aria-hidden="true">' + [0, 1, 2, 3, 4, 5].map((i) => '<i' + (i < L.pin.length ? ' class="on"' : '') + '></i>').join('') + '</div><div class="perr" id="perr" aria-live="polite"></div>' +
-    '<input id="pinIn" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="PIN" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px">' +
+  const pad = '<div class="dots" aria-hidden="true">' + Array.from({ length: L.len }, (x, i) => i).map((i) => '<i' + (i < L.pin.length ? ' class="on"' : '') + '></i>').join('') + '</div><div class="perr" id="perr" aria-live="polite"></div>' +
+    '<input id="pinIn" inputmode="numeric" autocomplete="one-time-code" maxlength="' + L.len + '" aria-label="PIN" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px">' +
     '<div class="pad">' + ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '&#9003;'].map((k) => k ? '<button type="button" data-k="' + (k === '&#9003;' ? 'del' : k) + '" aria-label="' + (k === '&#9003;' ? 'Delete' : k) + '">' + k + '</button>' : '<span></span>').join('') + '</div>';
   if (mode === 'nocfg') h += '<h1>Setup not finished</h1><p>The Firebase settings have not been added to the app yet.</p>';
   else if (mode === 'neterr') h += '<h1>Connect to the internet</h1><p>The admin needs an internet connection.</p><button class="b pri full" type="button" data-l="retry">Try again</button>';
   else if (mode === 'pin') h += '<h1>Enter admin PIN</h1><p>6-digit PIN</p>' + pad + (L.after ? '<button class="lnk" type="button" data-l="back">Back</button>' : '<button class="lnk" type="button" data-l="setup">First time? Set up admin</button><button class="lnk" type="button" data-l="rec">Forgot PIN?</button>');
+  else if (mode === 'al') h += '<h1>Enter app lock PIN</h1><p>4-digit PIN for this device</p>' + pad + '<button class="lnk" type="button" data-l="alforgot">Forgot PIN? Use the admin PIN</button>';
+  else if (mode === 'alnew1') h += '<h1>' + (L.after === 'alch' ? 'Choose a new app lock PIN' : 'Set an app lock') + '</h1><p>Choose a 4-digit PIN. Admin will ask for it each time it opens on this device.</p>' + pad + (L.alSkip ? '<button class="lnk" type="button" data-l="alskip">Not now</button>' : L.after === 'alset' || L.after === 'alch' ? '<button class="lnk" type="button" data-l="alback">Back</button>' : '');
+  else if (mode === 'alnew2') h += '<h1>Enter the PIN again</h1><p>Enter the same 4 digits to confirm</p>' + pad + '<button class="lnk" type="button" data-l="alnew1">Back</button>';
   else if (mode === 'new1') h += '<h1>' + (L.reset ? 'Set a new PIN' : 'Create admin PIN') + '</h1><p>Choose a new 6-digit PIN</p>' + pad + '<button class="lnk" type="button" data-l="pin">Back</button>';
   else if (mode === 'new2') h += '<h1>Enter the PIN again</h1><p>Enter the same PIN to confirm</p>' + pad + '<button class="lnk" type="button" data-l="new1">Back</button>';
   else if (mode === 'code') h += '<h1>Write down your recovery code</h1><p>You need this code if you forget your PIN. Write it on paper and keep it safe. It will not be shown again.</p><div class="code">' + esc(L.code) + '</div>' +
@@ -431,8 +442,9 @@ function lockScreen(mode, o) {
     '<label class="chk"><input type="checkbox" id="wrote"> I have written down the code</label><div class="perr" id="perr" aria-live="polite"></div><button class="b pri full" type="button" data-l="finish">Start admin</button>';
   else if (mode === 'rec') h += '<h1>Forgot your PIN?</h1><p>Enter the recovery code you got when you created your PIN.</p><label class="fld">Recovery code<input id="recIn" maxlength="16" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX"></label><div class="perr" id="perr" aria-live="polite"></div><button class="b pri full" type="button" data-l="recgo">Next</button><button class="lnk" type="button" data-l="pin">Back</button>';
   w.innerHTML = '<div class="lockwrap">' + h + '</div></div>';
-  const pi = $('#pinIn'); if (pi) { pi.addEventListener('input', () => { L.pin = pi.value.replace(/\D/g, '').slice(0, 6); pi.value = L.pin; dots(); if (L.pin.length === 6) pinDone(); }); setTimeout(() => { if (matchMedia('(pointer:fine)').matches) pi.focus(); }, 60); }
+  const pi = $('#pinIn'); if (pi) { pi.addEventListener('input', () => { L.pin = pi.value.replace(/\D/g, '').slice(0, L.len); pi.value = L.pin; dots(); if (L.pin.length === L.len) pinDone(); }); setTimeout(() => { if (matchMedia('(pointer:fine)').matches) pi.focus(); }, 60); }
   const ri = $('#recIn'); if (ri) ri.focus();
+  const af = ls.get('alf', { n: 0, until: 0 }); if (mode === 'al' && af.until > Date.now()) perr('Too many wrong PINs. Try again in 1 minute.');
   const f = failInfo(); if (mode === 'pin' && f.until > Date.now()) perr('Too many wrong PINs. Try again in ' + Math.ceil((f.until - Date.now()) / 60000) + ' min.');
 }
 function dots() { document.querySelectorAll('.dots i').forEach((d, i) => d.classList.toggle('on', i < L.pin.length)); }
@@ -444,6 +456,26 @@ async function pinDone() {
     if (p !== L.first) { L.pin = ''; L.first = ''; lockScreen('new1'); perr('The two PINs did not match. Try again.'); return; }
     if (L.reset) { await resetPin(p); return; }
     L.code = recCode(); L.newPin = p; lockScreen('code'); return;
+  }
+  if (L.mode === 'alnew1') { L.first = p; lockScreen('alnew2'); return; }
+  if (L.mode === 'alnew2') {
+    if (p !== L.first) { L.first = ''; lockScreen('alnew1'); perr('The two PINs did not match. Try again.'); return; }
+    const old = alGet() || {}, salt = Array.from(crypto.getRandomValues(new Uint8Array(8))).map((x) => x.toString(16).padStart(2, '0')).join('');
+    ls.set('al', { h: await alHash(salt, p), s: salt, on: true, t: old.t == null ? 5 : old.t }); ls.set('alAsk', 1); ls.set('alf', { n: 0, until: 0 });
+    const was = L.after; L.after = ''; L.alSkip = false; start(); toast(was === 'alch' ? 'App lock PIN changed.' : 'App lock is on.'); return;
+  }
+  if (L.mode === 'al') {
+    const A = alGet(), af = ls.get('alf', { n: 0, until: 0 });
+    if (!A) { start(); return; }
+    if (af.until > Date.now()) { L.pin = ''; dots(); perr('Too many wrong PINs. Try again in 1 minute.'); return; }
+    if ((await alHash(A.s, p)) !== A.h) {
+      af.n = (af.n || 0) + 1; if (af.n >= 5) { af.until = Date.now() + 60000; af.n = 0; } ls.set('alf', af);
+      L.pin = ''; dots(); const pi = $('#pinIn'); if (pi) pi.value = '';
+      perr(af.until > Date.now() ? 'Too many wrong PINs. Try again in 1 minute.' : 'Wrong PIN. ' + (5 - af.n) + ' tries left.'); return;
+    }
+    ls.set('alf', { n: 0, until: 0 }); ls.set('un', Date.now()); ls.set('bg', 0);
+    if (L.after === 'alch') { L.alSkip = false; lockScreen('alnew1'); return; }
+    start(); return;
   }
   if (L.mode !== 'pin') return;
   const f = failInfo();
@@ -463,7 +495,9 @@ async function pinDone() {
   }
   ls.set('fail', { n: 0, until: 0 }); ls.set('ph', h); ls.set('un', Date.now());
   if (L.after === 'chpin') { L.after = ''; L.reset = true; L.pin = ''; lockScreen('new1'); return; }
+  if (L.after === 'alreset') { L.after = ''; L.alSkip = false; await ensureMyDevice(); lockScreen('alnew1'); return; }
   await ensureMyDevice();
+  if (!alGet() && !ls.get('alAsk', 0)) { L.alSkip = true; lockScreen('alnew1'); return; }
   start();
 }
 async function ensureMyDevice() {
@@ -714,6 +748,7 @@ function vSet() {
     '<div class="setr"><span class="st"><b>Device limit for new businesses</b><span>You are asked before approving more devices than this.</span></span><span class="step"><button type="button" data-a="lim" data-x="-1" aria-label="Fewer">-</button>' + (P.limit || 3) + '<button type="button" data-a="lim" data-x="1" aria-label="More">+</button></span></div></section>' +
     '<section class="card"><div class="ch"><h2>Admin security</h2></div><div class="setr"><span class="st"><b>Change PIN</b><span>Enter your current PIN, then choose a new one.</span></span><button class="b" type="button" data-a="chpin">Change</button></div><div class="setr"><span class="st"><b>New recovery code</b><span>The old code stops working.</span></span><button class="b" type="button" data-a="newrec">Create</button></div>' +
     '<div class="setr"><span class="st"><b>Admin devices</b><span>' + ads.map(([id, a]) => esc(devName(id) !== 'Unknown device' ? devName(id) : a.name) + (id === S.uid ? ' (this device)' : '')).join(', ') + '</span></span></div><div class="setr"><span class="st"><b>Remove admin from this device</b><span>You will need your PIN to use admin on this device again.</span></span><button class="b no" type="button" data-a="leave">Remove</button></div></section>' +
+    '<section class="card"><div class="ch"><h2>App lock</h2><span>This device only</span></div>' + (alGet() ? sw('altog', alGet().on, 'App lock', 'Ask for a 4-digit PIN each time Admin opens on this device.') + '<div class="setr"><span class="st"><b>Lock after</b><span>How long Admin can stay in the background before it asks again.</span></span>' + cdd('altime', alGet().t == null ? 5 : alGet().t, [[0, 'Immediately'], [1, '1 minute'], [5, '5 minutes'], [30, '30 minutes']], '') + '</div><div class="setr"><span class="st"><b>Change app lock PIN</b><span>Enter the current 4 digits, then choose new ones.</span></span><button class="b" type="button" data-a="alch">Change</button></div>' : '<div class="setr"><span class="st"><b>App lock is not set up</b><span>Ask for a 4-digit PIN each time Admin opens on this device.</span></span><button class="b pri" type="button" data-a="alset">Set up</button></div>') + '</section>' +
     '<section class="card"><div class="ch"><h2>Theme</h2></div><div class="chips">' + THEMES.map((t, i) => (i === 0 || THEMES[i - 1][5] !== t[5] ? '<div class="mg" style="flex-basis:100%">' + t[5] + '</div>' : '') + '<button class="chip" type="button" data-th="' + t[0] + '" aria-pressed="' + (ls.get('th', 'saffron') === t[0]) + '"><span class="swc" style="display:inline-block;vertical-align:middle;margin-right:6px;background:linear-gradient(135deg,' + t[2] + ' 50%,' + t[3] + ' 50%)"></span>' + t[1] + '</button>').join('') + '</div></section>' +
     '<section class="card"><div class="setr"><span class="st"><b>App install</b><span>' + (installed() ? 'Installed on this device &#10003;' : 'Install Pranshu Layek Admin as its own app on your phone or PC.') + '</span></span>' + (installed() ? '<span class="pill p-ok">Installed</span>' : '<button class="b pri" type="button" data-a="inst">Install</button>') + '</div></section>' +
     '<section class="card"><div class="ch"><h2>Legal information</h2></div><div class="setr"><span class="st"><b>Licence</b><span>&copy; 2026 Pranshu Layek. All rights reserved. For the owner&rsquo;s use only; it may not be copied, sold or hosted elsewhere.</span></span><a class="b" href="LICENSE.txt" target="_blank" rel="noopener">Read</a></div><div class="setr"><span class="st"><b>Open-source licences</b><span>Firebase JavaScript SDK, Google LLC, Apache License 2.0.</span></span><a class="b" href="THIRD-PARTY-LICENSES.txt" target="_blank" rel="noopener">Read</a></div><div class="setr"><span class="st"><b>Privacy</b><span>Devices share only their name, business, device type, app open and close times and work counts, to approve access and show reports. No customer details. Work records are deleted after about 35 days.</span></span></div></section>' +
@@ -844,8 +879,8 @@ async function onClick(e) {
   if (e.target.id === 'popw') { closePop(); return; }
   if (!t) { if (S.menu && !e.target.closest('.menu')) { S.menu = ''; render(); } return; }
   const id = t.dataset.id;
-  if (t.dataset.k) { const k = t.dataset.k; if (k === 'del') L.pin = L.pin.slice(0, -1); else if (L.pin.length < 6) L.pin += k; const pi = $('#pinIn'); if (pi) pi.value = L.pin; dots(); if (L.pin.length === 6) pinDone(); return; }
-  if (t.dataset.l) { const l = t.dataset.l; if (l === 'retry') boot(); else if (l === 'back') { L.after = ''; L.reset = false; start(); } else if (l === 'setup') { L.pin = ''; L.reset = false; lockScreen('new1'); } else if (l === 'pin') { L.pin = ''; L.reset = false; lockScreen('pin'); } else if (l === 'new1') { L.pin = ''; lockScreen('new1'); } else if (l === 'rec') lockScreen('rec'); else if (l === 'recgo') recGo(); else if (l === 'finish') finishSetup(); return; }
+  if (t.dataset.k) { const k = t.dataset.k; if (k === 'del') L.pin = L.pin.slice(0, -1); else if (L.pin.length < L.len) L.pin += k; const pi = $('#pinIn'); if (pi) pi.value = L.pin; dots(); if (L.pin.length === L.len) pinDone(); return; }
+  if (t.dataset.l) { const l = t.dataset.l; if (l === 'retry') boot(); else if (l === 'back' && L.after === 'alreset') { L.after = ''; lockScreen('al'); } else if (l === 'back') { L.after = ''; L.reset = false; start(); } else if (l === 'alforgot') { L.after = 'alreset'; lockScreen('pin', { admin: true }); } else if (l === 'alskip') { ls.set('alAsk', 1); L.alSkip = false; start(); } else if (l === 'alback') { L.after = ''; start(); } else if (l === 'alnew1') { lockScreen('alnew1'); } else if (l === 'setup') { L.pin = ''; L.reset = false; lockScreen('new1'); } else if (l === 'pin') { L.pin = ''; L.reset = false; lockScreen('pin'); } else if (l === 'new1') { L.pin = ''; lockScreen('new1'); } else if (l === 'rec') lockScreen('rec'); else if (l === 'recgo') recGo(); else if (l === 'finish') finishSetup(); return; }
   if (t.dataset.th) { setTheme(t.dataset.th); S.menu = ''; render(); return; }
   if (t.dataset.go) { S.menu = ''; if (S.pop) closePop(); S.view = t.dataset.go; render(); return; }
   if (t.dataset.v) { S.view = t.dataset.v; S.menu = ''; closeDrawer(); render(); window.scrollTo(0, 0); return; }
@@ -854,9 +889,13 @@ async function onClick(e) {
   if (a === 'ddo') { S.menu = S.menu === 'dd:' + id ? '' : 'dd:' + id; S.ddq = ''; S.ddf = 1; render(); return; }
   if (a === 'ddp') {
     const x = t.dataset.x; S.menu = ''; S.ddq = ''; S.ddb = id;
-    if (id === 'rb') { S.rep.biz = x; S.rep.dev = ''; } else if (id === 'rd') S.rep.dev = x; else if (id === 'mto') S.mto = x; else if (id === 'sdays') await setPub({ days: +x });
+    if (id === 'altime') { const A = alGet(); if (A) { A.t = +x; ls.set('al', A); toast('Admin locks ' + (+x ? 'after ' + x + (+x === 1 ? ' minute' : ' minutes') + ' in the background.' : 'as soon as you leave it.')); } }
+    else if (id === 'rb') { S.rep.biz = x; S.rep.dev = ''; } else if (id === 'rd') S.rep.dev = x; else if (id === 'mto') S.mto = x; else if (id === 'sdays') await setPub({ days: +x });
     render(); return;
   }
+  if (a === 'altog') { const A = alGet(); if (!A) return; if (A.on && !(await ask('Turn off the app lock?', 'Admin will open on this device without the 4-digit PIN.', 'Turn off', true, null, 'Keep it on'))) return; A.on = !A.on; ls.set('al', A); toast(A.on ? 'App lock is on.' : 'App lock is off.'); render(); return; }
+  if (a === 'alch') { L.after = 'alch'; L.pin = ''; lockScreen('al', { admin: true }); return; }
+  if (a === 'alset') { L.after = 'alset'; L.alSkip = false; L.pin = ''; lockScreen('alnew1'); return; }
   if (a === 'pop') { S.pop = t.dataset.x; S.menu = ''; render(); return; }
   if (a === 'pclose') { closePop(); return; }
   if (a === 'pdev') { closePop(); openDrawer({ k: 'dev', id }); return; }
@@ -956,12 +995,19 @@ document.addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); const q = $('#q'); if (q && q.offsetParent) q.focus(); else { S.view = 'dev'; render(); setTimeout(() => { const q2 = $('#q2'); if (q2) q2.focus(); }, 50); } }
   if (e.key === 'Escape') { if (S.menu) { const m = S.menu; S.menu = ''; if (m.startsWith('dd:')) S.ddb = m.slice(3); render(); } else if (S.pop && !document.querySelector('.dlg:not(#popw)')) closePop(); else if (S.drawer && !document.querySelector('.dlg')) closeDrawer(); }
   if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && S.menu && S.menu.startsWith('dd:')) { const it = Array.from(document.querySelectorAll('.cddm .mi')); if (it.length) { e.preventDefault(); const i = it.indexOf(document.activeElement); it[(i + (e.key === 'ArrowDown' ? 1 : -1) + it.length) % it.length].focus(); } }
-  if (!$('#lock').hidden && /^[0-9]$/.test(e.key) && document.activeElement && document.activeElement.id !== 'pinIn' && document.activeElement.tagName !== 'INPUT' && ['pin', 'new1', 'new2'].includes(L.mode) && L.pin.length < 6) { L.pin += e.key; dots(); if (L.pin.length === 6) pinDone(); }
+  if (!$('#lock').hidden && /^[0-9]$/.test(e.key) && document.activeElement && document.activeElement.id !== 'pinIn' && document.activeElement.tagName !== 'INPUT' && ['pin', 'new1', 'new2', 'al', 'alnew1', 'alnew2'].includes(L.mode) && L.pin.length < L.len) { L.pin += e.key; dots(); if (L.pin.length === L.len) pinDone(); }
   if (!$('#lock').hidden && e.key === 'Backspace' && document.activeElement && document.activeElement.tagName !== 'INPUT') { L.pin = L.pin.slice(0, -1); dots(); }
 });
 window.addEventListener('online', () => { S.online = true; render(); });
 window.addEventListener('offline', () => { S.online = false; render(); });
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { checkUpdate(false); if (S.started && !$('#app').hidden && Date.now() - ls.get('un', 0) > 30 * 60000) { closeDrawer(); L.pin = ''; L.after = ''; lockScreen('pin', { admin: true }); } } });
+document.addEventListener('visibilitychange', () => {
+  const A = alGet(), open = S.started && !$('#app').hidden;
+  if (document.visibilityState === 'hidden') { if (open) ls.set('bg', Date.now()); return; }
+  checkUpdate(false);
+  if (!open) return;
+  if (A && A.on) { const bg = ls.get('bg', 0); ls.set('bg', 0); if (bg && Date.now() - bg >= (A.t || 0) * 60000) alLock(); return; }
+  if (Date.now() - ls.get('un', 0) > 30 * 60000) { closeDrawer(); L.pin = ''; L.after = ''; lockScreen('pin', { admin: true }); }
+});
 setInterval(() => checkUpdate(false), 1800000);
 setInterval(() => { if (S.started && !$('#app').hidden && Date.now() - ls.get('un', 0) < 30 * 60000) ls.set('un', Date.now()); }, 120000);
 boot();
