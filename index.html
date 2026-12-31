@@ -274,11 +274,11 @@ button{cursor:pointer}
 </div>
 <script>
 /* Pranshu Layek Admin: control center for Label Cropper. (c) Pranshu Layek. All rights reserved. */
-const VER = '1.2.0';
+const VER = '1.3.0';
 const CFG = {"apiKey":"AIzaSyDENrjcJw-ndnfqeDxwb-HCXDa_jvRG3p8","authDomain":"cv-label-admin.firebaseapp.com","projectId":"cv-label-admin","storageBucket":"cv-label-admin.firebasestorage.app","messagingSenderId":"846315656811","appId":"1:846315656811:web:d49094424cde26f201832e"};
 const FB = 'https://www.gstatic.com/firebasejs/11.0.2/';
 const DAY = 864e5;
-const WHATS_NEW = ['&#10024; Naya naam aur naya link: <b>Pranshu Layek Admin</b>, pranshulayek057.github.io/admin', '&#128242; <b>Phone par install karein.</b> Pranshu Layek Admin ab phone par alag app ki tarah install hota hai, apne icon ke saath.', '&#128260; Naya version apne aap aata hai. Settings me <b>Check for updates</b> button bhi hai.', '&#128272; <b>Pranshu Layek Admin</b> is here: approve every new phone and PC, and see who works when.', '&#128197; Plans with weekly, monthly, yearly, day-wise, custom or lifetime validity.', '&#128202; Reports with hours worked, labels, boxes and parcels, as PDF or Excel.', '&#128276; Notifications, 5 themes, and the same live data on phone and PC.'];
+const WHATS_NEW = ['&#128279; <b>PC ke QR se juda phone ab apne aap chalu.</b> Admin me dikhta hai ki kaun, kab, kis PC ke QR se juda. Notification bhi aati hai.', '&#10024; Naya naam aur naya link: <b>Pranshu Layek Admin</b>, pranshulayek057.github.io/admin', '&#128242; <b>Phone par install karein.</b> Pranshu Layek Admin ab phone par alag app ki tarah install hota hai, apne icon ke saath.', '&#128260; Naya version apne aap aata hai. Settings me <b>Check for updates</b> button bhi hai.', '&#128272; <b>Pranshu Layek Admin</b> is here: approve every new phone and PC, and see who works when.', '&#128197; Plans with weekly, monthly, yearly, day-wise, custom or lifetime validity.', '&#128202; Reports with hours worked, labels, boxes and parcels, as PDF or Excel.', '&#128276; Notifications, 5 themes, and the same live data on phone and PC.'];
 const IC = { home: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z', inbox: 'M4 4h16v12h-5l-2 3h-2l-2-3H4zM4 13h5l1 2h4l1-2h5', devices: 'M3 5h13v10H3zM7 19h5M19 8h2v11h-4V8z', plan: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5', chart: 'M4 20V10M10 20V4M16 20v-7M22 20H2', msg: 'M4 5h16v11H9l-5 4z', set: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2', check: 'M5 12l4 4 10-10', dl: 'M12 4v11M7 10l5 5 5-5M5 20h14', qr: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2z', bell: 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4', srch: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5', lock: 'M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3', x: 'M6 6l12 12M18 6L6 18', back: 'M15 6l-6 6 6 6' };
 const THEMES = [['saffron', 'Saffron', '#14171C', '#E05A0B'], ['royal', 'Royal Blue', '#0E1B3D', '#2F5BEA'], ['emerald', 'Emerald', '#0B2620', '#0B8457'], ['light', 'Clean Light', '#FFFFFF', '#1F2937'], ['dark', 'Dark', '#0A0C0F', '#FF7A2F']];
 const VIEWS = [['home', 'Overview', 'home'], ['req', 'Requests', 'inbox'], ['dev', 'Devices', 'devices'], ['plans', 'Plans', 'plan'], ['rep', 'Reports', 'chart'], ['msg', 'Sandesh', 'msg'], ['set', 'Settings', 'set']];
@@ -416,7 +416,7 @@ async function finishSetup() {
     await b.commit();
   } catch (e) { console.warn(e); L.pin = ''; lockScreen('pin', { admin: false }); perr('Admin pehle se bana hua hai. Apna PIN daalein.'); return; }
   try {
-    await S.fs.setDoc(D('config/public'), { lock: false, qrAuto: false, msgOn: false, msgs: [], days: 30, limit: 3, ownBiz: own }, { merge: true });
+    await S.fs.setDoc(D('config/public'), { lock: false, qrAuto: true, qrV: 1, msgOn: false, msgs: [], days: 30, limit: 3, ownBiz: own }, { merge: true });
     await S.fs.setDoc(D('biz/' + slug(own)), { name: own, plan: 'lifetime', start: now, end: 0, limit: 10, at: now });
   } catch (e) { console.warn(e); }
   ls.set('ph', ph); ls.set('un', now); ls.set('fail', { n: 0, until: 0 });
@@ -454,7 +454,7 @@ function start() {
   sub(C('devices'), (s) => { S.devices = map(s); S.ld.d = 1; render(); checkNew(); housekeep(); });
   sub(C('biz'), (s) => { S.biz = map(s); render(); });
   sub(C('admins'), (s) => { S.admins = map(s); S.ld.a = 1; render(); housekeep(); });
-  sub(D('config/public'), (s) => { S.pub = s.exists() ? s.data() : {}; S.ld.p = 1; render(); housekeep(); });
+  sub(D('config/public'), (s) => { S.pub = s.exists() ? s.data() : {}; S.ld.p = 1; if (s.exists() && S.pub.qrV !== 1) setPub({ qrAuto: true, qrV: 1 }); render(); housekeep(); });
   sub(D('config/astate'), (s) => { S.ast = s.exists() ? s.data() : {}; render(); });
   let today = day();
   let un = sub(S.fs.query(C('sess'), S.fs.where('d', '==', today)), (s) => { S.sess = s.docs.map((d) => d.data()); render(); });
@@ -495,6 +495,7 @@ function planInfo(id) {
 function notes() {
   const out = [], now = Date.now();
   pending().forEach((d) => out.push({ t: d.at || now, ic: d.via ? 'qr' : 'inbox', a: d.via ? 'QR se juda: ' + d.name : 'Nayi request: ' + d.name, b: d.via ? devName(d.via) + ' ke QR se' : [d.biz, typeTx(d)].filter(Boolean).join(', '), go: 'req' }));
+  devs().filter((d) => d.status === 'approved' && d.via && !d.appr).forEach((d) => out.push({ t: d.at || now, ic: 'qr', a: 'QR se juda, apne aap chalu: ' + d.name, b: devName(d.via) + ' (' + ((S.devices[d.via] || {}).biz || d.biz || '') + ') ke QR se, ' + tm(d.at), go: 'dev' }));
   bizList().forEach((id) => { const b = S.biz[id]; if (!b || !b.end) return; const left = Math.ceil((b.end - now) / DAY); if (left <= 3) out.push({ t: Math.min(now, b.end - 3 * DAY), ic: 'plan', a: (left < 0 ? 'Plan khatam: ' : left === 0 ? 'Plan aaj khatam: ' : 'Plan ' + left + ' din me khatam: ') + bizName(id), b: dt(b.end), go: 'plans' }); });
   devs().filter((d) => d.status === 'revoked' && d.auto).forEach((d) => out.push({ t: d.auto, ic: 'devices', a: 'Purana device apne aap Revoke: ' + d.name, b: (S.pub.days || 30) + ' din se band tha', go: 'dev' }));
   const clr = S.ast.clr || 0, rd = S.ast.read || 0;
@@ -546,7 +547,7 @@ function treeHtml(filter) {
     const roots = ds.filter((d) => !d.via || !ds.some((x) => x.id === d.via)).sort((a, b) => (a.at || 0) - (b.at || 0));
     const pi = planInfo(bid), b = S.biz[bid], lim = b && b.limit, appr = ds.filter((d) => d.status === 'approved').length;
     const row = (d, l2) => { const t = todayOf(d.id), on = online(d.id), st = { approved: on ? ['Online', 'p-ok'] : ['Offline', 'p-g'], pending: ['Pending', 'p-w'], revoked: ['Revoked', 'p-r'], rejected: ['Rejected', 'p-r'] }[d.status] || ['?', 'p-g'];
-      const sub = [d.via ? 'QR se juda: ' + devName(d.via) + ', ' + dts(d.at) : d.status === 'approved' && d.appr ? 'Approved ' + dtt(d.appr) : 'Request ' + dtt(d.at), t ? 'Aaj ' + tm(t.s) + (on ? ' se online' : ' se ' + tm(t.e)) : ''].filter(Boolean).join('. ');
+      const sub = [d.via ? 'QR se juda: ' + devName(d.via) + ', ' + dtt(d.at) + (d.status === 'approved' && !d.appr ? ' (apne aap chalu)' : '') : d.status === 'approved' && d.appr ? 'Approved ' + dtt(d.appr) : 'Request ' + dtt(d.at), t ? 'Aaj ' + tm(t.s) + (on ? ' se online' : ' se ' + tm(t.e)) : ''].filter(Boolean).join('. ');
       return '<button class="td' + (l2 ? ' l2' : '') + '" type="button" data-a="dev" data-id="' + d.id + '"><span class="dot' + (on ? ' on' : d.status === 'pending' ? ' w' : d.status === 'approved' ? '' : ' r') + '"></span><span class="tt"><b>' + esc(d.name) + (S.admins[d.id] ? ' &middot; Admin' : '') + '</b><span>' + esc(typeTx(d) + '. ' + sub) + '</span></span><span class="pill ' + st[1] + '">' + st[0] + '</span></button>'; };
     return '<div class="tb"><i></i>' + esc(bizName(bid)) + '<span class="pill ' + pi.cls + '">' + esc(pi.t + (pi.life ? '' : ', ' + pi.txt)) + '</span><span style="font-size:12px;color:var(--mut);font-weight:600">' + appr + (lim ? '/' + lim : '') + ' devices</span></div>' +
       roots.map((r) => row(r) + ds.filter((d) => d.via === r.id).sort((a, b) => (a.at || 0) - (b.at || 0)).map((c) => row(c, true)).join('')).join('');
@@ -555,7 +556,7 @@ function treeHtml(filter) {
 function feedHtml() {
   const ev = [], now = Date.now(), t0 = sod();
   S.sess.forEach((s) => { const n = devName(s.uid); ev.push({ t: s.s, a: n + ' ne app kholi', b: [s.l ? s.l + ' labels crop' : '', s.b ? s.b + ' box pick' : '', s.p ? s.p + ' parcel scan' : ''].filter(Boolean).join(', '), c: 'g' }); if (now - s.e > 4 * 60000) ev.push({ t: s.e, a: n + ' ne app band ki', b: tm(s.s) + ' se ' + tm(s.e) + ', ' + dur(s.e - s.s), c: '' }); });
-  devs().forEach((d) => { if ((d.at || 0) > t0 && d.status === 'pending') ev.push({ t: d.at, a: (d.via ? 'QR se juda: ' : 'Nayi request: ') + d.name, b: d.via ? devName(d.via) + ' ke QR se' : [d.biz, typeTx(d)].join(', '), c: 'a' }); if ((d.appr || 0) > t0) ev.push({ t: d.appr, a: 'Approve hua: ' + d.name, b: d.biz || '', c: 'g' }); });
+  devs().forEach((d) => { if ((d.at || 0) > t0 && d.status === 'pending') ev.push({ t: d.at, a: (d.via ? 'QR se juda: ' : 'Nayi request: ') + d.name, b: d.via ? devName(d.via) + ' ke QR se' : [d.biz, typeTx(d)].join(', '), c: 'a' }); if ((d.appr || 0) > t0) ev.push({ t: d.appr, a: 'Approve hua: ' + d.name, b: d.biz || '', c: 'g' }); if (d.status === 'approved' && d.via && !d.appr && (d.at || 0) > t0) ev.push({ t: d.at, a: 'QR se juda, apne aap chalu: ' + d.name, b: devName(d.via) + ' ke QR se', c: 'a' }); });
   ev.sort((a, b) => b.t - a.t);
   return ev.length ? ev.slice(0, 14).map((e) => '<div class="fi"><span class="fd ' + e.c + '"></span><span style="flex:1;min-width:0"><small>' + esc(tm(e.t)) + '</small>' + esc(e.a) + (e.b ? '<span>' + esc(e.b) + '</span>' : '') + '</span></div>').join('') : '<div class="empty">Aaj abhi koi activity nahi.</div>';
 }
@@ -629,7 +630,7 @@ function vMsg() {
 function vSet() {
   const P = S.pub, ads = Object.entries(S.admins);
   const sw = (k, on, b, s) => '<div class="setr"><span class="st"><b>' + b + '</b><span>' + s + '</span></span><button class="sw" type="button" role="switch" aria-checked="' + !!on + '" aria-label="' + b + '" data-a="' + k + '"></button></div>';
-  return '<section class="card">' + sw('lock', P.lock, 'Lock', 'ON: sirf approved devices par app chalegi. OFF: sab chalate rahenge, bas list banti rahegi.') + sw('qra', P.qrAuto, 'QR se jude phone apne aap approve', 'OFF rakhein to har phone aap khud approve karenge.') +
+  return '<section class="card">' + sw('lock', P.lock, 'Lock', 'ON: sirf approved devices par app chalegi. OFF: sab chalate rahenge, bas list banti rahegi.') + sw('qra', P.qrAuto, 'PC ke QR se jude phone apne aap chalu', 'Sirf approved PC ke QR se. Kaun juda, ye Devices aur notification me dikhega. OFF karne par har phone aap khud approve karenge.') +
     '<div class="setr"><span class="st"><b>Purane device apne aap Revoke</b><span>Itne din se jo device nahi khula, wo band ho jayega.</span></span><select id="sdays" class="b" aria-label="Din">' + [[0, 'Kabhi nahi'], [15, '15 din'], [30, '30 din'], [60, '60 din']].map((x) => '<option value="' + x[0] + '"' + ((P.days == null ? 30 : P.days) === x[0] ? ' selected' : '') + '>' + x[1] + '</option>').join('') + '</select></div>' +
     '<div class="setr"><span class="st"><b>Naye business ki device limit</b><span>Isse zyada device par approve karte samay poochha jayega.</span></span><span class="step"><button type="button" data-a="lim" data-x="-1" aria-label="Kam">-</button>' + (P.limit || 3) + '<button type="button" data-a="lim" data-x="1" aria-label="Zyada">+</button></span></div></section>' +
     '<section class="card"><div class="ch"><h2>Admin suraksha</h2></div><div class="setr"><span class="st"><b>PIN badlein</b><span>Purana PIN daalkar naya banayein.</span></span><button class="b" type="button" data-a="chpin">Badlein</button></div><div class="setr"><span class="st"><b>Naya recovery code</b><span>Purana code band ho jayega.</span></span><button class="b" type="button" data-a="newrec">Banayein</button></div>' +
@@ -653,7 +654,7 @@ function drawDrawer() {
     const H = S.hist, wk = H ? H.filter((s) => s.s > Date.now() - 7 * DAY).reduce((a, s) => a + (s.e - s.s), 0) : 0;
     const st = { approved: 'Approved', pending: 'Pending', revoked: 'Revoked', rejected: 'Rejected' }[d.status] || d.status;
     h = '<button class="dx" type="button" data-a="dclose" aria-label="Close">&times;</button><h2>' + esc(d.name) + '</h2><div class="dsub">' + esc([d.biz, typeTx(d), d.os, d.ua].filter(Boolean).join(', ')) + '</div>' +
-      [['Status', st + (online(dr.id) ? ', abhi online' : '') + (S.admins[dr.id] ? ', Admin device' : '')], ['Request', dtt(d.at)], ['Approved', d.appr ? dtt(d.appr) : '-'], ['Kaise juda', d.via ? 'QR se: ' + devName(d.via) + ' (' + ((S.devices[d.via] || {}).biz || '') + ')' : 'Khud request bheji'], ['Aakhri baar', d.last ? dtt(d.last) : '-'], ['Pichhle 7 din', H ? dur(wk) + ' kaam' : '...']].map((x) => '<div class="kv"><span>' + x[0] + '</span><b>' + esc(x[1]) + '</b></div>').join('') +
+      [['Status', st + (online(dr.id) ? ', abhi online' : '') + (S.admins[dr.id] ? ', Admin device' : '')], ['Request', dtt(d.at)], ['Approved', d.appr ? dtt(d.appr) : (d.status === 'approved' && d.via ? dtt(d.at) + ' (QR se apne aap)' : '-')], ['Kaise juda', d.via ? 'QR se: ' + devName(d.via) + ' (' + ((S.devices[d.via] || {}).biz || '') + '), ' + dtt(d.at) + (d.appr ? '' : ', apne aap chalu') : 'Khud request bheji'], ['Aakhri baar', d.last ? dtt(d.last) : '-'], ['Pichhle 7 din', H ? dur(wk) + ' kaam' : '...']].map((x) => '<div class="kv"><span>' + x[0] + '</span><b>' + esc(x[1]) + '</b></div>').join('') +
       '<div class="dact">' + (d.status === 'pending' ? '<button class="b ok" type="button" data-a="approve" data-id="' + dr.id + '">Approve</button><button class="b no" type="button" data-a="reject" data-id="' + dr.id + '">Reject</button>' : d.status === 'approved' ? (S.admins[dr.id] ? '' : '<button class="b no" type="button" data-a="revoke" data-id="' + dr.id + '">Revoke</button>') : '<button class="b ok" type="button" data-a="approve" data-id="' + dr.id + '">Wapas chalu karein</button>') +
       '<button class="b" type="button" data-a="rename" data-id="' + dr.id + '">Naam badlein</button><button class="b" type="button" data-a="rebiz" data-id="' + dr.id + '">Business badlein</button>' + (dr.id === S.uid ? '' : '<button class="b red" type="button" data-a="remove" data-id="' + dr.id + '">Remove</button>') + '</div>' +
       '<h3 style="font-size:15px;margin:18px 0 4px">Kaam ki history</h3>' + (H ? (H.length ? H.slice(0, 20).map((s) => '<div class="kv"><span>' + esc(dts(s.s)) + '</span><b>' + esc(tm(s.s) + ' se ' + (Date.now() - s.e < 4 * 60000 ? 'abhi' : tm(s.e)) + ', ' + dur(s.e - s.s)) + '<small style="display:block;color:var(--mut);font-weight:500">' + esc([s.l ? s.l + ' labels' : '', s.b ? s.b + ' box' : '', s.p ? s.p + ' parcel' : ''].filter(Boolean).join(', ') || 'Koi ginti nahi') + '</small></b></div>').join('') : '<div style="color:var(--mut)">Abhi koi history nahi.</div>') : '<div style="color:var(--mut)">Load ho rahi hai...</div>');
