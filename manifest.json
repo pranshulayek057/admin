@@ -2,7 +2,7 @@
   "id": "pl-admin",
   "name": "Pranshu Layek Admin",
   "short_name": "PL Admin",
-  "description": "Label Cropper ke devices, plans aur reports ka control center.",
+  "description": "Control center for Label Cropper devices, plans and reports.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

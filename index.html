@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="hi-Latn">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pranshu Layek Admin</title>
-<meta name="description" content="Pranshu Layek Admin: Label Cropper ke devices, plans aur reports ka control center.">
+<meta name="description" content="Pranshu Layek Admin: Control center for Label Cropper devices, plans and reports.">
 <meta name="theme-color" content="#14171C">
 <meta name="robots" content="noindex,nofollow">
 <link rel="manifest" href="manifest.json">
@@ -274,15 +274,15 @@ button{cursor:pointer}
 </div>
 <script>
 /* Pranshu Layek Admin: control center for Label Cropper. (c) Pranshu Layek. All rights reserved. */
-const VER = '1.3.0';
+const VER = '1.4.0';
 const CFG = {"apiKey":"AIzaSyDENrjcJw-ndnfqeDxwb-HCXDa_jvRG3p8","authDomain":"cv-label-admin.firebaseapp.com","projectId":"cv-label-admin","storageBucket":"cv-label-admin.firebasestorage.app","messagingSenderId":"846315656811","appId":"1:846315656811:web:d49094424cde26f201832e"};
 const FB = 'https://www.gstatic.com/firebasejs/11.0.2/';
 const DAY = 864e5;
-const WHATS_NEW = ['&#128279; <b>PC ke QR se juda phone ab apne aap chalu.</b> Admin me dikhta hai ki kaun, kab, kis PC ke QR se juda. Notification bhi aati hai.', '&#10024; Naya naam aur naya link: <b>Pranshu Layek Admin</b>, pranshulayek057.github.io/admin', '&#128242; <b>Phone par install karein.</b> Pranshu Layek Admin ab phone par alag app ki tarah install hota hai, apne icon ke saath.', '&#128260; Naya version apne aap aata hai. Settings me <b>Check for updates</b> button bhi hai.', '&#128272; <b>Pranshu Layek Admin</b> is here: approve every new phone and PC, and see who works when.', '&#128197; Plans with weekly, monthly, yearly, day-wise, custom or lifetime validity.', '&#128202; Reports with hours worked, labels, boxes and parcels, as PDF or Excel.', '&#128276; Notifications, 5 themes, and the same live data on phone and PC.'];
+const WHATS_NEW = ['&#128274; <b>Lock is on from the start.</b> Every new phone or PC needs your approval before the app works.', '&#127760; <b>Admin is now in standard English.</b>', '&#128279; <b>Phones linked by a PC&rsquo;s QR start working at once.</b> You can see who joined, when, and through which PC.', '&#128242; <b>Install on your phone.</b> Pranshu Layek Admin installs as its own app with its own icon.', '&#128260; New versions install by themselves. There is also a <b>Check for updates</b> button in Settings.', '&#128272; <b>Pranshu Layek Admin</b> is here: approve every new phone and PC, and see who works when.', '&#128197; Plans with weekly, monthly, yearly, day-wise, custom or lifetime validity.', '&#128202; Reports with hours worked, labels, boxes and parcels, as PDF or Excel.', '&#128276; Notifications, 5 themes, and the same live data on phone and PC.'];
 const IC = { home: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z', inbox: 'M4 4h16v12h-5l-2 3h-2l-2-3H4zM4 13h5l1 2h4l1-2h5', devices: 'M3 5h13v10H3zM7 19h5M19 8h2v11h-4V8z', plan: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5', chart: 'M4 20V10M10 20V4M16 20v-7M22 20H2', msg: 'M4 5h16v11H9l-5 4z', set: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2', check: 'M5 12l4 4 10-10', dl: 'M12 4v11M7 10l5 5 5-5M5 20h14', qr: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2z', bell: 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4', srch: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5', lock: 'M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3', x: 'M6 6l12 12M18 6L6 18', back: 'M15 6l-6 6 6 6' };
 const THEMES = [['saffron', 'Saffron', '#14171C', '#E05A0B'], ['royal', 'Royal Blue', '#0E1B3D', '#2F5BEA'], ['emerald', 'Emerald', '#0B2620', '#0B8457'], ['light', 'Clean Light', '#FFFFFF', '#1F2937'], ['dark', 'Dark', '#0A0C0F', '#FF7A2F']];
-const VIEWS = [['home', 'Overview', 'home'], ['req', 'Requests', 'inbox'], ['dev', 'Devices', 'devices'], ['plans', 'Plans', 'plan'], ['rep', 'Reports', 'chart'], ['msg', 'Sandesh', 'msg'], ['set', 'Settings', 'set']];
-const PLAN_T = [['weekly', 'Weekly'], ['monthly', 'Monthly'], ['yearly', 'Yearly'], ['days', 'Din ke hisab'], ['custom', 'Custom date'], ['lifetime', 'Lifetime']];
+const VIEWS = [['home', 'Overview', 'home'], ['req', 'Requests', 'inbox'], ['dev', 'Devices', 'devices'], ['plans', 'Plans', 'plan'], ['rep', 'Reports', 'chart'], ['msg', 'Messages', 'msg'], ['set', 'Settings', 'set']];
+const PLAN_T = [['weekly', 'Weekly'], ['monthly', 'Monthly'], ['yearly', 'Yearly'], ['days', 'Number of days'], ['custom', 'Custom date'], ['lifetime', 'Lifetime']];
 const AVC = ['#E05A0B', '#2F5BEA', '#0B8457', '#7C3AED', '#B45309', '#0E7490'];
 
 const S = { uid: '', fs: null, db: null, devices: {}, biz: {}, pub: {}, ast: {}, admins: {}, sess: [], view: 'home', q: '', menu: '', rep: { r: '7', from: '', to: '', biz: '', dev: '' }, repData: null, repKey: '', started: false, pend0: -1, drawer: null, online: navigator.onLine };
@@ -351,19 +351,19 @@ function lockScreen(mode, o) {
   const pad = '<div class="dots" aria-hidden="true">' + [0, 1, 2, 3, 4, 5].map((i) => '<i' + (i < L.pin.length ? ' class="on"' : '') + '></i>').join('') + '</div><div class="perr" id="perr" aria-live="polite"></div>' +
     '<input id="pinIn" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="PIN" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px">' +
     '<div class="pad">' + ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '&#9003;'].map((k) => k ? '<button type="button" data-k="' + (k === '&#9003;' ? 'del' : k) + '" aria-label="' + (k === '&#9003;' ? 'Delete' : k) + '">' + k + '</button>' : '<span></span>').join('') + '</div>';
-  if (mode === 'nocfg') h += '<h1>Setup baaki hai</h1><p>Firebase ki settings abhi app me nahi daali gayi hain.</p>';
-  else if (mode === 'neterr') h += '<h1>Internet se jodein</h1><p>Admin chalane ke liye internet chahiye.</p><button class="b pri full" type="button" data-l="retry">Phir se koshish karein</button>';
-  else if (mode === 'pin') h += '<h1>Admin PIN daalein</h1><p>6 ankon ka PIN</p>' + pad + (L.after ? '<button class="lnk" type="button" data-l="back">Wapas</button>' : '<button class="lnk" type="button" data-l="setup">Pehli baar? Admin banayein</button><button class="lnk" type="button" data-l="rec">PIN bhool gaye?</button>');
-  else if (mode === 'new1') h += '<h1>' + (L.reset ? 'Naya PIN banayein' : 'Admin PIN banayein') + '</h1><p>6 ankon ka naya PIN chunein</p>' + pad + '<button class="lnk" type="button" data-l="pin">Wapas</button>';
-  else if (mode === 'new2') h += '<h1>PIN dobara daalein</h1><p>Confirm karne ke liye wahi PIN</p>' + pad + '<button class="lnk" type="button" data-l="new1">Wapas</button>';
-  else if (mode === 'code') h += '<h1>Recovery code likh lein</h1><p>PIN bhoolne par yahi code kaam aayega. Kaagaz par likh kar sambhal kar rakhein. Ye dobara nahi dikhega.</p><div class="code">' + esc(L.code) + '</div>' +
-    '<label class="fld">Aapka business naam<input id="ownBiz" maxlength="60" value="Clothing Vision"></label>' +
-    '<label class="chk"><input type="checkbox" id="wrote"> Maine code likh liya</label><div class="perr" id="perr" aria-live="polite"></div><button class="b pri full" type="button" data-l="finish">Admin shuru karein</button>';
-  else if (mode === 'rec') h += '<h1>PIN bhool gaye?</h1><p>Recovery code daalein, jo PIN banate samay mila tha.</p><label class="fld">Recovery code<input id="recIn" maxlength="16" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX"></label><div class="perr" id="perr" aria-live="polite"></div><button class="b pri full" type="button" data-l="recgo">Aage</button><button class="lnk" type="button" data-l="pin">Wapas</button>';
+  if (mode === 'nocfg') h += '<h1>Setup not finished</h1><p>The Firebase settings have not been added to the app yet.</p>';
+  else if (mode === 'neterr') h += '<h1>Connect to the internet</h1><p>The admin needs an internet connection.</p><button class="b pri full" type="button" data-l="retry">Try again</button>';
+  else if (mode === 'pin') h += '<h1>Enter admin PIN</h1><p>6-digit PIN</p>' + pad + (L.after ? '<button class="lnk" type="button" data-l="back">Back</button>' : '<button class="lnk" type="button" data-l="setup">First time? Set up admin</button><button class="lnk" type="button" data-l="rec">Forgot PIN?</button>');
+  else if (mode === 'new1') h += '<h1>' + (L.reset ? 'Set a new PIN' : 'Create admin PIN') + '</h1><p>Choose a new 6-digit PIN</p>' + pad + '<button class="lnk" type="button" data-l="pin">Back</button>';
+  else if (mode === 'new2') h += '<h1>Enter the PIN again</h1><p>Enter the same PIN to confirm</p>' + pad + '<button class="lnk" type="button" data-l="new1">Back</button>';
+  else if (mode === 'code') h += '<h1>Write down your recovery code</h1><p>You need this code if you forget your PIN. Write it on paper and keep it safe. It will not be shown again.</p><div class="code">' + esc(L.code) + '</div>' +
+    '<label class="fld">Your business name<input id="ownBiz" maxlength="60" value="Clothing Vision"></label>' +
+    '<label class="chk"><input type="checkbox" id="wrote"> I have written down the code</label><div class="perr" id="perr" aria-live="polite"></div><button class="b pri full" type="button" data-l="finish">Start admin</button>';
+  else if (mode === 'rec') h += '<h1>Forgot your PIN?</h1><p>Enter the recovery code you got when you created your PIN.</p><label class="fld">Recovery code<input id="recIn" maxlength="16" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX"></label><div class="perr" id="perr" aria-live="polite"></div><button class="b pri full" type="button" data-l="recgo">Next</button><button class="lnk" type="button" data-l="pin">Back</button>';
   w.innerHTML = '<div class="lockwrap">' + h + '</div></div>';
   const pi = $('#pinIn'); if (pi) { pi.addEventListener('input', () => { L.pin = pi.value.replace(/\D/g, '').slice(0, 6); pi.value = L.pin; dots(); if (L.pin.length === 6) pinDone(); }); setTimeout(() => { if (matchMedia('(pointer:fine)').matches) pi.focus(); }, 60); }
   const ri = $('#recIn'); if (ri) ri.focus();
-  const f = failInfo(); if (mode === 'pin' && f.until > Date.now()) perr('Bahut baar galat PIN. ' + Math.ceil((f.until - Date.now()) / 60000) + ' minute baad koshish karein.');
+  const f = failInfo(); if (mode === 'pin' && f.until > Date.now()) perr('Too many wrong PINs. Try again in ' + Math.ceil((f.until - Date.now()) / 60000) + ' min.');
 }
 function dots() { document.querySelectorAll('.dots i').forEach((d, i) => d.classList.toggle('on', i < L.pin.length)); }
 function perr(t) { const e = $('#perr'); if (e) e.textContent = t; }
@@ -371,14 +371,14 @@ async function pinDone() {
   const p = L.pin;
   if (L.mode === 'new1') { L.first = p; lockScreen('new2'); return; }
   if (L.mode === 'new2') {
-    if (p !== L.first) { L.pin = ''; L.first = ''; lockScreen('new1'); perr('Dono PIN alag the. Phir se banayein.'); return; }
+    if (p !== L.first) { L.pin = ''; L.first = ''; lockScreen('new1'); perr('The two PINs did not match. Try again.'); return; }
     if (L.reset) { await resetPin(p); return; }
     L.code = recCode(); L.newPin = p; lockScreen('code'); return;
   }
   if (L.mode !== 'pin') return;
   const f = failInfo();
   if (f.until > Date.now()) { L.pin = ''; dots(); return; }
-  perr('Check kar rahe hain...');
+  perr('Checking...');
   const h = await pinHash(p);
   let ok = false;
   try {
@@ -387,7 +387,7 @@ async function pinDone() {
   } catch (e) { ok = !S.online && ls.get('ph', '') === h; }
   if (!ok) {
     f.n = (f.n || 0) + 1; if (f.n >= 5) { f.until = Date.now() + 15 * 60000; f.n = 0; } ls.set('fail', f);
-    L.pin = ''; dots(); perr(f.until > Date.now() ? 'Bahut baar galat PIN. 15 minute baad koshish karein.' : 'Galat PIN. ' + (5 - f.n) + ' koshish baaki.');
+    L.pin = ''; dots(); perr(f.until > Date.now() ? 'Too many wrong PINs. Try again in 15 min.' : 'Wrong PIN. ' + (5 - f.n) + ' tries left.');
     const pi = $('#pinIn'); if (pi) pi.value = '';
     return;
   }
@@ -406,7 +406,7 @@ async function ensureMyDevice() {
   } catch (e) { console.warn(e); }
 }
 async function finishSetup() {
-  if (!$('#wrote').checked) { perr('Pehle code likh lein aur box par tick karein.'); return; }
+  if (!$('#wrote').checked) { perr('Write down the code first, then tick the box.'); return; }
   const own = ($('#ownBiz').value || '').trim() || 'Clothing Vision';
   const ph = await pinHash(L.newPin), rh = await recHash(L.code), now = Date.now();
   try {
@@ -414,9 +414,9 @@ async function finishSetup() {
     b.set(D('admins/' + S.uid), { pin: ph, name: devLabel(), at: now });
     b.set(D('config/admin'), { pin: ph, rec: rh, at: now });
     await b.commit();
-  } catch (e) { console.warn(e); L.pin = ''; lockScreen('pin', { admin: false }); perr('Admin pehle se bana hua hai. Apna PIN daalein.'); return; }
+  } catch (e) { console.warn(e); L.pin = ''; lockScreen('pin', { admin: false }); perr('An admin is already set up. Enter your PIN.'); return; }
   try {
-    await S.fs.setDoc(D('config/public'), { lock: false, qrAuto: true, qrV: 1, msgOn: false, msgs: [], days: 30, limit: 3, ownBiz: own }, { merge: true });
+    await S.fs.setDoc(D('config/public'), { lock: true, lockV: 1, qrAuto: true, qrV: 1, msgOn: false, msgs: [], days: 30, limit: 3, ownBiz: own }, { merge: true });
     await S.fs.setDoc(D('biz/' + slug(own)), { name: own, plan: 'lifetime', start: now, end: 0, limit: 10, at: now });
   } catch (e) { console.warn(e); }
   ls.set('ph', ph); ls.set('un', now); ls.set('fail', { n: 0, until: 0 });
@@ -425,21 +425,21 @@ async function finishSetup() {
 }
 async function recGo() {
   const c = ($('#recIn').value || '').trim();
-  if (c.replace(/[^A-Za-z0-9]/g, '').length !== 12) { perr('Code 12 akshar ka hota hai, jaise ABCD-EFGH-JKLM.'); return; }
-  perr('Check kar rahe hain...');
+  if (c.replace(/[^A-Za-z0-9]/g, '').length !== 12) { perr('The code has 12 characters, like ABCD-EFGH-JKLM.'); return; }
+  perr('Checking...');
   const h = await recHash(c);
   try {
     if (await isAdmin()) await S.fs.setDoc(D('pincheck/' + S.uid), { pin: h, at: Date.now() });
     else await S.fs.setDoc(D('admins/' + S.uid), { pin: h, name: devLabel(), at: Date.now() });
-  } catch (e) { perr('Ye recovery code sahi nahi hai.'); return; }
+  } catch (e) { perr('This recovery code is not correct.'); return; }
   L.reset = true; L.recH = h; L.pin = ''; lockScreen('new1');
 }
 async function resetPin(p) {
   const h = await pinHash(p);
   try { await S.fs.updateDoc(D('config/admin'), { pin: h, at: Date.now() }); }
-  catch (e) { L.pin = ''; L.reset = false; lockScreen('pin', { admin: await isAdmin() }); perr('PIN nahi badla. Internet check karein.'); return; }
+  catch (e) { L.pin = ''; L.reset = false; lockScreen('pin', { admin: await isAdmin() }); perr('The PIN was not changed. Check your internet.'); return; }
   L.reset = false; ls.set('ph', h); ls.set('un', Date.now()); ls.set('fail', { n: 0, until: 0 });
-  toast('Naya PIN ban gaya.');
+  toast('New PIN saved.');
   await ensureMyDevice(); start();
 }
 
@@ -454,7 +454,7 @@ function start() {
   sub(C('devices'), (s) => { S.devices = map(s); S.ld.d = 1; render(); checkNew(); housekeep(); });
   sub(C('biz'), (s) => { S.biz = map(s); render(); });
   sub(C('admins'), (s) => { S.admins = map(s); S.ld.a = 1; render(); housekeep(); });
-  sub(D('config/public'), (s) => { S.pub = s.exists() ? s.data() : {}; S.ld.p = 1; if (s.exists() && S.pub.qrV !== 1) setPub({ qrAuto: true, qrV: 1 }); render(); housekeep(); });
+  sub(D('config/public'), (s) => { S.pub = s.exists() ? s.data() : {}; S.ld.p = 1; if (s.exists() && (S.pub.qrV !== 1 || S.pub.lockV !== 1)) setPub({ qrAuto: true, qrV: 1, lock: true, lockV: 1 }); render(); housekeep(); });
   sub(D('config/astate'), (s) => { S.ast = s.exists() ? s.data() : {}; render(); });
   let today = day();
   let un = sub(S.fs.query(C('sess'), S.fs.where('d', '==', today)), (s) => { S.sess = s.docs.map((d) => d.data()); render(); });
@@ -463,7 +463,7 @@ function start() {
 }
 function checkNew() {
   const n = pending().length;
-  if (S.pend0 >= 0 && n > S.pend0) { beep(); toast('Nayi request aayi hai.'); }
+  if (S.pend0 >= 0 && n > S.pend0) { beep(); toast('New request received.'); }
   S.pend0 = n;
 }
 async function housekeep() {
@@ -488,16 +488,16 @@ const typeTx = (d) => d.type === 'mobile' ? 'Mobile' : 'PC';
 function ini(n) { const p = String(n || '?').trim().split(/\s+/); return ((p[0] || '?')[0] + (p[1] ? p[1][0] : '')).toUpperCase(); }
 function avc(id) { let h = 0; for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return AVC[h % AVC.length]; }
 function planInfo(id) {
-  const b = S.biz[id]; if (!b || !b.end) return { t: b ? (PLAN_T.find((x) => x[0] === (b.plan || 'lifetime')) || PLAN_T[5])[1] : 'Plan set nahi', left: null, cls: 'p-ok', txt: b ? 'Hamesha' : 'Koi end date nahi', pct: 0, life: true };
+  const b = S.biz[id]; if (!b || !b.end) return { t: b ? (PLAN_T.find((x) => x[0] === (b.plan || 'lifetime')) || PLAN_T[5])[1] : 'No plan set', left: null, cls: 'p-ok', txt: b ? 'Never ends' : 'No end date', pct: 0, life: true };
   const left = Math.ceil((b.end - Date.now()) / DAY), tot = Math.max(1, b.end - (b.start || b.end - 30 * DAY));
-  return { t: (PLAN_T.find((x) => x[0] === b.plan) || ['', 'Custom'])[1], left, cls: left < 0 ? 'p-r' : left <= 3 ? 'p-w' : 'p-ok', txt: left < 0 ? 'Khatam ho gaya' : left === 0 ? 'Aaj khatam' : left + ' din bache', pct: Math.min(100, Math.max(0, (Date.now() - (b.start || 0)) / tot * 100)), life: false };
+  return { t: (PLAN_T.find((x) => x[0] === b.plan) || ['', 'Custom'])[1], left, cls: left < 0 ? 'p-r' : left <= 3 ? 'p-w' : 'p-ok', txt: left < 0 ? 'Ended' : left === 0 ? 'Ends today' : left + (left === 1 ? ' day left' : ' days left'), pct: Math.min(100, Math.max(0, (Date.now() - (b.start || 0)) / tot * 100)), life: false };
 }
 function notes() {
   const out = [], now = Date.now();
-  pending().forEach((d) => out.push({ t: d.at || now, ic: d.via ? 'qr' : 'inbox', a: d.via ? 'QR se juda: ' + d.name : 'Nayi request: ' + d.name, b: d.via ? devName(d.via) + ' ke QR se' : [d.biz, typeTx(d)].filter(Boolean).join(', '), go: 'req' }));
-  devs().filter((d) => d.status === 'approved' && d.via && !d.appr).forEach((d) => out.push({ t: d.at || now, ic: 'qr', a: 'QR se juda, apne aap chalu: ' + d.name, b: devName(d.via) + ' (' + ((S.devices[d.via] || {}).biz || d.biz || '') + ') ke QR se, ' + tm(d.at), go: 'dev' }));
-  bizList().forEach((id) => { const b = S.biz[id]; if (!b || !b.end) return; const left = Math.ceil((b.end - now) / DAY); if (left <= 3) out.push({ t: Math.min(now, b.end - 3 * DAY), ic: 'plan', a: (left < 0 ? 'Plan khatam: ' : left === 0 ? 'Plan aaj khatam: ' : 'Plan ' + left + ' din me khatam: ') + bizName(id), b: dt(b.end), go: 'plans' }); });
-  devs().filter((d) => d.status === 'revoked' && d.auto).forEach((d) => out.push({ t: d.auto, ic: 'devices', a: 'Purana device apne aap Revoke: ' + d.name, b: (S.pub.days || 30) + ' din se band tha', go: 'dev' }));
+  pending().forEach((d) => out.push({ t: d.at || now, ic: d.via ? 'qr' : 'inbox', a: d.via ? 'Joined by QR: ' + d.name : 'New request: ' + d.name, b: d.via ? 'Through the QR of ' + devName(d.via) : [d.biz, typeTx(d)].filter(Boolean).join(', '), go: 'req' }));
+  devs().filter((d) => d.status === 'approved' && d.via && !d.appr).forEach((d) => out.push({ t: d.at || now, ic: 'qr', a: 'Joined by QR and started: ' + d.name, b: 'Through the QR of ' + devName(d.via) + ' (' + ((S.devices[d.via] || {}).biz || d.biz || '') + '), ' + tm(d.at), go: 'dev' }));
+  bizList().forEach((id) => { const b = S.biz[id]; if (!b || !b.end) return; const left = Math.ceil((b.end - now) / DAY); if (left <= 3) out.push({ t: Math.min(now, b.end - 3 * DAY), ic: 'plan', a: (left < 0 ? 'Plan ended: ' : left === 0 ? 'Plan ends today: ' : 'Plan ends in ' + left + (left === 1 ? ' day: ' : ' days: ')) + bizName(id), b: dt(b.end), go: 'plans' }); });
+  devs().filter((d) => d.status === 'revoked' && d.auto).forEach((d) => out.push({ t: d.auto, ic: 'devices', a: 'Inactive device revoked: ' + d.name, b: 'Not opened for ' + (S.pub.days || 30) + ' days', go: 'dev' }));
   const clr = S.ast.clr || 0, rd = S.ast.read || 0;
   return out.filter((n) => n.t > clr).sort((a, b) => b.t - a.t).map((n) => Object.assign(n, { un: n.t > rd }));
 }
@@ -510,22 +510,22 @@ function draw() {
   const N = notes(), unread = N.filter((n) => n.un).length, pc = pending().length, th = THEMES.find((x) => x[0] === (ls.get('th', 'saffron'))) || THEMES[0];
   const badge = (n) => n ? '<span class="badge">' + n + '</span>' : '';
   const sw = (t) => 'background:linear-gradient(135deg,' + t[2] + ' 50%,' + t[3] + ' 50%)';
-  const thMenu = S.menu === 'th' ? '<div class="menu" role="menu"><h4>Theme chunein</h4>' + THEMES.map((t) => '<button class="mi" type="button" role="menuitemradio" aria-checked="' + (t === th) + '" aria-pressed="' + (t === th) + '" data-th="' + t[0] + '"><span class="swc" style="' + sw(t) + '"></span>' + t[1] + (t === th ? '<span class="ck">&#10003;</span>' : '') + '</button>').join('') + '</div>' : '';
-  const ntMenu = S.menu === 'nt' ? '<div class="menu np" role="dialog" aria-label="Notifications"><div class="nh"><b>Notifications</b><span style="font-size:12.5px;color:var(--mut)">' + (unread ? unread + ' nayi' : '') + '</span></div><div class="na"><button class="b" type="button" data-a="readall" style="min-height:34px;font-size:13px">Mark all as read</button><button class="b ghost" type="button" data-a="clearall" style="min-height:34px;font-size:13px;color:var(--rTx)">Clear all</button></div><div class="nl">' +
-    (N.length ? N.slice(0, 30).map((n) => '<button class="nit' + (n.un ? ' un' : '') + '" type="button" data-go="' + n.go + '" style="width:100%;border-left:0;border-right:0;border-top:0;text-align:left;background-color:' + (n.un ? 'var(--accSoft)' : 'transparent') + '"><span class="ni">' + ic(n.ic, 18) + '</span><span class="nt"><b>' + esc(n.a) + '</b><span>' + esc(n.b) + '</span></span><span class="tm">' + esc(Date.now() - n.t < DAY ? tm(n.t) : dts(n.t)) + (n.un ? '<i></i>' : '') + '</span></button>').join('') : '<div class="empty">Koi nayi notification nahi</div>') + '</div></div>' : '';
+  const thMenu = S.menu === 'th' ? '<div class="menu" role="menu"><h4>Choose a theme</h4>' + THEMES.map((t) => '<button class="mi" type="button" role="menuitemradio" aria-checked="' + (t === th) + '" aria-pressed="' + (t === th) + '" data-th="' + t[0] + '"><span class="swc" style="' + sw(t) + '"></span>' + t[1] + (t === th ? '<span class="ck">&#10003;</span>' : '') + '</button>').join('') + '</div>' : '';
+  const ntMenu = S.menu === 'nt' ? '<div class="menu np" role="dialog" aria-label="Notifications"><div class="nh"><b>Notifications</b><span style="font-size:12.5px;color:var(--mut)">' + (unread ? unread + ' new' : '') + '</span></div><div class="na"><button class="b" type="button" data-a="readall" style="min-height:34px;font-size:13px">Mark all as read</button><button class="b ghost" type="button" data-a="clearall" style="min-height:34px;font-size:13px;color:var(--rTx)">Clear all</button></div><div class="nl">' +
+    (N.length ? N.slice(0, 30).map((n) => '<button class="nit' + (n.un ? ' un' : '') + '" type="button" data-go="' + n.go + '" style="width:100%;border-left:0;border-right:0;border-top:0;text-align:left;background-color:' + (n.un ? 'var(--accSoft)' : 'transparent') + '"><span class="ni">' + ic(n.ic, 18) + '</span><span class="nt"><b>' + esc(n.a) + '</b><span>' + esc(n.b) + '</span></span><span class="tm">' + esc(Date.now() - n.t < DAY ? tm(n.t) : dts(n.t)) + (n.un ? '<i></i>' : '') + '</span></button>').join('') : '<div class="empty">No new notifications</div>') + '</div></div>' : '';
   const thBtn = '<div class="dd"><button class="hb" type="button" data-a="thm" aria-expanded="' + (S.menu === 'th') + '" aria-haspopup="true"><span class="swc" style="' + sw(th) + '"></span><span class="thn">' + th[1] + '</span> &#9662;</button>' + thMenu + '</div>';
-  const ntBtn = '<div class="dd"><button class="hb sq" type="button" data-a="ntm" aria-expanded="' + (S.menu === 'nt') + '" aria-label="Notifications' + (unread ? ', ' + unread + ' nayi' : '') + '">' + ic('bell') + badge(unread) + '</button>' + ntMenu + '</div>';
+  const ntBtn = '<div class="dd"><button class="hb sq" type="button" data-a="ntm" aria-expanded="' + (S.menu === 'nt') + '" aria-label="Notifications' + (unread ? ', ' + unread + ' new' : '') + '">' + ic('bell') + badge(unread) + '</button>' + ntMenu + '</div>';
   const lockOn = !!S.pub.lock;
   $('#side').innerHTML = '<div class="brand"><span class="logo">PL</span><span>Pranshu Layek Admin<small>Control center</small></span></div>' +
-    '<div class="proj"><small>Project</small><b>Label Cropper<span>1 of 4</span></b><small style="margin-top:4px">Factory Manager, Bullz Ad, HisaabKitaab baad me</small></div>' +
-    '<label class="srch">' + ic('srch', 16) + '<input id="q" placeholder="Dhoondhein" value="' + esc(S.q) + '" aria-label="Device ya seller dhoondhein"><kbd>Ctrl K</kbd></label>' +
+    '<div class="proj"><small>Project</small><b>Label Cropper<span>1 of 4</span></b><small style="margin-top:4px">Factory Manager, Bullz Ad and HisaabKitaab later</small></div>' +
+    '<label class="srch">' + ic('srch', 16) + '<input id="q" placeholder="Search" value="' + esc(S.q) + '" aria-label="Search devices or sellers"><kbd>Ctrl K</kbd></label>' +
     VIEWS.map((v) => { const n = v[0] === 'req' ? (pc ? '<span class="n red">' + pc + '</span>' : '') : v[0] === 'dev' ? '<span class="n">' + Object.keys(S.devices).length + '</span>' : v[0] === 'plans' ? '<span class="n">' + bizList().length + '</span>' : v[0] === 'msg' ? '<span class="n off">' + (S.pub.msgOn ? 'ON' : 'OFF') + '</span>' : ''; return '<button class="nav" type="button" data-v="' + v[0] + '"' + (S.view === v[0] ? ' aria-current="page"' : '') + '>' + ic(v[2], 19) + v[1] + n + '</button>'; }).join('') +
-    '<div class="sync' + (S.online ? '' : ' off') + '"><i></i>' + (S.online ? 'Phone aur PC synced, live' : 'Internet nahi hai') + '</div>';
+    '<div class="sync' + (S.online ? '' : ' off') + '"><i></i>' + (S.online ? 'Phone and PC in sync, live' : 'No internet') + '</div>';
   $('#mtop').innerHTML = '<div class="brand"><span class="logo">PL</span>Pranshu Layek Admin</div>' + thBtn.replace('<span class="thn">' + th[1] + '</span> &#9662;', '') + ntBtn;
-  const titles = { home: ['Namaste, Pranshu', new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })], req: ['Nayi requests', 'Approve aap hi karenge'], dev: ['Devices', 'Kaun juda hai, kab se, kis PC ke QR se'], plans: ['Plans aur validity', 'Har business ka plan, ek tap me badhayein'], rep: ['Reports', 'Kaun kab aaya, kitni der kaam kiya, kya kaam kiya'], msg: ['Sandesh', 'Devices ko chhota message bhejein (optional)'], set: ['Settings', 'Lock, PIN, themes aur updates'] };
+  const titles = { home: ['Hello, Pranshu', new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })], req: ['New requests', 'Only you can approve'], dev: ['Devices', 'Who is connected, since when, and through which PC'], plans: ['Plans and validity', 'Each business plan, extended in one tap'], rep: ['Reports', 'Who worked when, for how long, and what was done'], msg: ['Messages', 'Send a short message to devices (optional)'], set: ['Settings', 'Lock, PIN, themes and updates'] };
   const T = titles[S.view];
   $('#top').innerHTML = '<div class="ttl"><h1>' + T[0] + '</h1><p>' + esc(T[1]) + '</p></div>' +
-    '<button class="hb" type="button" data-a="lock" role="switch" aria-checked="' + lockOn + '">Lock <span class="sw" aria-hidden="true" aria-checked="' + lockOn + '" style="pointer-events:none"></span><span style="font-size:12.5px;color:var(--mut)">' + (lockOn ? 'Sirf approved devices' : 'Sirf list mode') + '</span></button>' + thBtn + ntBtn + '<span class="av" aria-hidden="true">PL</span>';
+    '<button class="hb" type="button" data-a="lock" role="switch" aria-checked="' + lockOn + '">Lock <span class="sw" aria-hidden="true" aria-checked="' + lockOn + '" style="pointer-events:none"></span><span style="font-size:12.5px;color:var(--mut)">' + (lockOn ? 'Approved devices only' : 'List only') + '</span></button>' + thBtn + ntBtn + '<span class="av" aria-hidden="true">PL</span>';
   $('#tabs').innerHTML = VIEWS.slice(0, 5).map((v) => '<button class="tab" type="button" data-v="' + v[0] + '"' + (S.view === v[0] ? ' aria-current="page"' : '') + '>' + ic(v[2], 21) + v[1].replace('Overview', 'Home') + (v[0] === 'req' ? badge(pc) : '') + '</button>').join('');
   const fn = { home: vHome, req: vReq, dev: vDev, plans: vPlans, rep: vRep, msg: vMsg, set: vSet }[S.view];
   const act = document.activeElement, aid = act && act.id, pos = act && act.selectionStart;
@@ -535,7 +535,7 @@ function draw() {
 }
 function reqRow(d) {
   return '<div class="req"><span class="ini" style="background:' + avc(d.id) + '">' + esc(ini(d.name)) + '</span><span class="rt"><b>' + esc(d.name) + '</b><span>' + esc([d.biz || bizName(d.bizId), typeTx(d), d.os, d.ua].filter(Boolean).join(', ')) + '</span>' +
-    (d.via ? '<span class="via">' + ic('qr', 14) + 'QR se juda: ' + esc(devName(d.via)) + (S.devices[d.via] ? ' (' + esc(S.devices[d.via].biz || '') + ')' : '') + ', ' + esc(tm(d.at)) + '</span>' : '<span>Naya device, ' + esc(dtt(d.at)) + '</span>') + '</span>' +
+    (d.via ? '<span class="via">' + ic('qr', 14) + 'Joined by QR of ' + esc(devName(d.via)) + (S.devices[d.via] ? ' (' + esc(S.devices[d.via].biz || '') + ')' : '') + ', ' + esc(tm(d.at)) + '</span>' : '<span>New device, ' + esc(dtt(d.at)) + '</span>') + '</span>' +
     '<span class="rb"><button class="b ok" type="button" data-a="approve" data-id="' + d.id + '">Approve</button><button class="b no" type="button" data-a="reject" data-id="' + d.id + '">Reject</button></span></div>';
 }
 function treeHtml(filter) {
@@ -547,52 +547,52 @@ function treeHtml(filter) {
     const roots = ds.filter((d) => !d.via || !ds.some((x) => x.id === d.via)).sort((a, b) => (a.at || 0) - (b.at || 0));
     const pi = planInfo(bid), b = S.biz[bid], lim = b && b.limit, appr = ds.filter((d) => d.status === 'approved').length;
     const row = (d, l2) => { const t = todayOf(d.id), on = online(d.id), st = { approved: on ? ['Online', 'p-ok'] : ['Offline', 'p-g'], pending: ['Pending', 'p-w'], revoked: ['Revoked', 'p-r'], rejected: ['Rejected', 'p-r'] }[d.status] || ['?', 'p-g'];
-      const sub = [d.via ? 'QR se juda: ' + devName(d.via) + ', ' + dtt(d.at) + (d.status === 'approved' && !d.appr ? ' (apne aap chalu)' : '') : d.status === 'approved' && d.appr ? 'Approved ' + dtt(d.appr) : 'Request ' + dtt(d.at), t ? 'Aaj ' + tm(t.s) + (on ? ' se online' : ' se ' + tm(t.e)) : ''].filter(Boolean).join('. ');
+      const sub = [d.via ? 'Joined by QR of ' + devName(d.via) + ', ' + dtt(d.at) + (d.status === 'approved' && !d.appr ? ' (started at once)' : '') : d.status === 'approved' && d.appr ? 'Approved ' + dtt(d.appr) : 'Requested ' + dtt(d.at), t ? 'Today ' + tm(t.s) + (on ? ', online now' : ' to ' + tm(t.e)) : ''].filter(Boolean).join('. ');
       return '<button class="td' + (l2 ? ' l2' : '') + '" type="button" data-a="dev" data-id="' + d.id + '"><span class="dot' + (on ? ' on' : d.status === 'pending' ? ' w' : d.status === 'approved' ? '' : ' r') + '"></span><span class="tt"><b>' + esc(d.name) + (S.admins[d.id] ? ' &middot; Admin' : '') + '</b><span>' + esc(typeTx(d) + '. ' + sub) + '</span></span><span class="pill ' + st[1] + '">' + st[0] + '</span></button>'; };
     return '<div class="tb"><i></i>' + esc(bizName(bid)) + '<span class="pill ' + pi.cls + '">' + esc(pi.t + (pi.life ? '' : ', ' + pi.txt)) + '</span><span style="font-size:12px;color:var(--mut);font-weight:600">' + appr + (lim ? '/' + lim : '') + ' devices</span></div>' +
       roots.map((r) => row(r) + ds.filter((d) => d.via === r.id).sort((a, b) => (a.at || 0) - (b.at || 0)).map((c) => row(c, true)).join('')).join('');
-  }).join('') || '<div class="empty">Abhi koi device nahi. Jaise hi koi Label Cropper kholega, yahan dikhega.</div>';
+  }).join('') || '<div class="empty">No devices yet. A device appears here as soon as someone opens Label Cropper.</div>';
 }
 function feedHtml() {
   const ev = [], now = Date.now(), t0 = sod();
-  S.sess.forEach((s) => { const n = devName(s.uid); ev.push({ t: s.s, a: n + ' ne app kholi', b: [s.l ? s.l + ' labels crop' : '', s.b ? s.b + ' box pick' : '', s.p ? s.p + ' parcel scan' : ''].filter(Boolean).join(', '), c: 'g' }); if (now - s.e > 4 * 60000) ev.push({ t: s.e, a: n + ' ne app band ki', b: tm(s.s) + ' se ' + tm(s.e) + ', ' + dur(s.e - s.s), c: '' }); });
-  devs().forEach((d) => { if ((d.at || 0) > t0 && d.status === 'pending') ev.push({ t: d.at, a: (d.via ? 'QR se juda: ' : 'Nayi request: ') + d.name, b: d.via ? devName(d.via) + ' ke QR se' : [d.biz, typeTx(d)].join(', '), c: 'a' }); if ((d.appr || 0) > t0) ev.push({ t: d.appr, a: 'Approve hua: ' + d.name, b: d.biz || '', c: 'g' }); if (d.status === 'approved' && d.via && !d.appr && (d.at || 0) > t0) ev.push({ t: d.at, a: 'QR se juda, apne aap chalu: ' + d.name, b: devName(d.via) + ' ke QR se', c: 'a' }); });
+  S.sess.forEach((s) => { const n = devName(s.uid); ev.push({ t: s.s, a: n + ' opened the app', b: [s.l ? s.l + ' labels cropped' : '', s.b ? s.b + ' boxes picked' : '', s.p ? s.p + ' parcels scanned' : ''].filter(Boolean).join(', '), c: 'g' }); if (now - s.e > 4 * 60000) ev.push({ t: s.e, a: n + ' closed the app', b: tm(s.s) + ' to ' + tm(s.e) + ', ' + dur(s.e - s.s), c: '' }); });
+  devs().forEach((d) => { if ((d.at || 0) > t0 && d.status === 'pending') ev.push({ t: d.at, a: (d.via ? 'Joined by QR: ' : 'New request: ') + d.name, b: d.via ? 'Through the QR of ' + devName(d.via) : [d.biz, typeTx(d)].join(', '), c: 'a' }); if ((d.appr || 0) > t0) ev.push({ t: d.appr, a: 'Approved: ' + d.name, b: d.biz || '', c: 'g' }); if (d.status === 'approved' && d.via && !d.appr && (d.at || 0) > t0) ev.push({ t: d.at, a: 'Joined by QR and started: ' + d.name, b: 'Through the QR of ' + devName(d.via), c: 'a' }); });
   ev.sort((a, b) => b.t - a.t);
-  return ev.length ? ev.slice(0, 14).map((e) => '<div class="fi"><span class="fd ' + e.c + '"></span><span style="flex:1;min-width:0"><small>' + esc(tm(e.t)) + '</small>' + esc(e.a) + (e.b ? '<span>' + esc(e.b) + '</span>' : '') + '</span></div>').join('') : '<div class="empty">Aaj abhi koi activity nahi.</div>';
+  return ev.length ? ev.slice(0, 14).map((e) => '<div class="fi"><span class="fd ' + e.c + '"></span><span style="flex:1;min-width:0"><small>' + esc(tm(e.t)) + '</small>' + esc(e.a) + (e.b ? '<span>' + esc(e.b) + '</span>' : '') + '</span></div>').join('') : '<div class="empty">No activity yet today.</div>';
 }
 function vHome() {
   const P = pending(), onl = devs().filter((d) => online(d.id)).length, work = S.sess.reduce((a, s) => a + (s.e - s.s), 0), ending = bizList().filter((id) => { const p = planInfo(id); return p.left != null && p.left <= 3; }).length;
-  return '<section class="hero"><svg viewBox="0 0 400 200" width="420" height="210" aria-hidden="true"><circle cx="300" cy="80" r="120" fill="none" stroke="#fff" stroke-width="2"/><circle cx="300" cy="80" r="80" fill="none" stroke="#fff" stroke-width="2"/><circle cx="300" cy="80" r="40" fill="#fff"/></svg><div class="hm"><small>' + (P.length ? 'Aapka dhyaan chahiye' : 'Sab theek hai') + '</small><h2>' + (P.length ? P.length + ' nayi request' + (P.length > 1 ? 's' : '') + ' approval ka intezaar kar rahi ' + (P.length > 1 ? 'hain' : 'hai') : 'Koi request baaki nahi') + '</h2><button class="b" type="button" data-v="' + (P.length ? 'req' : 'dev') + '">' + (P.length ? 'Requests dekhein' : 'Devices dekhein') + '</button></div>' +
-    '<div class="hs"><div><small>Abhi online</small><b>' + onl + '</b></div><div><small>Aaj kaam</small><b>' + dur(work) + '</b></div><div><small>Plan khatam</small><b>' + ending + '</b></div></div></section>' +
-    '<div class="quick">' + [['req', 'check', 'Requests', P.length ? P.length + ' approval baaki' : 'Koi baaki nahi'], ['plans', 'plan', 'Plan badhayein', ending ? ending + ' jald khatam' : bizList().length + ' businesses'], ['rep', 'dl', 'Report download', 'PDF ya Excel'], ['msg', 'msg', 'Sandesh', S.pub.msgOn ? 'Chalu' : 'Optional, abhi band']].map((q) => '<button class="qt" type="button" data-v="' + q[0] + '"><span class="qi">' + ic(q[1]) + '</span><span><b>' + q[2] + '</b><span>' + q[3] + '</span></span></button>').join('') + '</div>' +
-    '<div class="row2"><div class="wide"><section class="card"><div class="ch"><h2>Nayi requests</h2><span>Approve aap hi karenge</span></div>' + (P.length ? P.slice(0, 3).map(reqRow).join('') + (P.length > 3 ? '<button class="b" type="button" data-v="req">Sab ' + P.length + ' dekhein</button>' : '') : '<div class="empty">Koi nayi request nahi.</div>') + '</section>' +
-    '<section class="card"><div class="ch"><h2>Linked devices</h2><span>Business &rarr; PC &rarr; QR se jude phone</span></div><div class="tree">' + treeHtml('') + '</div></section></div>' +
+  return '<section class="hero"><svg viewBox="0 0 400 200" width="420" height="210" aria-hidden="true"><circle cx="300" cy="80" r="120" fill="none" stroke="#fff" stroke-width="2"/><circle cx="300" cy="80" r="80" fill="none" stroke="#fff" stroke-width="2"/><circle cx="300" cy="80" r="40" fill="#fff"/></svg><div class="hm"><small>' + (P.length ? 'Needs your attention' : 'All clear') + '</small><h2>' + (P.length ? P.length + (P.length > 1 ? ' new requests are' : ' new request is') + ' waiting for approval' : 'No requests waiting') + '</h2><button class="b" type="button" data-v="' + (P.length ? 'req' : 'dev') + '">' + (P.length ? 'View requests' : 'View devices') + '</button></div>' +
+    '<div class="hs"><div><small>Online now</small><b>' + onl + '</b></div><div><small>Work today</small><b>' + dur(work) + '</b></div><div><small>Plans ending</small><b>' + ending + '</b></div></div></section>' +
+    '<div class="quick">' + [['req', 'check', 'Requests', P.length ? P.length + ' waiting' : 'None waiting'], ['plans', 'plan', 'Extend a plan', ending ? ending + ' ending soon' : bizList().length + (bizList().length === 1 ? ' business' : ' businesses')], ['rep', 'dl', 'Download report', 'PDF or Excel'], ['msg', 'msg', 'Messages', S.pub.msgOn ? 'On' : 'Optional, now off']].map((q) => '<button class="qt" type="button" data-v="' + q[0] + '"><span class="qi">' + ic(q[1]) + '</span><span><b>' + q[2] + '</b><span>' + q[3] + '</span></span></button>').join('') + '</div>' +
+    '<div class="row2"><div class="wide"><section class="card"><div class="ch"><h2>New requests</h2><span>Only you can approve</span></div>' + (P.length ? P.slice(0, 3).map(reqRow).join('') + (P.length > 3 ? '<button class="b" type="button" data-v="req">View all ' + P.length + '</button>' : '') : '<div class="empty">No new requests.</div>') + '</section>' +
+    '<section class="card"><div class="ch"><h2>Linked devices</h2><span>Business &rarr; PC &rarr; phones linked by its QR</span></div><div class="tree">' + treeHtml('') + '</div></section></div>' +
     '<section class="card narrow"><div class="ch"><h2>Live activity</h2><span style="color:var(--okTx);font-weight:700">&#9679; Live</span></div><div class="feed">' + feedHtml() + '</div></section></div>';
 }
 function vReq() {
   const P = pending(), done = devs().filter((d) => d.status !== 'pending' && (d.appr || d.at) > Date.now() - 7 * DAY).sort((a, b) => (b.appr || b.at) - (a.appr || a.at)).slice(0, 8);
-  return '<section class="card">' + (P.length ? P.map(reqRow).join('') : '<div class="empty">Koi nayi request nahi. Nayi request aate hi aawaz aayegi aur yahan dikhegi.</div>') + '</section>' +
-    (done.length ? '<section class="card"><div class="ch"><h2>Pichhle 7 din ke faisle</h2></div>' + done.map((d) => '<div class="req"><span class="ini" style="background:' + avc(d.id) + '">' + esc(ini(d.name)) + '</span><span class="rt"><b>' + esc(d.name) + '</b><span>' + esc([d.biz, typeTx(d), dtt(d.appr || d.at)].filter(Boolean).join(', ')) + '</span></span><span class="pill ' + (d.status === 'approved' ? 'p-ok' : 'p-r') + '">' + ({ approved: 'Approved', rejected: 'Rejected', revoked: 'Revoked' }[d.status] || d.status) + '</span></div>').join('') + '</section>' : '');
+  return '<section class="card">' + (P.length ? P.map(reqRow).join('') : '<div class="empty">No new requests. You will hear a sound when a new request arrives.</div>') + '</section>' +
+    (done.length ? '<section class="card"><div class="ch"><h2>Decisions in the last 7 days</h2></div>' + done.map((d) => '<div class="req"><span class="ini" style="background:' + avc(d.id) + '">' + esc(ini(d.name)) + '</span><span class="rt"><b>' + esc(d.name) + '</b><span>' + esc([d.biz, typeTx(d), dtt(d.appr || d.at)].filter(Boolean).join(', ')) + '</span></span><span class="pill ' + (d.status === 'approved' ? 'p-ok' : 'p-r') + '">' + ({ approved: 'Approved', rejected: 'Rejected', revoked: 'Revoked' }[d.status] || d.status) + '</span></div>').join('') + '</section>' : '');
 }
 function vDev() {
   const all = devs(), c = (s) => all.filter((d) => d.status === s).length;
-  return '<div class="stats">' + [['Kul devices', all.length], ['Approved', c('approved')], ['Abhi online', all.filter((d) => online(d.id)).length], ['Pending', c('pending')]].map((s) => '<div class="stat"><small>' + s[0] + '</small><b>' + s[1] + '</b></div>').join('') + '</div>' +
-    '<section class="card"><div class="ch"><h2>Saare devices</h2><span>Kisi par tap karein: poori history aur controls</span></div><label class="fld" style="margin-bottom:6px"><input id="q2" placeholder="Dhoondhein: naam ya business" value="' + esc(S.q) + '" aria-label="Device dhoondhein"></label><div class="tree">' + treeHtml(S.q) + '</div></section>';
+  return '<div class="stats">' + [['Total devices', all.length], ['Approved', c('approved')], ['Online now', all.filter((d) => online(d.id)).length], ['Pending', c('pending')]].map((s) => '<div class="stat"><small>' + s[0] + '</small><b>' + s[1] + '</b></div>').join('') + '</div>' +
+    '<section class="card"><div class="ch"><h2>All devices</h2><span>Tap a device for its full history and controls</span></div><label class="fld" style="margin-bottom:6px"><input id="q2" placeholder="Search by name or business" value="' + esc(S.q) + '" aria-label="Search devices"></label><div class="tree">' + treeHtml(S.q) + '</div></section>';
 }
 function vPlans() {
   const L2 = bizList();
   return (L2.length ? L2.map((id) => { const pi = planInfo(id), b = S.biz[id], n = devs().filter((d) => d.bizId === id && d.status === 'approved').length;
-    return '<div class="plan' + (pi.left != null && pi.left <= 0 ? ' alert' : '') + '"><div class="ph"><span class="pt"><b>' + esc(bizName(id)) + '</b><span>' + n + (b && b.limit ? ' / ' + b.limit : '') + ' devices' + (b && b.end ? ', ' + esc(dt(b.start)) + ' se ' + esc(dt(b.end)) : '') + '</span></span><span class="pill p-g">' + esc(pi.t) + '</span><span class="pl"><b style="color:var(--' + (pi.cls === 'p-r' ? 'rTx' : pi.cls === 'p-w' ? 'wTx' : 'okTx') + ')">' + esc(pi.txt) + '</b><span>' + (b && b.end ? esc(dt(b.end)) : 'Koi end date nahi') + '</span></span></div>' +
+    return '<div class="plan' + (pi.left != null && pi.left <= 0 ? ' alert' : '') + '"><div class="ph"><span class="pt"><b>' + esc(bizName(id)) + '</b><span>' + n + (b && b.limit ? ' / ' + b.limit : '') + ' devices' + (b && b.end ? ', ' + esc(dt(b.start)) + ' to ' + esc(dt(b.end)) : '') + '</span></span><span class="pill p-g">' + esc(pi.t) + '</span><span class="pl"><b style="color:var(--' + (pi.cls === 'p-r' ? 'rTx' : pi.cls === 'p-w' ? 'wTx' : 'okTx') + ')">' + esc(pi.txt) + '</b><span>' + (b && b.end ? esc(dt(b.end)) : 'No end date') + '</span></span></div>' +
       '<div class="prog"><i style="width:' + (pi.life ? 100 : pi.pct) + '%;background:' + (pi.life ? 'var(--okTx)' : 'var(--' + (pi.cls === 'p-r' ? 'rTx' : pi.cls === 'p-w' ? 'wTx' : 'okTx') + ')') + ';opacity:' + (pi.life ? '.5' : '1') + '"></i></div>' +
-      '<div class="pb">' + [['7d', '+7 din'], ['1m', '+1 mahina'], ['1y', '+1 saal'], ['life', 'Lifetime']].map((x) => '<button class="b" type="button" data-a="ext" data-id="' + esc(id) + '" data-x="' + x[0] + '">' + x[1] + '</button>').join('') + '<button class="b pri" type="button" data-a="plan" data-id="' + esc(id) + '">Edit</button></div></div>'; }).join('') : '<section class="card"><div class="empty">Abhi koi business nahi. Pehla device approve hote hi uska business yahan aa jayega.</div></section>') +
-    '<div class="note">Plan khatam hone se 3 din pehle seller ko app me yaad dilaya jata hai. Lock ON ho to plan khatam hone par app lock ho jaati hai.</div>';
+      '<div class="pb">' + [['7d', '+7 days'], ['1m', '+1 month'], ['1y', '+1 year'], ['life', 'Lifetime']].map((x) => '<button class="b" type="button" data-a="ext" data-id="' + esc(id) + '" data-x="' + x[0] + '">' + x[1] + '</button>').join('') + '<button class="b pri" type="button" data-a="plan" data-id="' + esc(id) + '">Edit</button></div></div>'; }).join('') : '<section class="card"><div class="empty">No businesses yet. A business appears here when you approve its first device.</div></section>') +
+    '<div class="note">Sellers see a reminder in the app 3 days before their plan ends. If the Lock is on, the app locks when the plan ends.</div>';
 }
 function repRange() { const r = S.rep, now = Date.now(); if (r.r === '1') return [sod(), now]; if (r.r === '7') return [sod(now - 6 * DAY), now]; if (r.r === '30') return [sod(now - 29 * DAY), now]; const f = r.from ? new Date(r.from + 'T00:00').getTime() : sod(now - 6 * DAY), t = r.to ? new Date(r.to + 'T23:59:59').getTime() : now; return [f, t]; }
 async function repLoad() {
   const [f] = repRange(), key = S.rep.r + '|' + f;
   if (S.repKey === key) return; S.repKey = key; S.repData = null;
   try { const s = await S.fs.getDocs(S.fs.query(C('sess'), S.fs.where('s', '>=', f))); S.repData = s.docs.map((d) => d.data()); }
-  catch (e) { S.repData = []; toast('Report load nahi hua. Internet check karein.'); }
+  catch (e) { S.repData = []; toast('The report did not load. Check your internet.'); }
   render();
 }
 function repRows() {
@@ -611,33 +611,33 @@ function vRep() {
   const mx = Math.max(1, ...bars.map((b) => b[1])), per = {};
   rows.forEach((s) => { per[s.uid] = (per[s.uid] || 0) + (s.e - s.s); });
   const top = Object.entries(per).sort((a, b) => b[1] - a[1]).slice(0, 3);
-  return '<div class="chips">' + [['1', 'Aaj'], ['7', '7 din'], ['30', '30 din'], ['c', 'Custom']].map((x) => '<button class="chip" type="button" data-a="rr" data-x="' + x[0] + '" aria-pressed="' + (S.rep.r === x[0]) + '">' + x[1] + '</button>').join('') +
-    (S.rep.r === 'c' ? '<input type="date" id="rf" aria-label="Kab se" value="' + esc(S.rep.from || day(f)) + '"><input type="date" id="rt" aria-label="Kab tak" value="' + esc(S.rep.to || day(t)) + '">' : '') +
-    '<span style="flex:1"></span><select id="rb" aria-label="Business"><option value="">Business: Sab</option>' + bizList().map((id) => '<option value="' + esc(id) + '"' + (S.rep.biz === id ? ' selected' : '') + '>' + esc(bizName(id)) + '</option>').join('') + '</select><select id="rd" aria-label="Device"><option value="">Device: Sab</option>' + devs().filter((d) => !S.rep.biz || d.bizId === S.rep.biz).map((d) => '<option value="' + d.id + '"' + (S.rep.dev === d.id ? ' selected' : '') + '>' + esc(d.name) + '</option>').join('') + '</select>' +
+  return '<div class="chips">' + [['1', 'Today'], ['7', '7 days'], ['30', '30 days'], ['c', 'Custom']].map((x) => '<button class="chip" type="button" data-a="rr" data-x="' + x[0] + '" aria-pressed="' + (S.rep.r === x[0]) + '">' + x[1] + '</button>').join('') +
+    (S.rep.r === 'c' ? '<input type="date" id="rf" aria-label="From" value="' + esc(S.rep.from || day(f)) + '"><input type="date" id="rt" aria-label="To" value="' + esc(S.rep.to || day(t)) + '">' : '') +
+    '<span style="flex:1"></span><select id="rb" aria-label="Business"><option value="">Business: All</option>' + bizList().map((id) => '<option value="' + esc(id) + '"' + (S.rep.biz === id ? ' selected' : '') + '>' + esc(bizName(id)) + '</option>').join('') + '</select><select id="rd" aria-label="Device"><option value="">Device: All</option>' + devs().filter((d) => !S.rep.biz || d.bizId === S.rep.biz).map((d) => '<option value="' + d.id + '"' + (S.rep.dev === d.id ? ' selected' : '') + '>' + esc(d.name) + '</option>').join('') + '</select>' +
     '<button class="b pri" type="button" data-a="pdf">' + ic('dl', 18) + 'PDF report</button><button class="b" type="button" data-a="csv">Excel (CSV)</button></div>' +
-    '<div class="stats">' + [['Kul kaam', dur(work)], ['Sessions', rows.length], ['Labels crop', sum('l')], ['Box pick', sum('b')], ['Parcel scan', sum('p')]].map((s) => '<div class="stat"><small>' + s[0] + '</small><b>' + s[1] + '</b></div>').join('') + '</div>' +
-    '<div class="row2"><section class="card wide" style="display:block"><div class="scroll">' + (S.repData ? (rows.length ? '<table class="tbl"><thead><tr><th>Tarikh</th><th>Device</th><th>Khola</th><th>Band kiya</th><th>Kitni der</th><th class="n">Labels</th><th class="n">Box</th><th class="n">Parcel</th></tr></thead><tbody>' +
-      rows.slice(0, 200).map((s) => { const d = S.devices[s.uid] || {}, on = Date.now() - s.e < 4 * 60000; return '<tr><td>' + esc(dts(s.s)) + '</td><td><b>' + esc(d.name || 'Hataya gaya device') + '</b><small>' + esc([d.biz, d.type ? typeTx(d) : ''].filter(Boolean).join(', ')) + '</small></td><td>' + esc(tm(s.s)) + '</td><td>' + (on ? '<span class="pill p-ok">Online</span>' : esc(tm(s.e))) + '</td><td><b>' + dur(s.e - s.s) + '</b></td><td class="n">' + (s.l || '-') + '</td><td class="n">' + (s.b || '-') + '</td><td class="n">' + (s.p || '-') + '</td></tr>'; }).join('') + '</tbody></table>' : '<div class="empty">Is samay me koi kaam nahi hua.</div>') : '<div class="empty"><span class="spin" style="display:inline-block;vertical-align:middle"></span> Report load ho rahi hai...</div>') + '</div></section>' +
-    '<section class="card narrow"><div class="ch"><h2>Roz ke kaam ke ghante</h2></div><div class="bars">' + bars.map((b) => '<div><span>' + (b[1] ? Math.round(b[1] * 10) / 10 + 'h' : '') + '</span><i class="' + (b[2] ? 'hi' : '') + '" style="height:' + Math.round(b[1] / mx * 110) + 'px"></i></div>').join('') + '</div><div class="bl">' + bars.map((b) => '<span>' + b[0] + '</span>').join('') + '</div>' +
-    '<h3 style="font-size:15px;margin:16px 0 4px">Sabse zyada kaam</h3>' + (top.length ? top.map((x) => '<div class="top3"><span>' + esc(devName(x[0])) + '</span><b>' + dur(x[1]) + '</b></div>').join('') : '<div style="color:var(--mut)">Abhi kuch nahi</div>') + '</section></div>';
+    '<div class="stats">' + [['Total work', dur(work)], ['Sessions', rows.length], ['Labels cropped', sum('l')], ['Boxes picked', sum('b')], ['Parcels scanned', sum('p')]].map((s) => '<div class="stat"><small>' + s[0] + '</small><b>' + s[1] + '</b></div>').join('') + '</div>' +
+    '<div class="row2"><section class="card wide" style="display:block"><div class="scroll">' + (S.repData ? (rows.length ? '<table class="tbl"><thead><tr><th>Date</th><th>Device</th><th>Opened</th><th>Closed</th><th>Duration</th><th class="n">Labels</th><th class="n">Boxes</th><th class="n">Parcels</th></tr></thead><tbody>' +
+      rows.slice(0, 200).map((s) => { const d = S.devices[s.uid] || {}, on = Date.now() - s.e < 4 * 60000; return '<tr><td>' + esc(dts(s.s)) + '</td><td><b>' + esc(d.name || 'Removed device') + '</b><small>' + esc([d.biz, d.type ? typeTx(d) : ''].filter(Boolean).join(', ')) + '</small></td><td>' + esc(tm(s.s)) + '</td><td>' + (on ? '<span class="pill p-ok">Online</span>' : esc(tm(s.e))) + '</td><td><b>' + dur(s.e - s.s) + '</b></td><td class="n">' + (s.l || '-') + '</td><td class="n">' + (s.b || '-') + '</td><td class="n">' + (s.p || '-') + '</td></tr>'; }).join('') + '</tbody></table>' : '<div class="empty">No work in this period.</div>') : '<div class="empty"><span class="spin" style="display:inline-block;vertical-align:middle"></span> Loading report...</div>') + '</div></section>' +
+    '<section class="card narrow"><div class="ch"><h2>Hours worked per day</h2></div><div class="bars">' + bars.map((b) => '<div><span>' + (b[1] ? Math.round(b[1] * 10) / 10 + 'h' : '') + '</span><i class="' + (b[2] ? 'hi' : '') + '" style="height:' + Math.round(b[1] / mx * 110) + 'px"></i></div>').join('') + '</div><div class="bl">' + bars.map((b) => '<span>' + b[0] + '</span>').join('') + '</div>' +
+    '<h3 style="font-size:15px;margin:16px 0 4px">Most work</h3>' + (top.length ? top.map((x) => '<div class="top3"><span>' + esc(devName(x[0])) + '</span><b>' + dur(x[1]) + '</b></div>').join('') : '<div style="color:var(--mut)">Nothing yet</div>') + '</section></div>';
 }
 function vMsg() {
   const on = !!S.pub.msgOn, M = (S.pub.msgs || []).slice().sort((a, b) => b.at - a.at);
-  return '<section class="card"><div class="setr"><span class="st"><b>Sandesh chalu</b><span>OFF rakhne par kisi device ko koi message nahi dikhega.</span></span><button class="sw" type="button" role="switch" aria-checked="' + on + '" aria-label="Sandesh on ya off" data-a="msgon"></button></div></section>' +
-    '<section class="card"><div class="ch"><h2>Naya sandesh</h2></div><label class="fld">Kisko bhejein<select id="mto"><option value="all">Sab devices</option>' + devs().filter((d) => d.status === 'approved').map((d) => '<option value="' + d.id + '"' + (S.mto === d.id ? ' selected' : '') + '>' + esc(d.name + ' (' + (d.biz || '') + ')') + '</option>').join('') + '</select></label><label class="fld">Message<textarea id="mtx" maxlength="300" placeholder="Jaise: Kal app 1 ghante band rahega.">' + esc(S.mdraft || '') + '</textarea></label><button class="b pri" type="button" data-a="send">Bhejein</button>' + (on ? '' : '<p style="color:var(--wTx);font-weight:600;margin:10px 0 0">Sandesh abhi OFF hai. Message tab dikhega jab aap ise ON karenge.</p>') + '</section>' +
-    '<section class="card"><div class="ch"><h2>Bheje gaye sandesh</h2></div>' + (M.length ? M.map((m) => '<div class="msg"><span class="mt"><p>' + esc(m.t) + '</p><span>' + esc((m.to === 'all' ? 'Sab devices' : devName(m.to)) + ', ' + dtt(m.at)) + '</span></span><button class="b ghost" type="button" data-a="mdel" data-id="' + esc(m.id) + '" style="color:var(--rTx)">Hatayein</button></div>').join('') : '<div class="empty">Abhi koi sandesh nahi bheja.</div>') + '</section>';
+  return '<section class="card"><div class="setr"><span class="st"><b>Messages on</b><span>When off, no device sees any message.</span></span><button class="sw" type="button" role="switch" aria-checked="' + on + '" aria-label="Messages on or off" data-a="msgon"></button></div></section>' +
+    '<section class="card"><div class="ch"><h2>New message</h2></div><label class="fld">Send to<select id="mto"><option value="all">All devices</option>' + devs().filter((d) => d.status === 'approved').map((d) => '<option value="' + d.id + '"' + (S.mto === d.id ? ' selected' : '') + '>' + esc(d.name + ' (' + (d.biz || '') + ')') + '</option>').join('') + '</select></label><label class="fld">Message<textarea id="mtx" maxlength="300" placeholder="For example: The app will be down for 1 hour tomorrow.">' + esc(S.mdraft || '') + '</textarea></label><button class="b pri" type="button" data-a="send">Send</button>' + (on ? '' : '<p style="color:var(--wTx);font-weight:600;margin:10px 0 0">Messages are off. Devices will see this message when you turn messages on.</p>') + '</section>' +
+    '<section class="card"><div class="ch"><h2>Sent messages</h2></div>' + (M.length ? M.map((m) => '<div class="msg"><span class="mt"><p>' + esc(m.t) + '</p><span>' + esc((m.to === 'all' ? 'All devices' : devName(m.to)) + ', ' + dtt(m.at)) + '</span></span><button class="b ghost" type="button" data-a="mdel" data-id="' + esc(m.id) + '" style="color:var(--rTx)">Delete</button></div>').join('') : '<div class="empty">No messages sent yet.</div>') + '</section>';
 }
 function vSet() {
   const P = S.pub, ads = Object.entries(S.admins);
   const sw = (k, on, b, s) => '<div class="setr"><span class="st"><b>' + b + '</b><span>' + s + '</span></span><button class="sw" type="button" role="switch" aria-checked="' + !!on + '" aria-label="' + b + '" data-a="' + k + '"></button></div>';
-  return '<section class="card">' + sw('lock', P.lock, 'Lock', 'ON: sirf approved devices par app chalegi. OFF: sab chalate rahenge, bas list banti rahegi.') + sw('qra', P.qrAuto, 'PC ke QR se jude phone apne aap chalu', 'Sirf approved PC ke QR se. Kaun juda, ye Devices aur notification me dikhega. OFF karne par har phone aap khud approve karenge.') +
-    '<div class="setr"><span class="st"><b>Purane device apne aap Revoke</b><span>Itne din se jo device nahi khula, wo band ho jayega.</span></span><select id="sdays" class="b" aria-label="Din">' + [[0, 'Kabhi nahi'], [15, '15 din'], [30, '30 din'], [60, '60 din']].map((x) => '<option value="' + x[0] + '"' + ((P.days == null ? 30 : P.days) === x[0] ? ' selected' : '') + '>' + x[1] + '</option>').join('') + '</select></div>' +
-    '<div class="setr"><span class="st"><b>Naye business ki device limit</b><span>Isse zyada device par approve karte samay poochha jayega.</span></span><span class="step"><button type="button" data-a="lim" data-x="-1" aria-label="Kam">-</button>' + (P.limit || 3) + '<button type="button" data-a="lim" data-x="1" aria-label="Zyada">+</button></span></div></section>' +
-    '<section class="card"><div class="ch"><h2>Admin suraksha</h2></div><div class="setr"><span class="st"><b>PIN badlein</b><span>Purana PIN daalkar naya banayein.</span></span><button class="b" type="button" data-a="chpin">Badlein</button></div><div class="setr"><span class="st"><b>Naya recovery code</b><span>Purana code band ho jayega.</span></span><button class="b" type="button" data-a="newrec">Banayein</button></div>' +
-    '<div class="setr"><span class="st"><b>Admin devices</b><span>' + ads.map(([id, a]) => esc(devName(id) !== 'Unknown device' ? devName(id) : a.name) + (id === S.uid ? ' (ye device)' : '')).join(', ') + '</span></span></div><div class="setr"><span class="st"><b>Is device se admin hatayein</b><span>Phir is device par PIN se dobara admin banna hoga.</span></span><button class="b no" type="button" data-a="leave">Hatayein</button></div></section>' +
+  return '<section class="card">' + sw('lock', P.lock, 'Lock', 'On: the app works only on approved devices. Off: everyone can use it and new devices are only added to the list.') + sw('qra', P.qrAuto, 'Phones linked by a PC QR start at once', 'Only through the QR of an approved PC. You see who joined in Devices and in notifications. When off, you approve every phone yourself.') +
+    '<div class="setr"><span class="st"><b>Revoke inactive devices</b><span>A device not opened for this long is stopped.</span></span><select id="sdays" class="b" aria-label="Days">' + [[0, 'Never'], [15, '15 days'], [30, '30 days'], [60, '60 days']].map((x) => '<option value="' + x[0] + '"' + ((P.days == null ? 30 : P.days) === x[0] ? ' selected' : '') + '>' + x[1] + '</option>').join('') + '</select></div>' +
+    '<div class="setr"><span class="st"><b>Device limit for new businesses</b><span>You are asked before approving more devices than this.</span></span><span class="step"><button type="button" data-a="lim" data-x="-1" aria-label="Fewer">-</button>' + (P.limit || 3) + '<button type="button" data-a="lim" data-x="1" aria-label="More">+</button></span></div></section>' +
+    '<section class="card"><div class="ch"><h2>Admin security</h2></div><div class="setr"><span class="st"><b>Change PIN</b><span>Enter your current PIN, then choose a new one.</span></span><button class="b" type="button" data-a="chpin">Change</button></div><div class="setr"><span class="st"><b>New recovery code</b><span>The old code stops working.</span></span><button class="b" type="button" data-a="newrec">Create</button></div>' +
+    '<div class="setr"><span class="st"><b>Admin devices</b><span>' + ads.map(([id, a]) => esc(devName(id) !== 'Unknown device' ? devName(id) : a.name) + (id === S.uid ? ' (this device)' : '')).join(', ') + '</span></span></div><div class="setr"><span class="st"><b>Remove admin from this device</b><span>You will need your PIN to use admin on this device again.</span></span><button class="b no" type="button" data-a="leave">Remove</button></div></section>' +
     '<section class="card"><div class="ch"><h2>Theme</h2></div><div class="chips">' + THEMES.map((t) => '<button class="chip" type="button" data-th="' + t[0] + '" aria-pressed="' + (ls.get('th', 'saffron') === t[0]) + '"><span class="swc" style="display:inline-block;vertical-align:middle;margin-right:6px;background:linear-gradient(135deg,' + t[2] + ' 50%,' + t[3] + ' 50%)"></span>' + t[1] + '</button>').join('') + '</div></section>' +
-    '<section class="card"><div class="setr"><span class="st"><b>App install</b><span>' + (installed() ? 'Is device par install ho chuka hai &#10003;' : 'Phone ya PC par Pranshu Layek Admin ko alag app ki tarah install karein.') + '</span></span>' + (installed() ? '<span class="pill p-ok">Installed</span>' : '<button class="b pri" type="button" data-a="inst">Install karein</button>') + '</div></section>' +
-    '<section class="card"><div class="setr"><span class="st"><b>Pranshu Layek Admin v' + VER + '</b><span>Naya version apne aap aa jata hai.</span></span><button class="b" type="button" data-a="upd">&#128260; Check for updates</button></div><p style="margin:8px 0 0;color:var(--mut);font-size:12.5px">&copy; 2026 Pranshu Layek. All rights reserved.</p></section>';
+    '<section class="card"><div class="setr"><span class="st"><b>App install</b><span>' + (installed() ? 'Installed on this device &#10003;' : 'Install Pranshu Layek Admin as its own app on your phone or PC.') + '</span></span>' + (installed() ? '<span class="pill p-ok">Installed</span>' : '<button class="b pri" type="button" data-a="inst">Install</button>') + '</div></section>' +
+    '<section class="card"><div class="setr"><span class="st"><b>Pranshu Layek Admin v' + VER + '</b><span>New versions install by themselves.</span></span><button class="b" type="button" data-a="upd">&#128260; Check for updates</button></div><p style="margin:8px 0 0;color:var(--mut);font-size:12.5px">&copy; 2026 Pranshu Layek. All rights reserved.</p></section>';
 }
 
 /* ---------- drawer ---------- */
@@ -654,20 +654,20 @@ function drawDrawer() {
     const H = S.hist, wk = H ? H.filter((s) => s.s > Date.now() - 7 * DAY).reduce((a, s) => a + (s.e - s.s), 0) : 0;
     const st = { approved: 'Approved', pending: 'Pending', revoked: 'Revoked', rejected: 'Rejected' }[d.status] || d.status;
     h = '<button class="dx" type="button" data-a="dclose" aria-label="Close">&times;</button><h2>' + esc(d.name) + '</h2><div class="dsub">' + esc([d.biz, typeTx(d), d.os, d.ua].filter(Boolean).join(', ')) + '</div>' +
-      [['Status', st + (online(dr.id) ? ', abhi online' : '') + (S.admins[dr.id] ? ', Admin device' : '')], ['Request', dtt(d.at)], ['Approved', d.appr ? dtt(d.appr) : (d.status === 'approved' && d.via ? dtt(d.at) + ' (QR se apne aap)' : '-')], ['Kaise juda', d.via ? 'QR se: ' + devName(d.via) + ' (' + ((S.devices[d.via] || {}).biz || '') + '), ' + dtt(d.at) + (d.appr ? '' : ', apne aap chalu') : 'Khud request bheji'], ['Aakhri baar', d.last ? dtt(d.last) : '-'], ['Pichhle 7 din', H ? dur(wk) + ' kaam' : '...']].map((x) => '<div class="kv"><span>' + x[0] + '</span><b>' + esc(x[1]) + '</b></div>').join('') +
-      '<div class="dact">' + (d.status === 'pending' ? '<button class="b ok" type="button" data-a="approve" data-id="' + dr.id + '">Approve</button><button class="b no" type="button" data-a="reject" data-id="' + dr.id + '">Reject</button>' : d.status === 'approved' ? (S.admins[dr.id] ? '' : '<button class="b no" type="button" data-a="revoke" data-id="' + dr.id + '">Revoke</button>') : '<button class="b ok" type="button" data-a="approve" data-id="' + dr.id + '">Wapas chalu karein</button>') +
-      '<button class="b" type="button" data-a="rename" data-id="' + dr.id + '">Naam badlein</button><button class="b" type="button" data-a="rebiz" data-id="' + dr.id + '">Business badlein</button>' + (dr.id === S.uid ? '' : '<button class="b red" type="button" data-a="remove" data-id="' + dr.id + '">Remove</button>') + '</div>' +
-      '<h3 style="font-size:15px;margin:18px 0 4px">Kaam ki history</h3>' + (H ? (H.length ? H.slice(0, 20).map((s) => '<div class="kv"><span>' + esc(dts(s.s)) + '</span><b>' + esc(tm(s.s) + ' se ' + (Date.now() - s.e < 4 * 60000 ? 'abhi' : tm(s.e)) + ', ' + dur(s.e - s.s)) + '<small style="display:block;color:var(--mut);font-weight:500">' + esc([s.l ? s.l + ' labels' : '', s.b ? s.b + ' box' : '', s.p ? s.p + ' parcel' : ''].filter(Boolean).join(', ') || 'Koi ginti nahi') + '</small></b></div>').join('') : '<div style="color:var(--mut)">Abhi koi history nahi.</div>') : '<div style="color:var(--mut)">Load ho rahi hai...</div>');
+      [['Status', st + (online(dr.id) ? ', online now' : '') + (S.admins[dr.id] ? ', Admin device' : '')], ['Requested', dtt(d.at)], ['Approved', d.appr ? dtt(d.appr) : (d.status === 'approved' && d.via ? dtt(d.at) + ' (by QR, automatically)' : '-')], ['How it joined', d.via ? 'QR of ' + devName(d.via) + ' (' + ((S.devices[d.via] || {}).biz || '') + '), ' + dtt(d.at) + (d.appr ? '' : ', started at once') : 'Sent its own request'], ['Last seen', d.last ? dtt(d.last) : '-'], ['Last 7 days', H ? dur(wk) + ' of work' : '...']].map((x) => '<div class="kv"><span>' + x[0] + '</span><b>' + esc(x[1]) + '</b></div>').join('') +
+      '<div class="dact">' + (d.status === 'pending' ? '<button class="b ok" type="button" data-a="approve" data-id="' + dr.id + '">Approve</button><button class="b no" type="button" data-a="reject" data-id="' + dr.id + '">Reject</button>' : d.status === 'approved' ? (S.admins[dr.id] ? '' : '<button class="b no" type="button" data-a="revoke" data-id="' + dr.id + '">Revoke</button>') : '<button class="b ok" type="button" data-a="approve" data-id="' + dr.id + '">Turn back on</button>') +
+      '<button class="b" type="button" data-a="rename" data-id="' + dr.id + '">Rename</button><button class="b" type="button" data-a="rebiz" data-id="' + dr.id + '">Change business</button>' + (dr.id === S.uid ? '' : '<button class="b red" type="button" data-a="remove" data-id="' + dr.id + '">Remove</button>') + '</div>' +
+      '<h3 style="font-size:15px;margin:18px 0 4px">Work history</h3>' + (H ? (H.length ? H.slice(0, 20).map((s) => '<div class="kv"><span>' + esc(dts(s.s)) + '</span><b>' + esc(tm(s.s) + ' to ' + (Date.now() - s.e < 4 * 60000 ? 'now' : tm(s.e)) + ', ' + dur(s.e - s.s)) + '<small style="display:block;color:var(--mut);font-weight:500">' + esc([s.l ? s.l + ' labels' : '', s.b ? s.b + ' boxes' : '', s.p ? s.p + ' parcels' : ''].filter(Boolean).join(', ') || 'No counts') + '</small></b></div>').join('') : '<div style="color:var(--mut)">No history yet.</div>') : '<div style="color:var(--mut)">Loading...</div>');
   } else if (dr.k === 'plan') {
     const f = dr.f;
-    h = '<button class="dx" type="button" data-a="dclose" aria-label="Close">&times;</button><h2>Plan badlein</h2><div class="dsub">' + esc(bizName(dr.id)) + '</div>' +
-      '<div class="fld" id="ptl">Plan ka type</div><div class="seg" role="group" aria-labelledby="ptl">' + PLAN_T.map((t) => '<button type="button" data-a="pt" data-x="' + t[0] + '" aria-pressed="' + (f.plan === t[0]) + '">' + t[1] + '</button>').join('') + '</div>' +
-      (f.plan === 'lifetime' ? '' : '<label class="fld">Shuru<input type="date" id="pfs" value="' + esc(f.start) + '"></label>') +
-      (f.plan === 'days' ? '<label class="fld">Kitne din<input type="number" id="pfd" min="1" max="3650" value="' + esc(f.days) + '"></label>' : '') +
-      (f.plan === 'custom' ? '<label class="fld">Khatam<input type="date" id="pfe" value="' + esc(f.end) + '"></label>' : '') +
-      '<div class="kv"><span>Khatam hoga</span><b>' + esc(f.plan === 'lifetime' ? 'Kabhi nahi (Lifetime)' : dt(planEnd(f))) + '</b></div>' +
-      '<div class="setr"><span class="st"><b>Device limit</b><span>Isse zyada par approve karte samay poochha jayega</span></span><span class="step"><button type="button" data-a="pl" data-x="-1" aria-label="Kam">-</button>' + f.limit + '<button type="button" data-a="pl" data-x="1" aria-label="Zyada">+</button></span></div>' +
-      '<div class="note" style="margin:6px 0 14px">Seller ko khatam hone se 3 din pehle yaad dilaya jayega. Lock ON ho to khatam hone par app lock.</div><div class="rb"><button class="b pri full" type="button" data-a="psave">Save</button></div>';
+    h = '<button class="dx" type="button" data-a="dclose" aria-label="Close">&times;</button><h2>Change plan</h2><div class="dsub">' + esc(bizName(dr.id)) + '</div>' +
+      '<div class="fld" id="ptl">Plan type</div><div class="seg" role="group" aria-labelledby="ptl">' + PLAN_T.map((t) => '<button type="button" data-a="pt" data-x="' + t[0] + '" aria-pressed="' + (f.plan === t[0]) + '">' + t[1] + '</button>').join('') + '</div>' +
+      (f.plan === 'lifetime' ? '' : '<label class="fld">Starts<input type="date" id="pfs" value="' + esc(f.start) + '"></label>') +
+      (f.plan === 'days' ? '<label class="fld">Number of days<input type="number" id="pfd" min="1" max="3650" value="' + esc(f.days) + '"></label>' : '') +
+      (f.plan === 'custom' ? '<label class="fld">Ends<input type="date" id="pfe" value="' + esc(f.end) + '"></label>' : '') +
+      '<div class="kv"><span>Ends on</span><b>' + esc(f.plan === 'lifetime' ? 'Never (Lifetime)' : dt(planEnd(f))) + '</b></div>' +
+      '<div class="setr"><span class="st"><b>Device limit</b><span>You are asked before approving more devices than this</span></span><span class="step"><button type="button" data-a="pl" data-x="-1" aria-label="Fewer">-</button>' + f.limit + '<button type="button" data-a="pl" data-x="1" aria-label="More">+</button></span></div>' +
+      '<div class="note" style="margin:6px 0 14px">The seller sees a reminder 3 days before the plan ends. If the Lock is on, the app locks when the plan ends.</div><div class="rb"><button class="b pri full" type="button" data-a="psave">Save</button></div>';
   }
   sh.innerHTML = '<div class="drawer" role="dialog" aria-modal="true">' + h + '</div>';
   if (fresh) { const x = sh.querySelector('.dx'); if (x) x.focus(); }
@@ -681,21 +681,21 @@ function planEnd(f) {
 }
 
 /* ---------- actions ---------- */
-async function upd(p, data, msg) { try { await S.fs.updateDoc(D(p), data); if (msg) toast(msg); return true; } catch (e) { console.warn(e); toast('Nahi ho paya. Internet check karein.'); return false; } }
-async function setPub(data) { try { await S.fs.setDoc(D('config/public'), data, { merge: true }); return true; } catch (e) { toast('Nahi ho paya. Internet check karein.'); return false; } }
+async function upd(p, data, msg) { try { await S.fs.updateDoc(D(p), data); if (msg) toast(msg); return true; } catch (e) { console.warn(e); toast('That did not work. Check your internet.'); return false; } }
+async function setPub(data) { try { await S.fs.setDoc(D('config/public'), data, { merge: true }); return true; } catch (e) { toast('That did not work. Check your internet.'); return false; } }
 async function approve(id) {
   const d = S.devices[id]; if (!d) return;
   const b = S.biz[d.bizId], lim = b ? b.limit : (S.pub.limit || 3), n = devs().filter((x) => x.bizId === d.bizId && x.status === 'approved').length;
-  if (lim && n >= lim && !(await ask('Device limit poori hai', bizName(d.bizId) + ' ke ' + n + ' devices pehle se approved hain (limit ' + lim + '). Phir bhi approve karein?', 'Approve karein'))) return;
+  if (lim && n >= lim && !(await ask('Device limit reached', bizName(d.bizId) + ' already has ' + n + ' approved devices (limit ' + lim + '). Approve anyway?', 'Approve'))) return;
   if (!b) { try { await S.fs.setDoc(D('biz/' + d.bizId), { name: d.biz || d.bizId, plan: 'lifetime', start: Date.now(), end: 0, limit: S.pub.limit || 3, at: Date.now() }); } catch (e) { /* ignore */ } }
-  await upd('devices/' + id, { status: 'approved', appr: Date.now(), auto: 0 }, d.name + ' approve ho gaya.');
+  await upd('devices/' + id, { status: 'approved', appr: Date.now(), auto: 0 }, d.name + ' approved.');
 }
 async function extend(id, x) {
   const b = S.biz[id] || { name: bizName(id), limit: S.pub.limit || 3 }, now = Date.now();
   let data;
   if (x === 'life') data = { plan: 'lifetime', end: 0 };
   else { const base = new Date(Math.max(now, b.end || 0)); if (x === '7d') base.setDate(base.getDate() + 7); if (x === '1m') base.setMonth(base.getMonth() + 1); if (x === '1y') base.setFullYear(base.getFullYear() + 1); data = { plan: x === '7d' ? 'weekly' : x === '1m' ? 'monthly' : 'yearly', end: base.getTime(), start: b.end && b.end > now ? (b.start || now) : now }; }
-  try { await S.fs.setDoc(D('biz/' + id), Object.assign({ name: b.name || bizName(id), limit: b.limit || S.pub.limit || 3, at: b.at || now }, data), { merge: true }); toast(bizName(id) + ': ' + (data.end ? 'plan ' + dt(data.end) + ' tak' : 'Lifetime plan')); } catch (e) { toast('Nahi ho paya. Internet check karein.'); }
+  try { await S.fs.setDoc(D('biz/' + id), Object.assign({ name: b.name || bizName(id), limit: b.limit || S.pub.limit || 3, at: b.at || now }, data), { merge: true }); toast(bizName(id) + ': ' + (data.end ? 'plan until ' + dt(data.end) : 'Lifetime plan')); } catch (e) { toast('That did not work. Check your internet.'); }
 }
 function csvOut() {
   const rows = repRows(), q = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
@@ -704,11 +704,11 @@ function csvOut() {
 }
 function pdfOut() {
   const rows = repRows(), [f, t] = repRange(), work = rows.reduce((a, s) => a + (s.e - s.s), 0), sum = (k) => rows.reduce((a, s) => a + (s[k] || 0), 0);
-  const w = window.open('', '_blank'); if (!w) { toast('Pop-up band hai. Browser me pop-up allow karein.'); return; }
+  const w = window.open('', '_blank'); if (!w) { toast('Pop-ups are blocked. Allow pop-ups for this site.'); return; }
   w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Pranshu Layek Admin report</title><style>body{font:13px/1.45 system-ui,sans-serif;color:#16181D;margin:28px}h1{margin:0;font-size:22px}p{margin:2px 0 16px;color:#5A6170}.s{display:flex;gap:10px;margin:0 0 16px}.s div{border:1px solid #ddd;border-radius:10px;padding:8px 12px}.s b{display:block;font-size:18px}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #e3e6eb;padding:6px 6px;text-align:left}th{font-size:12px;color:#5A6170}td.n,th.n{text-align:right}.f{margin-top:18px;color:#5A6170;font-size:11px}@media print{body{margin:10mm}}</style></head><body>' +
-    '<h1>Label Cropper: kaam ki report</h1><p>' + esc(dt(f) + ' se ' + dt(t)) + (S.rep.biz ? ', ' + esc(bizName(S.rep.biz)) : '') + (S.rep.dev ? ', ' + esc(devName(S.rep.dev)) : '') + '</p>' +
-    '<div class="s"><div>Kul kaam<b>' + dur(work) + '</b></div><div>Sessions<b>' + rows.length + '</b></div><div>Labels<b>' + sum('l') + '</b></div><div>Box<b>' + sum('b') + '</b></div><div>Parcel<b>' + sum('p') + '</b></div></div>' +
-    '<table><thead><tr><th>Tarikh</th><th>Device</th><th>Business</th><th>Khola</th><th>Band kiya</th><th>Kitni der</th><th class="n">Labels</th><th class="n">Box</th><th class="n">Parcel</th></tr></thead><tbody>' +
+    '<h1>Label Cropper: work report</h1><p>' + esc(dt(f) + ' to ' + dt(t)) + (S.rep.biz ? ', ' + esc(bizName(S.rep.biz)) : '') + (S.rep.dev ? ', ' + esc(devName(S.rep.dev)) : '') + '</p>' +
+    '<div class="s"><div>Total work<b>' + dur(work) + '</b></div><div>Sessions<b>' + rows.length + '</b></div><div>Labels<b>' + sum('l') + '</b></div><div>Boxes<b>' + sum('b') + '</b></div><div>Parcels<b>' + sum('p') + '</b></div></div>' +
+    '<table><thead><tr><th>Date</th><th>Device</th><th>Business</th><th>Opened</th><th>Closed</th><th>Duration</th><th class="n">Labels</th><th class="n">Boxes</th><th class="n">Parcels</th></tr></thead><tbody>' +
     rows.map((s) => { const d = S.devices[s.uid] || {}; return '<tr><td>' + esc(dts(s.s)) + '</td><td>' + esc(d.name || '') + '</td><td>' + esc(d.biz || '') + '</td><td>' + esc(tm(s.s)) + '</td><td>' + esc(tm(s.e)) + '</td><td>' + dur(s.e - s.s) + '</td><td class="n">' + (s.l || 0) + '</td><td class="n">' + (s.b || 0) + '</td><td class="n">' + (s.p || 0) + '</td></tr>'; }).join('') +
     '</tbody></table><div class="f">Pranshu Layek Admin, ' + esc(dtt(Date.now())) + '. &copy; Pranshu Layek.</div><script>setTimeout(function(){print()},300)<\/script></body></html>');
   w.document.close();
@@ -724,23 +724,23 @@ async function onClick(e) {
   if (t.dataset.v) { S.view = t.dataset.v; S.menu = ''; closeDrawer(); render(); window.scrollTo(0, 0); return; }
   const a = t.dataset.a;
   if (a === 'thm' || a === 'ntm') { S.menu = S.menu === (a === 'thm' ? 'th' : 'nt') ? '' : (a === 'thm' ? 'th' : 'nt'); render(); return; }
-  if (a === 'readall') { await S.fs.setDoc(D('config/astate'), { read: Date.now() }, { merge: true }).catch(() => toast('Nahi ho paya.')); return; }
-  if (a === 'clearall') { const n = Date.now(); await S.fs.setDoc(D('config/astate'), { read: n, clr: n }, { merge: true }).catch(() => toast('Nahi ho paya.')); return; }
+  if (a === 'readall') { await S.fs.setDoc(D('config/astate'), { read: Date.now() }, { merge: true }).catch(() => toast('That did not work.')); return; }
+  if (a === 'clearall') { const n = Date.now(); await S.fs.setDoc(D('config/astate'), { read: n, clr: n }, { merge: true }).catch(() => toast('That did not work.')); return; }
   if (a === 'lock') {
     const on = !S.pub.lock;
-    if (on) { const notOk = devs().filter((d) => d.status !== 'approved').length; if (!(await ask('Lock ON karein?', 'Ab sirf approved devices par Label Cropper chalega.' + (notOk ? '\n' + notOk + ' device abhi approved nahi hain, unpar app lock ho jayegi.' : ''), 'Lock ON karein'))) return; }
-    else if (!(await ask('Lock OFF karein?', 'Sab devices par app chalegi. Naye devices bas list me judte rahenge.', 'Lock OFF karein'))) return;
-    if (await setPub({ lock: on })) toast(on ? 'Lock ON: sirf approved devices.' : 'Lock OFF: sirf list mode.'); return;
+    if (on) { const notOk = devs().filter((d) => d.status !== 'approved').length; if (!(await ask('Turn the Lock on?', 'Label Cropper will work only on approved devices.' + (notOk ? '\n' + notOk + ' devices are not approved yet. The app will lock on them.' : ''), 'Turn on'))) return; }
+    else if (!(await ask('Turn the Lock off?', 'The app will work on all devices. New devices are only added to the list.', 'Turn off'))) return;
+    if (await setPub({ lock: on })) toast(on ? 'Lock on: approved devices only.' : 'Lock off: list only.'); return;
   }
   if (a === 'approve') { await approve(id); return; }
-  if (a === 'reject') { if (await ask('Request reject karein?', devName(id) + ' par app nahi chalegi. Wo dobara request bhej sakta hai.', 'Reject karein', true)) await upd('devices/' + id, { status: 'rejected' }, 'Request reject ho gayi.'); return; }
-  if (a === 'revoke') { if (await ask('Revoke karein?', devName(id) + ' par app turant band ho jayegi. Baad me "Wapas chalu karein" se khol sakte hain.', 'Revoke karein', true)) await upd('devices/' + id, { status: 'revoked', auto: 0 }, 'Device revoke ho gaya.'); return; }
+  if (a === 'reject') { if (await ask('Reject this request?', 'The app will not work on ' + devName(id) + '. The device can send a new request.', 'Reject', true)) await upd('devices/' + id, { status: 'rejected' }, 'Request rejected.'); return; }
+  if (a === 'revoke') { if (await ask('Revoke this device?', 'The app stops at once on ' + devName(id) + '. You can turn it back on later.', 'Revoke', true)) await upd('devices/' + id, { status: 'revoked', auto: 0 }, 'Device revoked.'); return; }
   if (a === 'remove') {
-    if (!(await ask('Device hatayein?', devName(id) + ' list se hat jayega. Use dobara chalane ke liye nayi request bhejni padegi.', 'Remove karein', true))) return;
-    try { await S.fs.deleteDoc(D('devices/' + id)); if (S.admins[id]) await S.fs.deleteDoc(D('admins/' + id)); closeDrawer(); toast('Device hata diya.'); } catch (err) { toast('Nahi ho paya. Internet check karein.'); } return;
+    if (!(await ask('Remove this device?', devName(id) + ' is removed from the list. To use the app again it must send a new request.', 'Remove', true))) return;
+    try { await S.fs.deleteDoc(D('devices/' + id)); if (S.admins[id]) await S.fs.deleteDoc(D('admins/' + id)); closeDrawer(); toast('Device removed.'); } catch (err) { toast('That did not work. Check your internet.'); } return;
   }
-  if (a === 'rename') { const n = await ask('Naam badlein', 'Device ka naya naam', 'Save', false, devName(id)); if (n) await upd('devices/' + id, { name: n.slice(0, 60) }, 'Naam badal gaya.'); return; }
-  if (a === 'rebiz') { const n = await ask('Business badlein', 'Is device ka business', 'Save', false, (S.devices[id] || {}).biz || ''); if (n) await upd('devices/' + id, { biz: n.slice(0, 60), bizId: slug(n) }, 'Business badal gaya.'); return; }
+  if (a === 'rename') { const n = await ask('Rename device', 'New name for this device', 'Save', false, devName(id)); if (n) await upd('devices/' + id, { name: n.slice(0, 60) }, 'Name changed.'); return; }
+  if (a === 'rebiz') { const n = await ask('Change business', 'Business of this device', 'Save', false, (S.devices[id] || {}).biz || ''); if (n) await upd('devices/' + id, { biz: n.slice(0, 60), bizId: slug(n) }, 'Business changed.'); return; }
   if (a === 'dev') { openDrawer({ k: 'dev', id }); return; }
   if (a === 'dclose') { closeDrawer(); return; }
   if (a === 'ext') { await extend(id, t.dataset.x); return; }
@@ -749,22 +749,22 @@ async function onClick(e) {
   if (a === 'pl') { S.drawer.f.limit = Math.max(1, Math.min(50, S.drawer.f.limit + (+t.dataset.x))); drawDrawer(); return; }
   if (a === 'psave') {
     const f = S.drawer.f, id2 = S.drawer.id, end = planEnd(f);
-    if (f.plan !== 'lifetime' && end < Date.now() && !(await ask('Purani tarikh', 'Ye plan pehle hi khatam ho chuka hoga. Phir bhi save karein?', 'Save'))) return;
-    try { await S.fs.setDoc(D('biz/' + id2), { name: bizName(id2), plan: f.plan, start: f.plan === 'lifetime' ? Date.now() : new Date(f.start + 'T00:00').getTime(), end, limit: f.limit, at: (S.biz[id2] || {}).at || Date.now() }, { merge: true }); closeDrawer(); toast('Plan save ho gaya.'); } catch (err) { toast('Nahi ho paya. Internet check karein.'); } return;
+    if (f.plan !== 'lifetime' && end < Date.now() && !(await ask('Date in the past', 'This plan would already have ended. Save anyway?', 'Save'))) return;
+    try { await S.fs.setDoc(D('biz/' + id2), { name: bizName(id2), plan: f.plan, start: f.plan === 'lifetime' ? Date.now() : new Date(f.start + 'T00:00').getTime(), end, limit: f.limit, at: (S.biz[id2] || {}).at || Date.now() }, { merge: true }); closeDrawer(); toast('Plan saved.'); } catch (err) { toast('That did not work. Check your internet.'); } return;
   }
   if (a === 'rr') { S.rep.r = t.dataset.x; S.repData = null; S.repKey = ''; render(); return; }
   if (a === 'csv') { csvOut(); return; }
   if (a === 'pdf') { pdfOut(); return; }
   if (a === 'msgon') { await setPub({ msgOn: !S.pub.msgOn }); return; }
-  if (a === 'send') { const tx = ($('#mtx').value || '').trim(); if (!tx) { toast('Pehle message likhein.'); $('#mtx').focus(); return; } const m = { id: Math.random().toString(36).slice(2, 10), to: $('#mto').value, t: tx.slice(0, 300), at: Date.now() }; if (await setPub({ msgs: (S.pub.msgs || []).concat([m]).slice(-20) })) { S.mdraft = ''; render(); } if (1) toast(S.pub.msgOn ? 'Sandesh bhej diya.' : 'Save ho gaya. Sandesh ON karne par dikhega.'); return; }
+  if (a === 'send') { const tx = ($('#mtx').value || '').trim(); if (!tx) { toast('Write a message first.'); $('#mtx').focus(); return; } const m = { id: Math.random().toString(36).slice(2, 10), to: $('#mto').value, t: tx.slice(0, 300), at: Date.now() }; if (await setPub({ msgs: (S.pub.msgs || []).concat([m]).slice(-20) })) { S.mdraft = ''; render(); } if (1) toast(S.pub.msgOn ? 'Message sent.' : 'Saved. Devices will see it when you turn messages on.'); return; }
   if (a === 'mdel') { await setPub({ msgs: (S.pub.msgs || []).filter((m) => m.id !== id) }); return; }
   if (a === 'qra') { await setPub({ qrAuto: !S.pub.qrAuto }); return; }
   if (a === 'lim') { await setPub({ limit: Math.max(1, Math.min(50, (S.pub.limit || 3) + (+t.dataset.x))) }); return; }
-  if (a === 'chpin') { L.pin = ''; L.reset = false; L.after = 'chpin'; lockScreen('pin', { admin: true }); perr(''); const p = document.querySelector('.lockbox p'); if (p) p.textContent = 'Pehle apna abhi ka PIN daalein'; return; }
-  if (a === 'newrec') { if (!(await ask('Naya recovery code banayein?', 'Purana code kaam karna band kar dega.', 'Banayein'))) return; const c = recCode(); if (await upd('config/admin', { rec: await recHash(c), at: Date.now() })) await ask('Naya recovery code', c + '\n\nIse kaagaz par likh lein. Ye dobara nahi dikhega.', 'Maine likh liya'); return; }
-  if (a === 'leave') { if (await ask('Is device se admin hatayein?', 'Is device par dobara admin banne ke liye PIN lagega.', 'Hatayein', true)) { try { await S.fs.deleteDoc(D('admins/' + S.uid)); } catch (err) { /* ignore */ } ls.set('un', 0); ls.set('ph', ''); location.reload(); } return; }
+  if (a === 'chpin') { L.pin = ''; L.reset = false; L.after = 'chpin'; lockScreen('pin', { admin: true }); perr(''); const p = document.querySelector('.lockbox p'); if (p) p.textContent = 'First enter your current PIN'; return; }
+  if (a === 'newrec') { if (!(await ask('Create a new recovery code?', 'The old code will stop working.', 'Create'))) return; const c = recCode(); if (await upd('config/admin', { rec: await recHash(c), at: Date.now() })) await ask('New recovery code', c + '\n\nWrite it on paper. It will not be shown again.', 'I have written it down'); return; }
+  if (a === 'leave') { if (await ask('Remove admin from this device?', 'You will need your PIN to use admin on this device again.', 'Remove', true)) { try { await S.fs.deleteDoc(D('admins/' + S.uid)); } catch (err) { /* ignore */ } ls.set('un', 0); ls.set('ph', ''); location.reload(); } return; }
   if (a === 'inst') { doInstall(); return; }
-  if (a === 'upd') { const n = await checkUpdate(true); if (!n) toast('Aap sabse naye version par hain (v' + VER + ').'); return; }
+  if (a === 'upd') { const n = await checkUpdate(true); if (!n) toast('You have the latest version (v' + VER + ').'); return; }
 }
 function onInput(e) {
   const t = e.target;
@@ -775,7 +775,7 @@ function onInput(e) {
   if (t.id === 'sdays') setPub({ days: +t.value });
   if (t.id === 'mtx') S.mdraft = t.value;
   if (t.id === 'mto') S.mto = t.value;
-  if (S.drawer && S.drawer.k === 'plan') { const f = S.drawer.f; if (t.id === 'pfs') f.start = t.value; if (t.id === 'pfd') f.days = t.value; if (t.id === 'pfe') f.end = t.value; if (/^pf/.test(t.id)) { const kv = $('#shade .kv b'); if (kv) kv.textContent = f.plan === 'lifetime' ? 'Kabhi nahi (Lifetime)' : dt(planEnd(f)); } }
+  if (S.drawer && S.drawer.k === 'plan') { const f = S.drawer.f; if (t.id === 'pfs') f.start = t.value; if (t.id === 'pfd') f.days = t.value; if (t.id === 'pfe') f.end = t.value; if (/^pf/.test(t.id)) { const kv = $('#shade .kv b'); if (kv) kv.textContent = f.plan === 'lifetime' ? 'Never (Lifetime)' : dt(planEnd(f)); } }
 }
 
 /* ---------- install on phone ---------- */
@@ -785,10 +785,10 @@ const isIOS = () => /iPhone|iPad|iPod/i.test(navigator.userAgent || '') || (navi
 const standalone = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
 function installed() { if (standalone()) ls.set('inst', 1); return !!ls.get('inst', 0); }
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); instEv = e; if (S.started) { installAsk(); render(); } });
-window.addEventListener('appinstalled', () => { ls.set('inst', 1); instEv = null; const d = $('#instDlg'); if (d) d.remove(); toast('Pranshu Layek Admin install ho gaya.'); render(); });
+window.addEventListener('appinstalled', () => { ls.set('inst', 1); instEv = null; const d = $('#instDlg'); if (d) d.remove(); toast('Pranshu Layek Admin is installed.'); render(); });
 async function doInstall() {
   if (instEv) { instEv.prompt(); const r = await instEv.userChoice.catch(() => null); instEv = null; if (r && r.outcome === 'accepted') ls.set('inst', 1); const d = $('#instDlg'); if (d) d.remove(); render(); return; }
-  ask('Install kaise karein', isIOS() ? 'Safari me neeche Share button dabayein, phir "Add to Home Screen" chunein.' : 'Chrome me upar ⋮ menu dabayein, phir "Install app" ya "Add to Home screen" chunein.', 'Theek hai');
+  ask('How to install', isIOS() ? 'In Safari, tap the Share button at the bottom, then choose "Add to Home Screen".' : 'In Chrome, tap the ⋮ menu at the top, then choose "Install app" or "Add to Home screen".', 'OK');
 }
 /* shown on phones only, once a day, until the app is installed */
 function installAsk() {
@@ -796,7 +796,7 @@ function installAsk() {
   if (!instEv && !isIOS()) return;
   if (ls.get('instAsk', '') === day()) return; ls.set('instAsk', day());
   const d = document.createElement('div'); d.id = 'instDlg'; d.className = 'dlg wn'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
-  d.innerHTML = '<div><div class="brand" style="justify-content:flex-start;margin-bottom:10px"><span class="logo">PL</span>Pranshu Layek Admin</div><h3>Phone par install karein</h3><p>Home screen par Pranshu Layek Admin ka apna icon banega. Ek tap me khulega, bina browser ke.' + (instEv ? '' : '\n\nSafari me neeche Share button dabayein, phir "Add to Home Screen" chunein.') + '</p><div class="rb"><button class="b" type="button" data-i="0">Baad me</button>' + (instEv ? '<button class="b pri" type="button" data-i="1">Install karein</button>' : '<button class="b pri" type="button" data-i="0">Theek hai</button>') + '</div></div>';
+  d.innerHTML = '<div><div class="brand" style="justify-content:flex-start;margin-bottom:10px"><span class="logo">PL</span>Pranshu Layek Admin</div><h3>Install on your phone</h3><p>Pranshu Layek Admin gets its own icon on your home screen and opens in one tap, without the browser.' + (instEv ? '' : '\n\nIn Safari, tap the Share button at the bottom, then choose "Add to Home Screen".') + '</p><div class="rb"><button class="b" type="button" data-i="0">Later</button>' + (instEv ? '<button class="b pri" type="button" data-i="1">Install</button>' : '<button class="b pri" type="button" data-i="0">OK</button>') + '</div></div>';
   d.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (!b) return; if (b.dataset.i === '1') doInstall(); else d.remove(); });
   document.body.appendChild(d);
 }
@@ -810,7 +810,7 @@ async function checkUpdate(manual) {
 function whatsNew() {
   const seen = ls.get('seen', ''); if (seen && !newer(VER, seen)) return; ls.set('seen', VER);
   const d = document.createElement('div'); d.className = 'dlg wn'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
-  d.innerHTML = '<div><h3>&#127881; Naya kya hai: v' + VER + '</h3><ul>' + WHATS_NEW.map((x) => '<li>' + x + '</li>').join('') + '</ul><p class="thx">&#10084;&#65039; Thank you for using this app. Made with care by <b>Pranshu Layek</b> &#10084;&#65039;</p><div class="rb"><button class="b pri" type="button">Theek hai</button></div></div>';
+  d.innerHTML = '<div><h3>&#127881; What&rsquo;s new in v' + VER + '</h3><ul>' + WHATS_NEW.map((x) => '<li>' + x + '</li>').join('') + '</ul><p class="thx">&#10084;&#65039; Thank you for using this app. Made with care by <b>Pranshu Layek</b> &#10084;&#65039;</p><div class="rb"><button class="b pri" type="button">OK</button></div></div>';
   d.querySelector('button').addEventListener('click', () => { d.remove(); setTimeout(installAsk, 400); }); document.body.appendChild(d); d.querySelector('button').focus();
 }
 
