@@ -1,6 +1,6 @@
 <img src="icon-192.png" alt="Pranshu Layek Admin logo" width="96" height="96">
 
-# Pranshu Layek Admin v1.8.0
+# Pranshu Layek Admin v1.9.0
 
 Control center for Label Cropper: approve devices, plans, work reports, notifications and messages. Works on phone and PC with the same live data.
 

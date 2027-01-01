@@ -370,6 +370,47 @@ html.thx *,html.thx *::before,html.thx *::after{transition:background-color .35s
 /* logo */
 .logo{background:none!important;padding:0;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
 .logo svg{display:block;width:100%;height:100%}
+/* brand is a link home */
+.home-lnk{border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-align:left;padding:0;border-radius:12px}
+.side .home-lnk{width:100%}
+.home-lnk:hover .logo{transform:scale(1.05)}.home-lnk .logo{transition:transform .2s}
+/* profile button and menu */
+button.av{border:0;cursor:pointer;font:inherit;font-weight:800;transition:transform .15s,box-shadow .15s}
+button.av:hover,button.av[aria-expanded=true]{box-shadow:0 0 0 3px var(--accSoft);transform:scale(1.04)}
+.av.lg{width:56px;height:56px;border-radius:28px;font-size:20px}
+.pfm{width:290px;padding:8px}
+.pfh{display:flex;align-items:center;gap:12px;padding:10px 8px 12px}.pfh b{display:block;font-size:16px}.pfh small{display:block;color:var(--mut);font-size:12.5px;font-weight:600}
+.pfh .av.lg{width:46px;height:46px;font-size:16px}
+.pfs{display:flex;flex-wrap:wrap;gap:6px;padding:0 8px 10px}.pfs .pill{display:inline-flex;align-items:center;gap:4px}
+.pfm .mi{display:flex;align-items:center;gap:10px}.pfm .mi .ic{color:var(--accInk)}
+.pfm .pfl{border-top:1px solid var(--line);margin-top:6px;padding-top:12px}.pfm kbd{margin-left:auto;font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+/* settings page */
+.sprof{display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,var(--h1),var(--h2));color:#fff;border-radius:20px;padding:20px 22px;box-shadow:var(--sh)}
+.sprof .av.lg{background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.35)}
+.sprof h2{margin:0;font-size:21px;color:#fff}.sprof p{margin:2px 0 10px;opacity:.9}
+.sprof .pfs{padding:0}.sprof .pill{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.28)}
+.sjmp{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}.sjmp::-webkit-scrollbar{display:none}
+.sjmp .chip{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.sset{scroll-margin-top:16px}
+.sh{display:flex;align-items:center;gap:12px;padding-bottom:10px}.sh h2{margin:0;font-size:18px}.sh p{margin:2px 0 0;color:var(--mut);font-size:13px}.sh>div{flex:1;min-width:0}
+.si{flex:none;width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--h1),var(--h2));color:#fff;display:flex;align-items:center;justify-content:center}
+.sset .setr{padding:13px 0}
+.ri{flex:none;width:36px;height:36px;border-radius:11px;background:var(--accSoft);color:var(--accInk);display:flex;align-items:center;justify-content:center}
+.sset.danger{border:1px solid var(--rBg)}.sset.danger .si{background:var(--rBg);color:var(--rTx)}.sset.danger .sh{padding:0}
+.thg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:6px}
+.tht{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:13px;padding:10px;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;text-align:left;transition:border-color .16s,transform .12s,box-shadow .16s}
+.tht:hover{border-color:var(--acc);transform:translateY(-1px)}
+.tht[aria-pressed=true]{border:2px solid var(--acc);box-shadow:0 0 0 3px var(--accSoft)}
+.thp{flex:none;display:flex;width:34px;height:34px;border-radius:10px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}.thp i{flex:1}
+.tht .ck{margin-left:auto;color:var(--accInk)}
+.sfoot{text-align:center;color:var(--mut);font-size:12.5px;margin:4px 0 0}
+@media (max-width:900px){
+  .sprof{padding:16px}.sprof .av.lg{width:48px;height:48px;font-size:17px}
+  .sset .setr{flex-wrap:wrap}.sset .setr .st{flex:1 1 60%}
+  .sset .setr>.b,.sset .setr>.cdd,.sset .setr>.step,.sset .setr>a.b{margin-left:50px}
+  .sset.danger .sh{flex-wrap:wrap}
+  .thg{grid-template-columns:1fr 1fr}
+}
 
 </style>
 </head>
@@ -387,15 +428,16 @@ html.thx *,html.thx *::before,html.thx *::after{transition:background-color .35s
 </div>
 <script>
 /* Pranshu Layek Admin: control center for Label Cropper. (c) Pranshu Layek. All rights reserved. */
-const VER = '1.8.0';
+const VER = '1.9.0';
 const CFG = {"apiKey":"AIzaSyDENrjcJw-ndnfqeDxwb-HCXDa_jvRG3p8","authDomain":"cv-label-admin.firebaseapp.com","projectId":"cv-label-admin","storageBucket":"cv-label-admin.firebasestorage.app","messagingSenderId":"846315656811","appId":"1:846315656811:web:d49094424cde26f201832e"};
 const FB = 'https://www.gstatic.com/firebasejs/11.0.2/';
 const DAY = 864e5;
 const WHATS_NEW = [
-  ['&#127912;', 'New logo', 'Pranshu Layek Admin has a new professional logo: the letters P and L joined in one line.'],
-  ['&#128241;', 'New app icon', 'The home screen and browser tab show the new logo. On some phones the icon updates after a day, or after you install the app again.'],
-  ['&#128172;', 'A shorter What&rsquo;s new', 'This window shows only what changed in the latest version and always fits your screen.']];
-const IC = { more: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z', home: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z', inbox: 'M4 4h16v12h-5l-2 3h-2l-2-3H4zM4 13h5l1 2h4l1-2h5', devices: 'M3 5h13v10H3zM7 19h5M19 8h2v11h-4V8z', plan: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5', chart: 'M4 20V10M10 20V4M16 20v-7M22 20H2', msg: 'M4 5h16v11H9l-5 4z', set: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2', check: 'M5 12l4 4 10-10', dl: 'M12 4v11M7 10l5 5 5-5M5 20h14', qr: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2z', bell: 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4', srch: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5', lock: 'M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3', x: 'M6 6l12 12M18 6L6 18', back: 'M15 6l-6 6 6 6' };
+  ['&#9881;&#65039;', 'New Settings page', 'Clear sections with icons: Security, Label Cropper, Appearance, App and Legal, with quick links at the top.'],
+  ['&#128100;', 'Profile menu', 'Tap PL at the top right for Settings, security, PIN, updates, legal information and Lock app now.'],
+  ['&#127968;', 'Tap the logo to go home', 'Tap Pranshu Layek Admin at the top, on PC or phone, to go back to the Overview.'],
+  ['&#127912;', 'Theme picker with previews', 'See each theme&rsquo;s colours before you pick it, and a proper Settings icon everywhere.']];
+const IC = { shield: 'M12 3l8 3v6c0 5-3.4 8.2-8 9.5C7.4 20.2 4 17 4 12V6z', key: 'M15 3a6 6 0 0 0-5.7 7.9L3 17.2V21h3.8v-2.3H9v-2.3h2.3l1.8-1.8A6 6 0 1 0 15 3zM16.5 6.5h.01', palette: 'M12 3a9 9 0 0 0 0 18c1.1 0 1.6-.7 1.6-1.6 0-1-.8-1.3-.8-2.2 0-.9.8-1.6 1.7-1.6H16a5 5 0 0 0 5-5C21 6.6 17 3 12 3zM7.5 11.5h.01M9.5 7.5h.01M14.5 7.5h.01M17 11h.01', refresh: 'M20 12a8 8 0 1 1-2.3-5.7L20 8.6M20 4v4.6h-4.6', doc: 'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6', trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13', user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0', clock: 'M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', users: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 6.5M21.5 20a6.5 6.5 0 0 0-4.5-6.2', cal: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5', more: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z', home: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z', inbox: 'M4 4h16v12h-5l-2 3h-2l-2-3H4zM4 13h5l1 2h4l1-2h5', devices: 'M3 5h13v10H3zM7 19h5M19 8h2v11h-4V8z', plan: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5', chart: 'M4 20V10M10 20V4M16 20v-7M22 20H2', msg: 'M4 5h16v11H9l-5 4z', set: 'M19.4 10.3 L21.9 10.7 L21.9 13.3 L19.4 13.7 L18.4 16.1 L19.9 18.1 L18.1 19.9 L16.1 18.4 L13.7 19.4 L13.3 21.9 L10.7 21.9 L10.3 19.4 L7.9 18.4 L5.9 19.9 L4.1 18.1 L5.6 16.1 L4.6 13.7 L2.1 13.3 L2.1 10.7 L4.6 10.3 L5.6 7.9 L4.1 5.9 L5.9 4.1 L7.9 5.6 L10.3 4.6 L10.7 2.1 L13.3 2.1 L13.7 4.6 L16.1 5.6 L18.1 4.1 L19.9 5.9 L18.4 7.9Z M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z', check: 'M5 12l4 4 10-10', dl: 'M12 4v11M7 10l5 5 5-5M5 20h14', qr: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2z', bell: 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4', srch: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5', lock: 'M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3', x: 'M6 6l12 12M18 6L6 18', back: 'M15 6l-6 6 6 6' };
 const THEMES = [
   ['saffron', 'Saffron', '#14171C', '#E05A0B', 'light', 'Classic'], ['royal', 'Royal Blue', '#0E1B3D', '#2F5BEA', 'light', 'Classic'], ['emerald', 'Emerald', '#0B2620', '#0B8457', 'light', 'Classic'], ['light', 'Clean Light', '#FFFFFF', '#1F2937', 'light', 'Classic'], ['dark', 'Dark', '#0A0C0F', '#FF7A2F', 'dark', 'Classic'],
   ['gold', 'Midnight Gold', '#0B1328', '#C9A646', 'dark', 'Elegant'], ['steel', 'Graphite Steel', '#15171C', '#7FA7C9', 'dark', 'Elegant'], ['wine', 'Royal Wine', '#230B13', '#D9B98C', 'dark', 'Elegant'], ['forest', 'Forest Brass', '#0C1D18', '#B8935A', 'dark', 'Elegant'], ['ocean', 'Ocean Teal', '#0A2030', '#3FB8AF', 'dark', 'Elegant'], ['ivory', 'Ivory Classic', '#1D2A44', '#B08D57', 'light', 'Elegant'],
@@ -698,23 +740,35 @@ function draw() {
   const thBtn = '<div class="dd"><button class="hb" type="button" data-a="thm" aria-expanded="' + (S.menu === 'th') + '" aria-haspopup="true"><span class="swc" style="' + sw(th) + '"></span><span class="thn">' + th[1] + '</span> &#9662;</button>' + thMenu + '</div>';
   const ntBtn = '<div class="dd"><button class="hb sq" type="button" data-a="ntm" aria-expanded="' + (S.menu === 'nt') + '" aria-label="Notifications' + (unread ? ', ' + unread + ' new' : '') + '">' + ic('bell') + badge(unread) + '</button>' + ntMenu + '</div>';
   const lockOn = !!S.pub.lock;
+  const A = alGet(), me = S.devices[S.uid], meName = (me && me.name) || devLabel();
+  const pfMenu = S.menu === 'pf' ? '<div class="menu pfm" role="menu" aria-label="Profile"><div class="pfh"><span class="av lg" aria-hidden="true">PL</span><span><b>Pranshu Layek</b><small>Admin &middot; ' + esc(meName) + '</small></span></div>' +
+    '<div class="pfs"><span class="pill ' + (A && A.on ? 'p-ok' : 'p-w') + '">' + ic('lock', 13) + ' App lock ' + (A && A.on ? 'on' : 'off') + '</span><span class="pill p-g">v' + VER + '</span><span class="pill ' + (S.online ? 'p-ok' : 'p-r') + '">' + (S.online ? 'Online' : 'Offline') + '</span></div>' +
+    '<button class="mi" type="button" role="menuitem" data-v="set">' + ic('set', 18) + 'Settings</button>' +
+    '<button class="mi" type="button" role="menuitem" data-a="sgo" data-x="s-sec">' + ic('shield', 18) + 'Security and app lock</button>' +
+    '<button class="mi" type="button" role="menuitem" data-a="chpin">' + ic('key', 18) + 'Change admin PIN</button>' +
+    '<button class="mi" type="button" role="menuitem" data-a="upd">' + ic('refresh', 18) + 'Check for updates</button>' +
+    (installed() ? '' : '<button class="mi" type="button" role="menuitem" data-a="inst">' + ic('dl', 18) + 'Install app</button>') +
+    '<button class="mi" type="button" role="menuitem" data-a="sgo" data-x="s-legal">' + ic('doc', 18) + 'Legal information</button>' +
+    '<button class="mi pfl" type="button" role="menuitem" data-a="lockapp">' + ic('lock', 18) + 'Lock app now<kbd>Alt+L</kbd></button></div>' : '';
+  const pfBtn = '<div class="dd"><button class="av" type="button" data-a="prof" aria-haspopup="true" aria-expanded="' + (S.menu === 'pf') + '" aria-label="Profile menu" title="Profile">PL</button>' + pfMenu + '</div>';
   const lkBtn = '<button class="hb sq" type="button" data-a="lockapp" aria-label="Lock app now" title="Lock app now (Alt+L)" aria-keyshortcuts="Alt+L">' + ic('lock') + '</button>';
-  $('#side').innerHTML = '<div class="brand">' + LOGO + '<span>Pranshu Layek Admin<small>Control center</small></span></div>' +
+  $('#side').innerHTML = '<button class="brand home-lnk" type="button" data-v="home" aria-label="Pranshu Layek Admin, go to Overview">' + LOGO + '<span>Pranshu Layek Admin<small>Control center</small></span></button>' +
     '<div class="proj"><small>Project</small><b>Label Cropper<span>1 of 4</span></b><small style="margin-top:4px">Factory Manager, Bullz Ad and HisaabKitaab later</small></div>' +
     '<label class="srch">' + ic('srch', 16) + '<input id="q" placeholder="Search" value="' + esc(S.q) + '" aria-label="Search devices or sellers"><kbd>Ctrl K</kbd></label>' +
     VIEWS.map((v) => { const n = v[0] === 'req' ? (pc ? '<span class="n red">' + pc + '</span>' : '') : v[0] === 'dev' ? '<span class="n">' + Object.keys(S.devices).length + '</span>' : v[0] === 'plans' ? '<span class="n">' + bizList().length + '</span>' : v[0] === 'msg' ? '<span class="n off">' + (S.pub.msgOn ? 'ON' : 'OFF') + '</span>' : ''; return '<button class="nav" type="button" data-v="' + v[0] + '"' + (S.view === v[0] ? ' aria-current="page"' : '') + '>' + ic(v[2], 19) + v[1] + n + '</button>'; }).join('') +
     '<div class="sync' + (S.online ? '' : ' off') + '"><i></i>' + (S.online ? 'Phone and PC in sync, live' : 'No internet') + '</div>';
-  $('#mtop').innerHTML = '<div class="brand">' + LOGO + 'PL Admin</div>' + thBtn.replace('<span class="thn">' + th[1] + '</span> &#9662;', '') + ntBtn + lkBtn + '<button class="hb sq" type="button" data-v="set" aria-label="Settings" title="Settings"' + (S.view === 'set' ? ' aria-current="page"' : '') + '>' + ic('set') + '</button>';
+  $('#mtop').innerHTML = '<button class="brand home-lnk" type="button" data-v="home" aria-label="PL Admin, go to Home">' + LOGO + 'PL Admin</button>' + thBtn.replace('<span class="thn">' + th[1] + '</span> &#9662;', '') + ntBtn + lkBtn + '<button class="hb sq" type="button" data-v="set" aria-label="Settings" title="Settings"' + (S.view === 'set' ? ' aria-current="page"' : '') + '>' + ic('set') + '</button>';
   const titles = { home: ['Hello, Pranshu', new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })], req: ['New requests', 'Only you can approve'], dev: ['Devices', 'Who is connected, since when, and through which PC'], plans: ['Plans and validity', 'Each business plan, extended in one tap'], rep: ['Reports', 'Who worked when, for how long, and what was done'], msg: ['Messages', 'Send a short message to devices (optional)'], set: ['Settings', 'App lock, device lock, PIN, themes and updates'] };
   const T = titles[S.view];
   $('#top').innerHTML = '<div class="ttl"><h1>' + T[0] + '</h1><p>' + esc(T[1]) + '</p></div>' +
-    '<button class="hb" type="button" data-a="lock" role="switch" aria-checked="' + lockOn + '" title="Device lock: who can use Label Cropper">Device lock <span class="sw" aria-hidden="true" aria-checked="' + lockOn + '" style="pointer-events:none"></span><span style="font-size:12.5px;color:var(--mut)">' + (lockOn ? 'Approved devices only' : 'List only') + '</span></button>' + thBtn + ntBtn + lkBtn + '<span class="av" aria-hidden="true">PL</span>';
+    '<button class="hb" type="button" data-a="lock" role="switch" aria-checked="' + lockOn + '" title="Device lock: who can use Label Cropper">Device lock <span class="sw" aria-hidden="true" aria-checked="' + lockOn + '" style="pointer-events:none"></span><span style="font-size:12.5px;color:var(--mut)">' + (lockOn ? 'Approved devices only' : 'List only') + '</span></button>' + thBtn + ntBtn + lkBtn + pfBtn;
   $('#tabs').innerHTML = VIEWS.slice(0, 4).map((v) => '<button class="tab" type="button" data-v="' + v[0] + '"' + (S.view === v[0] ? ' aria-current="page"' : '') + '>' + ic(v[2], 21) + v[1].replace('Overview', 'Home') + (v[0] === 'req' ? badge(pc) : '') + '</button>').join('') +
     '<button class="tab" type="button" data-a="pop" data-x="more" aria-haspopup="dialog"' + (['rep', 'msg', 'set'].includes(S.view) ? ' aria-current="page"' : '') + '>' + ic('more', 21) + 'More' + (S.pub.msgOn ? '' : '') + '</button>';
   const fn = { home: vHome, req: vReq, dev: vDev, plans: vPlans, rep: vRep, msg: vMsg, set: vSet }[S.view];
   const act = document.activeElement, aid = act && act.id, pos = act && act.selectionStart;
   const vch = S.view !== S.lastView; S.lastView = S.view; const mnew = S.menu && S.menu !== S.lastMenu; S.lastMenu = S.menu;
   const vw = $('#view'); vw.innerHTML = fn();
+  if (S.scrollTo) { const id2 = S.scrollTo; S.scrollTo = ''; setTimeout(() => { const el = document.getElementById(id2); if (el) el.scrollIntoView({ block: 'start' }); }, 30); }
   if (vch) { vw.classList.remove('vin'); void vw.offsetWidth; vw.classList.add('vin'); clearTimeout(S.vinT); S.vinT = setTimeout(() => vw.classList.remove('vin'), 480); }
   if (mnew) document.querySelectorAll('.menu').forEach((m) => m.classList.add('mnew'));
   if (aid) { const el = document.getElementById(aid); if (el && el !== act) { el.focus(); try { if (pos != null) el.setSelectionRange(pos, pos); } catch (e) { /* ignore */ } } }
@@ -819,18 +873,39 @@ function vMsg() {
     '<section class="card"><div class="ch"><h2>Sent messages</h2></div>' + (M.length ? M.map((m) => '<div class="msg"><span class="mt"><p>' + esc(m.t) + '</p><span>' + esc((m.to === 'all' ? 'All devices' : devName(m.to)) + ', ' + dtt(m.at)) + '</span></span><button class="b ghost" type="button" data-a="mdel" data-id="' + esc(m.id) + '" style="color:var(--rTx)">Delete</button></div>').join('') : '<div class="empty">No messages sent yet.</div>') + '</section>';
 }
 function vSet() {
-  const P = S.pub, ads = Object.entries(S.admins);
-  const sw = (k, on, b, s) => '<div class="setr"><span class="st"><b>' + b + '</b><span>' + s + '</span></span><button class="sw" type="button" role="switch" aria-checked="' + !!on + '" aria-label="' + b + '" data-a="' + k + '"></button></div>';
-  return '<section class="card">' + sw('lock', P.lock, 'Device lock', 'On: the app works only on approved devices. Off: everyone can use it and new devices are only added to the list.') + sw('qra', P.qrAuto, 'Phones linked by a PC QR start at once', 'Only through the QR of an approved PC. You see who joined in Devices and in notifications. When off, you approve every phone yourself.') +
-    '<div class="setr"><span class="st"><b>Revoke inactive devices</b><span>A device not opened for this long is stopped.</span></span>' + cdd('sdays', P.days == null ? 30 : P.days, [[0, 'Never'], [7, '7 days'], [15, '15 days'], [30, '30 days'], [60, '60 days'], [90, '90 days']], '') + '</div>' +
-    '<div class="setr"><span class="st"><b>Device limit for new businesses</b><span>You are asked before approving more devices than this.</span></span><span class="step"><button type="button" data-a="lim" data-x="-1" aria-label="Fewer">-</button>' + (P.limit || 3) + '<button type="button" data-a="lim" data-x="1" aria-label="More">+</button></span></div></section>' +
-    '<section class="card"><div class="ch"><h2>Admin security</h2></div><div class="setr"><span class="st"><b>Change PIN</b><span>Enter your current PIN, then choose a new one.</span></span><button class="b" type="button" data-a="chpin">Change</button></div><div class="setr"><span class="st"><b>New recovery code</b><span>The old code stops working.</span></span><button class="b" type="button" data-a="newrec">Create</button></div>' +
-    '<div class="setr"><span class="st"><b>Admin devices</b><span>' + ads.map(([id, a]) => esc(devName(id) !== 'Unknown device' ? devName(id) : a.name) + (id === S.uid ? ' (this device)' : '')).join(', ') + '</span></span></div><div class="setr"><span class="st"><b>Remove admin from this device</b><span>You will need your PIN to use admin on this device again.</span></span><button class="b no" type="button" data-a="leave">Remove</button></div></section>' +
-    '<section class="card"><div class="ch"><h2>App lock</h2><span>This device only</span></div>' + (alGet() ? sw('altog', alGet().on, 'App lock', 'Ask for a 4-digit PIN each time Admin opens on this device.') + '<div class="setr"><span class="st"><b>Lock after</b><span>How long Admin can stay in the background before it asks again.</span></span>' + cdd('altime', alGet().t == null ? 5 : alGet().t, [[0, 'Immediately'], [1, '1 minute'], [5, '5 minutes'], [30, '30 minutes']], '') + '</div><div class="setr"><span class="st"><b>Change app lock PIN</b><span>Enter the current 4 digits, then choose new ones.</span></span><button class="b" type="button" data-a="alch">Change</button></div>' : '<div class="setr"><span class="st"><b>App lock is not set up</b><span>Ask for a 4-digit PIN each time Admin opens on this device.</span></span><button class="b pri" type="button" data-a="alset">Set up</button></div>') + '</section>' +
-    '<section class="card"><div class="ch"><h2>Theme</h2></div><div class="chips">' + THEMES.map((t, i) => (i === 0 || THEMES[i - 1][5] !== t[5] ? '<div class="mg" style="flex-basis:100%">' + t[5] + '</div>' : '') + '<button class="chip" type="button" data-th="' + t[0] + '" aria-pressed="' + (ls.get('th', 'saffron') === t[0]) + '"><span class="swc" style="display:inline-block;vertical-align:middle;margin-right:6px;background:linear-gradient(135deg,' + t[2] + ' 50%,' + t[3] + ' 50%)"></span>' + t[1] + '</button>').join('') + '</div></section>' +
-    '<section class="card"><div class="setr"><span class="st"><b>App install</b><span>' + (installed() ? 'Installed on this device &#10003;' : 'Install Pranshu Layek Admin as its own app on your phone or PC.') + '</span></span>' + (installed() ? '<span class="pill p-ok">Installed</span>' : '<button class="b pri" type="button" data-a="inst">Install</button>') + '</div></section>' +
-    '<section class="card"><div class="ch"><h2>Legal information</h2></div><div class="setr"><span class="st"><b>Licence</b><span>&copy; 2026 Pranshu Layek. All rights reserved. For the owner&rsquo;s use only; it may not be copied, sold or hosted elsewhere.</span></span><a class="b" href="LICENSE.txt" target="_blank" rel="noopener">Read</a></div><div class="setr"><span class="st"><b>Open-source licences</b><span>Firebase JavaScript SDK, Google LLC, Apache License 2.0.</span></span><a class="b" href="THIRD-PARTY-LICENSES.txt" target="_blank" rel="noopener">Read</a></div><div class="setr"><span class="st"><b>Privacy</b><span>Devices share only their name, business, device type, app open and close times and work counts, to approve access and show reports. No customer details. Work records are deleted after about 35 days.</span></span></div></section>' +
-    '<section class="card"><div class="setr"><span class="st"><b>Pranshu Layek Admin v' + VER + '</b><span>New versions install by themselves.</span></span><button class="b" type="button" data-a="upd">&#128260; Check for updates</button></div><p style="margin:8px 0 0;color:var(--mut);font-size:12.5px">&copy; 2026 Pranshu Layek. All rights reserved.</p></section>';
+  const P = S.pub, ads = Object.entries(S.admins), A = alGet(), th = ls.get('th', 'saffron');
+  const row = (icn, b, sub, ctl, cls) => '<div class="setr' + (cls ? ' ' + cls : '') + '"><span class="ri" aria-hidden="true">' + ic(icn, 18) + '</span><span class="st"><b>' + b + '</b><span>' + sub + '</span></span>' + (ctl || '') + '</div>';
+  const tog = (k, on, b) => '<button class="sw" type="button" role="switch" aria-checked="' + !!on + '" aria-label="' + b + '" data-a="' + k + '"></button>';
+  const head = (id, icn, t, sub) => '<section class="card sset" id="' + id + '"><div class="sh"><span class="si" aria-hidden="true">' + ic(icn, 20) + '</span><div><h2>' + t + '</h2><p>' + sub + '</p></div></div>';
+  const me = S.devices[S.uid], meName = (me && me.name) || devLabel();
+  const jump = [['s-sec', 'shield', 'Security'], ['s-lc', 'devices', 'Label Cropper'], ['s-look', 'palette', 'Appearance'], ['s-app', 'dl', 'App'], ['s-legal', 'doc', 'Legal']];
+  return '<section class="sprof"><span class="av lg" aria-hidden="true">PL</span><div class="spt"><h2>Pranshu Layek</h2><p>Admin &middot; ' + esc(meName) + '</p><div class="pfs"><span class="pill ' + (A && A.on ? 'p-ok' : 'p-w') + '">App lock ' + (A && A.on ? 'on' : 'off') + '</span><span class="pill ' + (P.lock ? 'p-ok' : 'p-w') + '">Device lock ' + (P.lock ? 'on' : 'off') + '</span><span class="pill p-g">v' + VER + '</span></div></div></section>' +
+    '<nav class="sjmp" aria-label="Settings sections">' + jump.map((x) => '<button class="chip" type="button" data-a="sjump" data-x="' + x[0] + '">' + ic(x[1], 15) + x[2] + '</button>').join('') + '</nav>' +
+    head('s-sec', 'shield', 'Security', 'Keep Admin private on every device') +
+    (A ? row('lock', 'App lock', 'Ask for a 4-digit PIN each time Admin opens on this device.', tog('altog', A.on, 'App lock')) +
+      row('clock', 'Lock after', 'How long Admin can stay in the background before it asks again.', cdd('altime', A.t == null ? 5 : A.t, [[0, 'Immediately'], [1, '1 minute'], [5, '5 minutes'], [30, '30 minutes']], '')) +
+      row('key', 'Change app lock PIN', 'Enter the current 4 digits, then choose new ones.', '<button class="b" type="button" data-a="alch">Change</button>')
+      : row('lock', 'App lock is not set up', 'Ask for a 4-digit PIN each time Admin opens on this device.', '<button class="b pri" type="button" data-a="alset">Set up</button>')) +
+    row('lock', 'Lock app now', 'Lock Admin straight away. Shortcut on PC: Alt+L.', '<button class="b" type="button" data-a="lockapp">Lock now</button>') +
+    row('key', 'Change admin PIN', 'The 6-digit PIN for new devices and recovery.', '<button class="b" type="button" data-a="chpin">Change</button>') +
+    row('shield', 'New recovery code', 'Makes a new code. The old code stops working.', '<button class="b" type="button" data-a="newrec">Create</button>') +
+    row('users', 'Admin devices', ads.map(([id, a]) => esc(devName(id) !== 'Unknown device' ? devName(id) : a.name) + (id === S.uid ? ' (this device)' : '')).join(', ') || 'Only this device', '<span class="pill p-a">' + ads.length + '</span>') + '</section>' +
+    head('s-lc', 'devices', 'Label Cropper control', 'Who can use Label Cropper, and for how long') +
+    row('devices', 'Device lock', 'On: only approved devices can use the app. Off: everyone can use it and new devices are only added to the list.', tog('lock', P.lock, 'Device lock')) +
+    row('qr', 'Phones linked by a PC QR start at once', 'Only through the QR of an approved PC. When off, you approve every phone yourself.', tog('qra', P.qrAuto, 'Phones linked by a PC QR start at once')) +
+    row('clock', 'Revoke inactive devices', 'A device not opened for this long is stopped.', cdd('sdays', P.days == null ? 30 : P.days, [[0, 'Never'], [7, '7 days'], [15, '15 days'], [30, '30 days'], [60, '60 days'], [90, '90 days']], '')) +
+    row('users', 'Device limit for new businesses', 'You are asked before approving more devices than this.', '<span class="step"><button type="button" data-a="lim" data-x="-1" aria-label="Fewer">-</button>' + (P.limit || 3) + '<button type="button" data-a="lim" data-x="1" aria-label="More">+</button></span>') + '</section>' +
+    head('s-look', 'palette', 'Appearance', 'Pick the look you like. It is saved on this device.') +
+    THEMES.map((t, i) => (i === 0 || THEMES[i - 1][5] !== t[5] ? (i ? '</div>' : '') + '<div class="mg">' + t[5] + '</div><div class="thg">' : '') + '<button class="tht" type="button" data-th="' + t[0] + '" aria-pressed="' + (th === t[0]) + '"><span class="thp"><i style="background:' + t[2] + '"></i><i style="background:' + t[3] + '"></i></span><span>' + t[1] + '</span>' + (th === t[0] ? '<span class="ck">&#10003;</span>' : '') + '</button>').join('') + '</div></section>' +
+    head('s-app', 'dl', 'App', 'Install, updates and version') +
+    row('dl', 'Install app', installed() ? 'Installed on this device &#10003;' : 'Install Pranshu Layek Admin as its own app on your phone or PC.', installed() ? '<span class="pill p-ok">Installed</span>' : '<button class="b pri" type="button" data-a="inst">Install</button>') +
+    row('refresh', 'Pranshu Layek Admin v' + VER, 'New versions install by themselves.', '<button class="b" type="button" data-a="upd">Check for updates</button>') + '</section>' +
+    head('s-legal', 'doc', 'Legal information', 'Licence, open-source licences and privacy') +
+    row('doc', 'Licence', '&copy; 2026 Pranshu Layek. All rights reserved. For the owner&rsquo;s use only; it may not be copied, sold or hosted elsewhere.', '<a class="b" href="LICENSE.txt" target="_blank" rel="noopener">Read</a>') +
+    row('doc', 'Open-source licences', 'Firebase JavaScript SDK, Google LLC, Apache License 2.0.', '<a class="b" href="THIRD-PARTY-LICENSES.txt" target="_blank" rel="noopener">Read</a>') +
+    row('shield', 'Privacy', 'Devices share only their name, business, device type, app open and close times and work counts, to approve access and show reports. No customer details. Work records are deleted after about 35 days.', '') + '</section>' +
+    '<section class="card sset danger"><div class="sh"><span class="si" aria-hidden="true">' + ic('trash', 20) + '</span><div><h2>Remove admin from this device</h2><p>You will need your admin PIN to use Admin on this device again.</p></div><button class="b no" type="button" data-a="leave">Remove</button></div></section>' +
+    '<p class="sfoot">&copy; 2026 Pranshu Layek. All rights reserved.</p>';
 }
 
 /* ---------- list popups (tap a number) ---------- */
@@ -990,6 +1065,8 @@ async function onClick(e) {
   if (a === 'pclose') { closePop(); return; }
   if (a === 'pdev') { closePop(false, true); openDrawer({ k: 'dev', id }); return; }
   if (a === 'hold' || a === 'resume' || a === 'pcancel') { await planState(id, a); return; }
+  if (a === 'prof') { S.menu = S.menu === 'pf' ? '' : 'pf'; render(); return; }
+  if (a === 'sgo' || a === 'sjump') { S.menu = ''; if (S.pop) closePop(false, true); if (S.view !== 'set') { setView('set'); S.scrollTo = t.dataset.x; render(); } else { const el = document.getElementById(t.dataset.x); if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); render(); } return; }
   if (a === 'thm' || a === 'ntm') { S.menu = S.menu === (a === 'thm' ? 'th' : 'nt') ? '' : (a === 'thm' ? 'th' : 'nt'); render(); return; }
   if (a === 'readall') { await S.fs.setDoc(D('config/astate'), { read: Date.now() }, { merge: true }).catch(() => toast('That did not work.')); return; }
   if (a === 'clearall') { const n = Date.now(); await S.fs.setDoc(D('config/astate'), { read: n, clr: n }, { merge: true }).catch(() => toast('That did not work.')); return; }
