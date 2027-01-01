@@ -8,8 +8,9 @@
 <meta name="theme-color" content="#14171C">
 <meta name="robots" content="noindex,nofollow">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -366,6 +367,9 @@ html.thx *,html.thx *::before,html.thx *::after{transition:background-color .35s
 .wnl b{display:block;font-size:15px;margin-bottom:2px}.wnl li>span:last-child{font-size:13.5px;color:var(--mut);line-height:1.45}
 .wnf{padding:12px 22px 18px;border-top:1px solid var(--line);background:var(--card)}
 .wnf .thx{margin:0 0 12px}
+/* logo */
+.logo{background:none!important;padding:0;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+.logo svg{display:block;width:100%;height:100%}
 
 </style>
 </head>
@@ -383,20 +387,20 @@ html.thx *,html.thx *::before,html.thx *::after{transition:background-color .35s
 </div>
 <script>
 /* Pranshu Layek Admin: control center for Label Cropper. (c) Pranshu Layek. All rights reserved. */
-const VER = '1.7.1';
+const VER = '1.8.0';
 const CFG = {"apiKey":"AIzaSyDENrjcJw-ndnfqeDxwb-HCXDa_jvRG3p8","authDomain":"cv-label-admin.firebaseapp.com","projectId":"cv-label-admin","storageBucket":"cv-label-admin.firebasestorage.app","messagingSenderId":"846315656811","appId":"1:846315656811:web:d49094424cde26f201832e"};
 const FB = 'https://www.gstatic.com/firebasejs/11.0.2/';
 const DAY = 864e5;
 const WHATS_NEW = [
-  ['&#128274;', 'Lock app now', 'A lock button at the top on PC and phone. On PC, Alt+L does the same.'],
-  ['&#9881;&#65039;', 'Settings on the phone', 'A Settings button at the top, and a More tab with Reports, Messages and Settings.'],
-  ['&#10024;', 'Smoother and easier', 'Soft animations everywhere. The phone Back button closes panels and goes to the previous page.'],
-  ['&#128172;', 'A shorter What&rsquo;s new', 'This window now shows only what changed in the latest version and always fits your screen.']];
+  ['&#127912;', 'New logo', 'Pranshu Layek Admin has a new professional logo: the letters P and L joined in one line.'],
+  ['&#128241;', 'New app icon', 'The home screen and browser tab show the new logo. On some phones the icon updates after a day, or after you install the app again.'],
+  ['&#128172;', 'A shorter What&rsquo;s new', 'This window shows only what changed in the latest version and always fits your screen.']];
 const IC = { more: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z', home: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z', inbox: 'M4 4h16v12h-5l-2 3h-2l-2-3H4zM4 13h5l1 2h4l1-2h5', devices: 'M3 5h13v10H3zM7 19h5M19 8h2v11h-4V8z', plan: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5', chart: 'M4 20V10M10 20V4M16 20v-7M22 20H2', msg: 'M4 5h16v11H9l-5 4z', set: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2', check: 'M5 12l4 4 10-10', dl: 'M12 4v11M7 10l5 5 5-5M5 20h14', qr: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2z', bell: 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4', srch: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5', lock: 'M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3', x: 'M6 6l12 12M18 6L6 18', back: 'M15 6l-6 6 6 6' };
 const THEMES = [
   ['saffron', 'Saffron', '#14171C', '#E05A0B', 'light', 'Classic'], ['royal', 'Royal Blue', '#0E1B3D', '#2F5BEA', 'light', 'Classic'], ['emerald', 'Emerald', '#0B2620', '#0B8457', 'light', 'Classic'], ['light', 'Clean Light', '#FFFFFF', '#1F2937', 'light', 'Classic'], ['dark', 'Dark', '#0A0C0F', '#FF7A2F', 'dark', 'Classic'],
   ['gold', 'Midnight Gold', '#0B1328', '#C9A646', 'dark', 'Elegant'], ['steel', 'Graphite Steel', '#15171C', '#7FA7C9', 'dark', 'Elegant'], ['wine', 'Royal Wine', '#230B13', '#D9B98C', 'dark', 'Elegant'], ['forest', 'Forest Brass', '#0C1D18', '#B8935A', 'dark', 'Elegant'], ['ocean', 'Ocean Teal', '#0A2030', '#3FB8AF', 'dark', 'Elegant'], ['ivory', 'Ivory Classic', '#1D2A44', '#B08D57', 'light', 'Elegant'],
   ['neon', 'Neon Purple', '#200A40', '#FF4FA3', 'dark', 'Vibrant'], ['electric', 'Electric Blue', '#072050', '#00E0C6', 'dark', 'Vibrant'], ['sunset', 'Sunset Fire', '#45100C', '#FFC93C', 'dark', 'Vibrant'], ['tropical', 'Tropical', '#03302B', '#C6FF4D', 'dark', 'Vibrant'], ['mango', 'Mango', '#E65100', '#FFFFFF', 'light', 'Vibrant'], ['flame', 'Midnight Flame', '#151935', '#FF6B35', 'dark', 'Vibrant'], ['ruby', 'Ruby', '#C2185B', '#FFFFFF', 'light', 'Vibrant'], ['festive', 'Festive Green', '#0D3214', '#FFD54F', 'dark', 'Vibrant']];
+const LOGO = '<span class="logo" aria-hidden="true"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="26" fill="#14171C"/><path d="M0 74 L74 0 A26 26 0 0 1 100 26 V74 A26 26 0 0 1 74 100 H26 A26 26 0 0 1 0 74 Z" fill="#E05A0B"/><path d="M28 80 V22 H52 C65 22 73 30 73 42 C73 54 65 62 52 62 H40 M28 80 H77" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
 const VIEWS = [['home', 'Overview', 'home'], ['req', 'Requests', 'inbox'], ['dev', 'Devices', 'devices'], ['plans', 'Plans', 'plan'], ['rep', 'Reports', 'chart'], ['msg', 'Messages', 'msg'], ['set', 'Settings', 'set']];
 const PLAN_T = [['weekly', 'Weekly'], ['monthly', 'Monthly'], ['yearly', 'Yearly'], ['days', 'Number of days'], ['custom', 'Custom date'], ['lifetime', 'Lifetime']];
 const AVC = ['#E05A0B', '#2F5BEA', '#0B8457', '#7C3AED', '#B45309', '#0E7490'];
@@ -480,7 +484,7 @@ function lockScreen(mode, o) {
   L.len = /^al/.test(mode) ? 4 : 6;
   $('#app').hidden = true; $('#boot').hidden = true;
   const w = $('#lock'); w.hidden = false;
-  let h = '<div class="lockbox"><div class="brand"><span class="logo">PL</span>Pranshu Layek Admin</div>';
+  let h = '<div class="lockbox"><div class="brand">' + LOGO + 'Pranshu Layek Admin</div>';
   const pad = '<div class="dots" aria-hidden="true">' + Array.from({ length: L.len }, (x, i) => i).map((i) => '<i' + (i < L.pin.length ? ' class="on"' : '') + '></i>').join('') + '</div><div class="perr" id="perr" aria-live="polite"></div>' +
     '<input id="pinIn" inputmode="numeric" autocomplete="one-time-code" maxlength="' + L.len + '" aria-label="PIN" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px">' +
     '<div class="pad">' + ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '&#9003;'].map((k) => k ? '<button type="button" data-k="' + (k === '&#9003;' ? 'del' : k) + '" aria-label="' + (k === '&#9003;' ? 'Delete' : k) + '">' + k + '</button>' : '<span></span>').join('') + '</div>';
@@ -695,12 +699,12 @@ function draw() {
   const ntBtn = '<div class="dd"><button class="hb sq" type="button" data-a="ntm" aria-expanded="' + (S.menu === 'nt') + '" aria-label="Notifications' + (unread ? ', ' + unread + ' new' : '') + '">' + ic('bell') + badge(unread) + '</button>' + ntMenu + '</div>';
   const lockOn = !!S.pub.lock;
   const lkBtn = '<button class="hb sq" type="button" data-a="lockapp" aria-label="Lock app now" title="Lock app now (Alt+L)" aria-keyshortcuts="Alt+L">' + ic('lock') + '</button>';
-  $('#side').innerHTML = '<div class="brand"><span class="logo">PL</span><span>Pranshu Layek Admin<small>Control center</small></span></div>' +
+  $('#side').innerHTML = '<div class="brand">' + LOGO + '<span>Pranshu Layek Admin<small>Control center</small></span></div>' +
     '<div class="proj"><small>Project</small><b>Label Cropper<span>1 of 4</span></b><small style="margin-top:4px">Factory Manager, Bullz Ad and HisaabKitaab later</small></div>' +
     '<label class="srch">' + ic('srch', 16) + '<input id="q" placeholder="Search" value="' + esc(S.q) + '" aria-label="Search devices or sellers"><kbd>Ctrl K</kbd></label>' +
     VIEWS.map((v) => { const n = v[0] === 'req' ? (pc ? '<span class="n red">' + pc + '</span>' : '') : v[0] === 'dev' ? '<span class="n">' + Object.keys(S.devices).length + '</span>' : v[0] === 'plans' ? '<span class="n">' + bizList().length + '</span>' : v[0] === 'msg' ? '<span class="n off">' + (S.pub.msgOn ? 'ON' : 'OFF') + '</span>' : ''; return '<button class="nav" type="button" data-v="' + v[0] + '"' + (S.view === v[0] ? ' aria-current="page"' : '') + '>' + ic(v[2], 19) + v[1] + n + '</button>'; }).join('') +
     '<div class="sync' + (S.online ? '' : ' off') + '"><i></i>' + (S.online ? 'Phone and PC in sync, live' : 'No internet') + '</div>';
-  $('#mtop').innerHTML = '<div class="brand"><span class="logo">PL</span>PL Admin</div>' + thBtn.replace('<span class="thn">' + th[1] + '</span> &#9662;', '') + ntBtn + lkBtn + '<button class="hb sq" type="button" data-v="set" aria-label="Settings" title="Settings"' + (S.view === 'set' ? ' aria-current="page"' : '') + '>' + ic('set') + '</button>';
+  $('#mtop').innerHTML = '<div class="brand">' + LOGO + 'PL Admin</div>' + thBtn.replace('<span class="thn">' + th[1] + '</span> &#9662;', '') + ntBtn + lkBtn + '<button class="hb sq" type="button" data-v="set" aria-label="Settings" title="Settings"' + (S.view === 'set' ? ' aria-current="page"' : '') + '>' + ic('set') + '</button>';
   const titles = { home: ['Hello, Pranshu', new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })], req: ['New requests', 'Only you can approve'], dev: ['Devices', 'Who is connected, since when, and through which PC'], plans: ['Plans and validity', 'Each business plan, extended in one tap'], rep: ['Reports', 'Who worked when, for how long, and what was done'], msg: ['Messages', 'Send a short message to devices (optional)'], set: ['Settings', 'App lock, device lock, PIN, themes and updates'] };
   const T = titles[S.view];
   $('#top').innerHTML = '<div class="ttl"><h1>' + T[0] + '</h1><p>' + esc(T[1]) + '</p></div>' +
@@ -1056,7 +1060,7 @@ function installAsk() {
   if (!instEv && !isIOS()) return;
   if (ls.get('instAsk', '') === day()) return; ls.set('instAsk', day());
   const d = document.createElement('div'); d.id = 'instDlg'; d.className = 'dlg wn'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
-  d.innerHTML = '<div><div class="brand" style="justify-content:flex-start;margin-bottom:10px"><span class="logo">PL</span>Pranshu Layek Admin</div><h3>Install on your phone</h3><p>Pranshu Layek Admin gets its own icon on your home screen and opens in one tap, without the browser.' + (instEv ? '' : '\n\nIn Safari, tap the Share button at the bottom, then choose "Add to Home Screen".') + '</p><div class="rb"><button class="b" type="button" data-i="0">Later</button>' + (instEv ? '<button class="b pri" type="button" data-i="1">Install</button>' : '<button class="b pri" type="button" data-i="0">OK</button>') + '</div></div>';
+  d.innerHTML = '<div><div class="brand" style="justify-content:flex-start;margin-bottom:10px">' + LOGO + 'Pranshu Layek Admin</div><h3>Install on your phone</h3><p>Pranshu Layek Admin gets its own icon on your home screen and opens in one tap, without the browser.' + (instEv ? '' : '\n\nIn Safari, tap the Share button at the bottom, then choose "Add to Home Screen".') + '</p><div class="rb"><button class="b" type="button" data-i="0">Later</button>' + (instEv ? '<button class="b pri" type="button" data-i="1">Install</button>' : '<button class="b pri" type="button" data-i="0">OK</button>') + '</div></div>';
   d.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (!b) return; if (b.dataset.i === '1') doInstall(); else gone(d); });
   document.body.appendChild(d);
 }
