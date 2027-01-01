@@ -355,6 +355,17 @@ html.thx *,html.thx *::before,html.thx *::after{transition:background-color .35s
   .mtop .hb.sq[aria-current=page]{background:var(--navCur,var(--acc));color:var(--navCurInk,var(--onAcc,#fff))}
 }
 @media (prefers-reduced-motion:reduce){.view.vin>*,.dlg,.dlg>div,.popw.fresh>.popb,.shade,.shade .drawer,.menu.mnew,.toast,.lockbox,.tab svg{animation:none!important}}
+/* what's new: short, fits any screen, button always visible */
+.dlg.wn>.wnb{padding:0;max-width:460px;width:100%;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;overflow:hidden;text-align:left}
+.wnh{display:flex;align-items:center;gap:14px;padding:20px 22px 16px;background:linear-gradient(135deg,var(--h1),var(--h2));color:#fff}
+.wnh h3{margin:0;font-size:21px;color:#fff}.wnx{font-size:30px;line-height:1}
+.wnv{display:inline-block;margin-top:3px;font-size:12px;font-weight:800;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:2px 9px}
+.wnl{list-style:none;margin:0;padding:10px 22px;overflow:auto;flex:1 1 auto}
+.wnl li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);margin:0}.wnl li:last-child{border-bottom:0}
+.wni{flex:none;width:36px;height:36px;border-radius:11px;background:var(--accSoft);display:flex;align-items:center;justify-content:center;font-size:18px}
+.wnl b{display:block;font-size:15px;margin-bottom:2px}.wnl li>span:last-child{font-size:13.5px;color:var(--mut);line-height:1.45}
+.wnf{padding:12px 22px 18px;border-top:1px solid var(--line);background:var(--card)}
+.wnf .thx{margin:0 0 12px}
 
 </style>
 </head>
@@ -372,11 +383,15 @@ html.thx *,html.thx *::before,html.thx *::after{transition:background-color .35s
 </div>
 <script>
 /* Pranshu Layek Admin: control center for Label Cropper. (c) Pranshu Layek. All rights reserved. */
-const VER = '1.7.0';
+const VER = '1.7.1';
 const CFG = {"apiKey":"AIzaSyDENrjcJw-ndnfqeDxwb-HCXDa_jvRG3p8","authDomain":"cv-label-admin.firebaseapp.com","projectId":"cv-label-admin","storageBucket":"cv-label-admin.firebasestorage.app","messagingSenderId":"846315656811","appId":"1:846315656811:web:d49094424cde26f201832e"};
 const FB = 'https://www.gstatic.com/firebasejs/11.0.2/';
 const DAY = 864e5;
-const WHATS_NEW = ['&#128274; <b>Lock app now</b> button at the top, on PC and phone. On PC you can also press Alt+L.', '&#9881;&#65039; <b>Settings on the phone:</b> a Settings button at the top and a More tab with Reports, Messages and Settings.', '&#10024; <b>Smoother everywhere:</b> pages, panels, popups and menus open and close with soft animations, and the phone Back button closes panels and goes to the previous page.', '&#128274; <b>App lock:</b> a 4-digit PIN on each device, asked each time Admin opens. Set it up or change it in Settings.', '&#9878;&#65039; <b>Legal information</b> in Settings: licence, open-source licences and privacy.', '&#129529; <b>Plans shows only businesses that still have devices.</b> Businesses with no device left are hidden.', '&#127912; <b>14 new themes:</b> 6 elegant and 8 bright, colourful ones. Pick one from the theme button at the top.', '&#128202; <b>Tap any number</b> (Total devices, Approved, Online now, Pending, Work today, Plans ending) to see the full list.', '&#9208;&#65039; <b>Hold, resume or cancel a plan</b> in Plans. When you resume, the paused days are added back.', '&#128317; New dropdowns that match your theme, with search for long lists.', '&#127760; Admin is in standard English, and every new device needs your approval.'];
+const WHATS_NEW = [
+  ['&#128274;', 'Lock app now', 'A lock button at the top on PC and phone. On PC, Alt+L does the same.'],
+  ['&#9881;&#65039;', 'Settings on the phone', 'A Settings button at the top, and a More tab with Reports, Messages and Settings.'],
+  ['&#10024;', 'Smoother and easier', 'Soft animations everywhere. The phone Back button closes panels and goes to the previous page.'],
+  ['&#128172;', 'A shorter What&rsquo;s new', 'This window now shows only what changed in the latest version and always fits your screen.']];
 const IC = { more: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z', home: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z', inbox: 'M4 4h16v12h-5l-2 3h-2l-2-3H4zM4 13h5l1 2h4l1-2h5', devices: 'M3 5h13v10H3zM7 19h5M19 8h2v11h-4V8z', plan: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5', chart: 'M4 20V10M10 20V4M16 20v-7M22 20H2', msg: 'M4 5h16v11H9l-5 4z', set: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2', check: 'M5 12l4 4 10-10', dl: 'M12 4v11M7 10l5 5 5-5M5 20h14', qr: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2z', bell: 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4', srch: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5', lock: 'M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3', x: 'M6 6l12 12M18 6L6 18', back: 'M15 6l-6 6 6 6' };
 const THEMES = [
   ['saffron', 'Saffron', '#14171C', '#E05A0B', 'light', 'Classic'], ['royal', 'Royal Blue', '#0E1B3D', '#2F5BEA', 'light', 'Classic'], ['emerald', 'Emerald', '#0B2620', '#0B8457', 'light', 'Classic'], ['light', 'Clean Light', '#FFFFFF', '#1F2937', 'light', 'Classic'], ['dark', 'Dark', '#0A0C0F', '#FF7A2F', 'dark', 'Classic'],
@@ -1055,7 +1070,8 @@ async function checkUpdate(manual) {
 function whatsNew() {
   const seen = ls.get('seen', ''); if (seen && !newer(VER, seen)) return; ls.set('seen', VER);
   const d = document.createElement('div'); d.className = 'dlg wn'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
-  d.innerHTML = '<div><h3>&#127881; What&rsquo;s new in v' + VER + '</h3><ul>' + WHATS_NEW.map((x) => '<li>' + x + '</li>').join('') + '</ul><p class="thx">&#10084;&#65039; Thank you for using this app. Made with care by <b>Pranshu Layek</b> &#10084;&#65039;</p><div class="rb"><button class="b pri" type="button">OK</button></div></div>';
+  d.setAttribute('aria-labelledby', 'wnT');
+  d.innerHTML = '<div class="wnb"><div class="wnh"><span class="wnx" aria-hidden="true">&#127881;</span><div><h3 id="wnT">What&rsquo;s new</h3><span class="wnv">Version ' + VER + '</span></div></div><ul class="wnl">' + WHATS_NEW.slice(0, 5).map((x) => '<li><span class="wni" aria-hidden="true">' + x[0] + '</span><span><b>' + x[1] + '</b>' + x[2] + '</span></li>').join('') + '</ul><div class="wnf"><p class="thx">&#10084;&#65039; Thank you for using this app. Made with care by <b>Pranshu Layek</b> &#10084;&#65039;</p><button class="b pri full" type="button">Got it</button></div></div>';
   d.querySelector('button').addEventListener('click', () => { gone(d); setTimeout(installAsk, 400); }); document.body.appendChild(d); d.querySelector('button').focus();
 }
 

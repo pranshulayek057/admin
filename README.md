@@ -1,4 +1,4 @@
-# Pranshu Layek Admin v1.7.0
+# Pranshu Layek Admin v1.7.1
 
 Control center for Label Cropper: approve devices, plans, work reports, notifications and messages. Works on phone and PC with the same live data.
 
