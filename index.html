@@ -317,11 +317,49 @@ button{cursor:pointer}
   .popw{align-items:flex-end;padding:0}.popw>.popb{max-width:none;border-radius:20px 20px 0 0;max-height:85vh}
   .thm{max-height:calc(100vh - 90px)}
 }
+/* ---------- motion: soft, quick, and off for people who ask for less motion ---------- */
+@keyframes kFadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes kFade{from{opacity:0}to{opacity:1}}
+@keyframes kFadeOut{to{opacity:0}}
+@keyframes kPop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes kPopOut{to{opacity:0;transform:translateY(8px) scale(.98)}}
+@keyframes kSlide{from{transform:translateX(104%)}to{transform:none}}
+@keyframes kSlideOut{to{transform:translateX(104%)}}
+@keyframes kSheet{from{transform:translateY(100%)}to{transform:none}}
+@keyframes kSheetOut{to{transform:translateY(100%)}}
+@keyframes kMenu{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes kToast{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes kTab{0%{transform:scale(.8)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.view.vin>*{animation:kFadeUp .34s cubic-bezier(.2,.8,.2,1) both}
+.view.vin>*:nth-child(2){animation-delay:.04s}.view.vin>*:nth-child(3){animation-delay:.08s}.view.vin>*:nth-child(4){animation-delay:.12s}.view.vin>*:nth-child(n+5){animation-delay:.16s}
+.dlg{animation:kFade .18s ease both}
+.dlg>div{animation:kPop .26s cubic-bezier(.2,.8,.2,1) both}
+.popw>.popb{animation:none}.popw.fresh>.popb{animation:kPop .26s cubic-bezier(.2,.8,.2,1) both}
+.dlg.out{animation:kFadeOut .17s ease forwards;pointer-events:none}.dlg.out>div{animation:kPopOut .17s ease forwards}
+.shade{animation:kFade .2s ease both}.shade.fresh .drawer{animation:kSlide .3s cubic-bezier(.2,.8,.2,1) both}
+.shade.out{animation:kFadeOut .2s ease forwards;pointer-events:none}.shade.out .drawer{animation:kSlideOut .2s ease forwards}
+.menu.mnew{animation:kMenu .17s ease both;transform-origin:top right}
+.toast:not([hidden]){animation:kToast .22s cubic-bezier(.2,.8,.2,1) both}
+.lockbox{animation:kPop .3s cubic-bezier(.2,.8,.2,1) both}
+.dots i{transition:background-color .15s,transform .15s}.dots i.on{transform:scale(1.15)}
+.b,.hb,.nav,.tab,.mi,.prow,.chip,.req,.cdd-b,.pad button,.qt,.stat,.nit{transition:background-color .16s,border-color .16s,color .16s,transform .12s,box-shadow .16s}
+.b:active,.hb:active,.chip:active,.tab:active,.nav:active,.pad button:active,.prow:active{transform:scale(.97)}
+.tab[aria-current=page] svg{animation:kTab .32s ease}
+html.thx *,html.thx *::before,html.thx *::after{transition:background-color .35s ease,color .35s ease,border-color .35s ease,fill .35s ease!important}
+.prow .mi2{background:var(--accSoft);color:var(--accInk)}.prow .chev{font-size:22px;color:var(--mut)}
+.prow[aria-current=page]{background:var(--accSoft)}
+.prow .sw{flex:none}
+@media (max-width:900px){
+  .popw.fresh>.popb{animation:kSheet .3s cubic-bezier(.2,.8,.2,1) both}.dlg.popw.out>.popb{animation:kSheetOut .2s ease forwards}
+  .shade.fresh .drawer{animation:kSheet .32s cubic-bezier(.2,.8,.2,1) both}.shade.out .drawer{animation:kSheetOut .2s ease forwards}
+  .mtop .hb.sq[aria-current=page]{background:var(--navCur,var(--acc));color:var(--navCurInk,var(--onAcc,#fff))}
+}
+@media (prefers-reduced-motion:reduce){.view.vin>*,.dlg,.dlg>div,.popw.fresh>.popb,.shade,.shade .drawer,.menu.mnew,.toast,.lockbox,.tab svg{animation:none!important}}
 
 </style>
 </head>
 <body>
-<div id="boot" class="boot"><span class="spin"></span> Pranshu Layek Admin khul raha hai...</div>
+<div id="boot" class="boot"><span class="spin"></span> Opening Pranshu Layek Admin...</div>
 <div id="lock" hidden></div>
 <div id="app" class="app" hidden>
   <aside id="side" class="side" aria-label="Menu"></aside>
@@ -334,12 +372,12 @@ button{cursor:pointer}
 </div>
 <script>
 /* Pranshu Layek Admin: control center for Label Cropper. (c) Pranshu Layek. All rights reserved. */
-const VER = '1.6.0';
+const VER = '1.7.0';
 const CFG = {"apiKey":"AIzaSyDENrjcJw-ndnfqeDxwb-HCXDa_jvRG3p8","authDomain":"cv-label-admin.firebaseapp.com","projectId":"cv-label-admin","storageBucket":"cv-label-admin.firebasestorage.app","messagingSenderId":"846315656811","appId":"1:846315656811:web:d49094424cde26f201832e"};
 const FB = 'https://www.gstatic.com/firebasejs/11.0.2/';
 const DAY = 864e5;
-const WHATS_NEW = ['&#128274; <b>App lock:</b> a 4-digit PIN on each device, asked each time Admin opens. Set it up or change it in Settings.', '&#9878;&#65039; <b>Legal information</b> in Settings: licence, open-source licences and privacy.', '&#129529; <b>Plans shows only businesses that still have devices.</b> Businesses with no device left are hidden.', '&#127912; <b>14 new themes:</b> 6 elegant and 8 bright, colourful ones. Pick one from the theme button at the top.', '&#128202; <b>Tap any number</b> (Total devices, Approved, Online now, Pending, Work today, Plans ending) to see the full list.', '&#9208;&#65039; <b>Hold, resume or cancel a plan</b> in Plans. When you resume, the paused days are added back.', '&#128317; New dropdowns that match your theme, with search for long lists.', '&#127760; Admin is in standard English, and every new device needs your approval.'];
-const IC = { home: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z', inbox: 'M4 4h16v12h-5l-2 3h-2l-2-3H4zM4 13h5l1 2h4l1-2h5', devices: 'M3 5h13v10H3zM7 19h5M19 8h2v11h-4V8z', plan: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5', chart: 'M4 20V10M10 20V4M16 20v-7M22 20H2', msg: 'M4 5h16v11H9l-5 4z', set: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2', check: 'M5 12l4 4 10-10', dl: 'M12 4v11M7 10l5 5 5-5M5 20h14', qr: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2z', bell: 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4', srch: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5', lock: 'M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3', x: 'M6 6l12 12M18 6L6 18', back: 'M15 6l-6 6 6 6' };
+const WHATS_NEW = ['&#128274; <b>Lock app now</b> button at the top, on PC and phone. On PC you can also press Alt+L.', '&#9881;&#65039; <b>Settings on the phone:</b> a Settings button at the top and a More tab with Reports, Messages and Settings.', '&#10024; <b>Smoother everywhere:</b> pages, panels, popups and menus open and close with soft animations, and the phone Back button closes panels and goes to the previous page.', '&#128274; <b>App lock:</b> a 4-digit PIN on each device, asked each time Admin opens. Set it up or change it in Settings.', '&#9878;&#65039; <b>Legal information</b> in Settings: licence, open-source licences and privacy.', '&#129529; <b>Plans shows only businesses that still have devices.</b> Businesses with no device left are hidden.', '&#127912; <b>14 new themes:</b> 6 elegant and 8 bright, colourful ones. Pick one from the theme button at the top.', '&#128202; <b>Tap any number</b> (Total devices, Approved, Online now, Pending, Work today, Plans ending) to see the full list.', '&#9208;&#65039; <b>Hold, resume or cancel a plan</b> in Plans. When you resume, the paused days are added back.', '&#128317; New dropdowns that match your theme, with search for long lists.', '&#127760; Admin is in standard English, and every new device needs your approval.'];
+const IC = { more: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z', home: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z', inbox: 'M4 4h16v12h-5l-2 3h-2l-2-3H4zM4 13h5l1 2h4l1-2h5', devices: 'M3 5h13v10H3zM7 19h5M19 8h2v11h-4V8z', plan: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5', chart: 'M4 20V10M10 20V4M16 20v-7M22 20H2', msg: 'M4 5h16v11H9l-5 4z', set: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2', check: 'M5 12l4 4 10-10', dl: 'M12 4v11M7 10l5 5 5-5M5 20h14', qr: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2z', bell: 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4', srch: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5', lock: 'M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3', x: 'M6 6l12 12M18 6L6 18', back: 'M15 6l-6 6 6 6' };
 const THEMES = [
   ['saffron', 'Saffron', '#14171C', '#E05A0B', 'light', 'Classic'], ['royal', 'Royal Blue', '#0E1B3D', '#2F5BEA', 'light', 'Classic'], ['emerald', 'Emerald', '#0B2620', '#0B8457', 'light', 'Classic'], ['light', 'Clean Light', '#FFFFFF', '#1F2937', 'light', 'Classic'], ['dark', 'Dark', '#0A0C0F', '#FF7A2F', 'dark', 'Classic'],
   ['gold', 'Midnight Gold', '#0B1328', '#C9A646', 'dark', 'Elegant'], ['steel', 'Graphite Steel', '#15171C', '#7FA7C9', 'dark', 'Elegant'], ['wine', 'Royal Wine', '#230B13', '#D9B98C', 'dark', 'Elegant'], ['forest', 'Forest Brass', '#0C1D18', '#B8935A', 'dark', 'Elegant'], ['ocean', 'Ocean Teal', '#0A2030', '#3FB8AF', 'dark', 'Elegant'], ['ivory', 'Ivory Classic', '#1D2A44', '#B08D57', 'light', 'Elegant'],
@@ -371,6 +409,8 @@ const recHash = (c) => sha('cvrec1|' + String(c).toUpperCase().replace(/[^A-Z0-9
 function recCode() { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', u = crypto.getRandomValues(new Uint8Array(12)); let s = ''; u.forEach((x, i) => { s += A[x % A.length] + (i === 3 || i === 7 ? '-' : ''); }); return s; }
 function devLabel() { const u = navigator.userAgent || ''; return /Android|iPhone|iPad|Mobile/i.test(u) ? 'Admin phone' : 'Admin PC'; }
 function osOf() { const u = navigator.userAgent || ''; return /iPhone|iPad/.test(u) ? 'iPhone' : /Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'Mac' : 'Linux'; }
+/* close a dialog with a short fade instead of a jump */
+function gone(el) { if (!el || el.classList.contains('out')) return; el.classList.add('out'); setTimeout(() => el.remove(), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 170); }
 function toast(t) { let el = $('#toast'); if (!el) { el = document.createElement('div'); el.id = 'toast'; el.className = 'toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); } el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, 2800); }
 function ask(title, text, ok, danger, input, no) {
   return new Promise((res) => {
@@ -378,7 +418,7 @@ function ask(title, text, ok, danger, input, no) {
     d.innerHTML = '<div><h3></h3><p></p>' + (input != null ? '<label class="fld"><input maxlength="60"></label>' : '') + '<div class="rb"><button class="b" type="button" data-x="0">' + (no || 'Cancel') + '</button><button class="b ' + (danger ? 'red' : 'pri') + '" type="button" data-x="1"></button></div></div>';
     d.querySelector('h3').textContent = title; d.querySelector('p').textContent = text || ''; d.querySelector('[data-x="1"]').textContent = ok || 'OK';
     const inp = d.querySelector('input'); if (inp) inp.value = input;
-    const done = (v) => { d.remove(); res(v); };
+    const done = (v) => { gone(d); res(v); };
     d.addEventListener('click', (e) => { const b = e.target.closest('[data-x]'); if (b) done(b.dataset.x === '1' ? (inp ? inp.value.trim() : true) : false); else if (e.target === d) done(false); });
     d.addEventListener('keydown', (e) => { if (e.key === 'Escape') done(false); if (e.key === 'Enter' && inp) done(inp.value.trim()); });
     document.body.appendChild(d); (inp || d.querySelector('[data-x="1"]')).focus();
@@ -549,6 +589,7 @@ async function resetPin(p) {
 
 /* ---------- live data ---------- */
 function start() {
+  if (!S.started) { const hv = location.hash.slice(1); if (VIEWS.some((x) => x[0] === hv)) S.view = hv; try { history.replaceState({ v: S.view }, '', '#' + S.view); } catch (e) { /* ignore */ } }
   $('#lock').hidden = true; $('#boot').hidden = true; $('#app').hidden = false;
   if (S.started) { render(); return; }
   S.started = true;
@@ -612,6 +653,19 @@ function notes() {
 }
 
 /* ---------- rendering ---------- */
+/* views, panels and popups work with the phone's Back button */
+function setView(v) { if (!VIEWS.some((x) => x[0] === v)) v = 'home'; if (v === S.view) return; S.view = v; const st = { v }; try { if (history.state && history.state.o) history.replaceState(st, '', '#' + v); else history.pushState(st, '', '#' + v); } catch (e) { /* ignore */ } }
+function pushOverlay() { try { if (!(history.state && history.state.o)) history.pushState({ v: S.view, o: 1 }, '', location.hash || '#' + S.view); } catch (e) { /* ignore */ } }
+function popOverlay() { try { if (history.state && history.state.o) { S.nopop = true; history.back(); } } catch (e) { /* ignore */ } }
+window.addEventListener('popstate', (e) => {
+  if (S.nopop) { S.nopop = false; return; }
+  if (!S.started || $('#app').hidden) return;
+  if (S.pop) { closePop(true); return; }
+  if (S.drawer) { closeDrawer(true); return; }
+  if (S.menu) { S.menu = ''; render(); }
+  const v = (e.state && e.state.v) || (location.hash.slice(1)) || 'home';
+  if (v !== S.view && VIEWS.some((x) => x[0] === v)) { S.view = v; render(); window.scrollTo(0, 0); }
+});
 let rq = 0;
 function render() { if (rq) return; rq = requestAnimationFrame(() => { rq = 0; draw(); }); }
 function draw() {
@@ -625,20 +679,25 @@ function draw() {
   const thBtn = '<div class="dd"><button class="hb" type="button" data-a="thm" aria-expanded="' + (S.menu === 'th') + '" aria-haspopup="true"><span class="swc" style="' + sw(th) + '"></span><span class="thn">' + th[1] + '</span> &#9662;</button>' + thMenu + '</div>';
   const ntBtn = '<div class="dd"><button class="hb sq" type="button" data-a="ntm" aria-expanded="' + (S.menu === 'nt') + '" aria-label="Notifications' + (unread ? ', ' + unread + ' new' : '') + '">' + ic('bell') + badge(unread) + '</button>' + ntMenu + '</div>';
   const lockOn = !!S.pub.lock;
+  const lkBtn = '<button class="hb sq" type="button" data-a="lockapp" aria-label="Lock app now" title="Lock app now (Alt+L)" aria-keyshortcuts="Alt+L">' + ic('lock') + '</button>';
   $('#side').innerHTML = '<div class="brand"><span class="logo">PL</span><span>Pranshu Layek Admin<small>Control center</small></span></div>' +
     '<div class="proj"><small>Project</small><b>Label Cropper<span>1 of 4</span></b><small style="margin-top:4px">Factory Manager, Bullz Ad and HisaabKitaab later</small></div>' +
     '<label class="srch">' + ic('srch', 16) + '<input id="q" placeholder="Search" value="' + esc(S.q) + '" aria-label="Search devices or sellers"><kbd>Ctrl K</kbd></label>' +
     VIEWS.map((v) => { const n = v[0] === 'req' ? (pc ? '<span class="n red">' + pc + '</span>' : '') : v[0] === 'dev' ? '<span class="n">' + Object.keys(S.devices).length + '</span>' : v[0] === 'plans' ? '<span class="n">' + bizList().length + '</span>' : v[0] === 'msg' ? '<span class="n off">' + (S.pub.msgOn ? 'ON' : 'OFF') + '</span>' : ''; return '<button class="nav" type="button" data-v="' + v[0] + '"' + (S.view === v[0] ? ' aria-current="page"' : '') + '>' + ic(v[2], 19) + v[1] + n + '</button>'; }).join('') +
     '<div class="sync' + (S.online ? '' : ' off') + '"><i></i>' + (S.online ? 'Phone and PC in sync, live' : 'No internet') + '</div>';
-  $('#mtop').innerHTML = '<div class="brand"><span class="logo">PL</span>Pranshu Layek Admin</div>' + thBtn.replace('<span class="thn">' + th[1] + '</span> &#9662;', '') + ntBtn;
-  const titles = { home: ['Hello, Pranshu', new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })], req: ['New requests', 'Only you can approve'], dev: ['Devices', 'Who is connected, since when, and through which PC'], plans: ['Plans and validity', 'Each business plan, extended in one tap'], rep: ['Reports', 'Who worked when, for how long, and what was done'], msg: ['Messages', 'Send a short message to devices (optional)'], set: ['Settings', 'Lock, PIN, themes and updates'] };
+  $('#mtop').innerHTML = '<div class="brand"><span class="logo">PL</span>PL Admin</div>' + thBtn.replace('<span class="thn">' + th[1] + '</span> &#9662;', '') + ntBtn + lkBtn + '<button class="hb sq" type="button" data-v="set" aria-label="Settings" title="Settings"' + (S.view === 'set' ? ' aria-current="page"' : '') + '>' + ic('set') + '</button>';
+  const titles = { home: ['Hello, Pranshu', new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })], req: ['New requests', 'Only you can approve'], dev: ['Devices', 'Who is connected, since when, and through which PC'], plans: ['Plans and validity', 'Each business plan, extended in one tap'], rep: ['Reports', 'Who worked when, for how long, and what was done'], msg: ['Messages', 'Send a short message to devices (optional)'], set: ['Settings', 'App lock, device lock, PIN, themes and updates'] };
   const T = titles[S.view];
   $('#top').innerHTML = '<div class="ttl"><h1>' + T[0] + '</h1><p>' + esc(T[1]) + '</p></div>' +
-    '<button class="hb" type="button" data-a="lock" role="switch" aria-checked="' + lockOn + '">Lock <span class="sw" aria-hidden="true" aria-checked="' + lockOn + '" style="pointer-events:none"></span><span style="font-size:12.5px;color:var(--mut)">' + (lockOn ? 'Approved devices only' : 'List only') + '</span></button>' + thBtn + ntBtn + '<span class="av" aria-hidden="true">PL</span>';
-  $('#tabs').innerHTML = VIEWS.slice(0, 5).map((v) => '<button class="tab" type="button" data-v="' + v[0] + '"' + (S.view === v[0] ? ' aria-current="page"' : '') + '>' + ic(v[2], 21) + v[1].replace('Overview', 'Home') + (v[0] === 'req' ? badge(pc) : '') + '</button>').join('');
+    '<button class="hb" type="button" data-a="lock" role="switch" aria-checked="' + lockOn + '" title="Device lock: who can use Label Cropper">Device lock <span class="sw" aria-hidden="true" aria-checked="' + lockOn + '" style="pointer-events:none"></span><span style="font-size:12.5px;color:var(--mut)">' + (lockOn ? 'Approved devices only' : 'List only') + '</span></button>' + thBtn + ntBtn + lkBtn + '<span class="av" aria-hidden="true">PL</span>';
+  $('#tabs').innerHTML = VIEWS.slice(0, 4).map((v) => '<button class="tab" type="button" data-v="' + v[0] + '"' + (S.view === v[0] ? ' aria-current="page"' : '') + '>' + ic(v[2], 21) + v[1].replace('Overview', 'Home') + (v[0] === 'req' ? badge(pc) : '') + '</button>').join('') +
+    '<button class="tab" type="button" data-a="pop" data-x="more" aria-haspopup="dialog"' + (['rep', 'msg', 'set'].includes(S.view) ? ' aria-current="page"' : '') + '>' + ic('more', 21) + 'More' + (S.pub.msgOn ? '' : '') + '</button>';
   const fn = { home: vHome, req: vReq, dev: vDev, plans: vPlans, rep: vRep, msg: vMsg, set: vSet }[S.view];
   const act = document.activeElement, aid = act && act.id, pos = act && act.selectionStart;
-  $('#view').innerHTML = fn();
+  const vch = S.view !== S.lastView; S.lastView = S.view; const mnew = S.menu && S.menu !== S.lastMenu; S.lastMenu = S.menu;
+  const vw = $('#view'); vw.innerHTML = fn();
+  if (vch) { vw.classList.remove('vin'); void vw.offsetWidth; vw.classList.add('vin'); clearTimeout(S.vinT); S.vinT = setTimeout(() => vw.classList.remove('vin'), 480); }
+  if (mnew) document.querySelectorAll('.menu').forEach((m) => m.classList.add('mnew'));
   if (aid) { const el = document.getElementById(aid); if (el && el !== act) { el.focus(); try { if (pos != null) el.setSelectionRange(pos, pos); } catch (e) { /* ignore */ } } }
   if (S.drawer) drawDrawer();
   drawPop();
@@ -698,7 +757,7 @@ function vPlans() {
     return '<div class="plan' + (pi.left != null && pi.left <= 0 ? ' alert' : '') + (pi.st ? ' st-' + pi.st : '') + '"><div class="ph"><span class="pt"><b>' + esc(bizName(id)) + '</b><span>' + n + (b && b.limit ? ' / ' + b.limit + ' devices' : n === 1 ? ' device' : ' devices') + (b && b.end ? ', ' + esc(dt(b.start)) + ' to ' + esc(dt(b.end)) : '') + '</span></span><span class="pill ' + (pi.st === 'hold' ? 'p-w' : pi.st === 'cancel' ? 'p-r' : b ? 'p-ok' : 'p-g') + '">' + (pi.st === 'hold' ? 'On hold' : pi.st === 'cancel' ? 'Cancelled' : b ? 'Active' : 'No plan') + '</span><span class="pill p-g">' + esc(pi.t) + '</span><span class="pl"><b style="color:var(--' + (pi.cls === 'p-r' ? 'rTx' : pi.cls === 'p-w' ? 'wTx' : 'okTx') + ')">' + esc(pi.txt) + '</b><span>' + (b && b.end ? esc(dt(b.end)) : 'No end date') + '</span></span></div>' +
       '<div class="prog"><i style="width:' + (pi.st ? 100 : pi.life ? 100 : pi.pct) + '%;background:' + (pi.life ? 'var(--okTx)' : 'var(--' + (pi.cls === 'p-r' ? 'rTx' : pi.cls === 'p-w' ? 'wTx' : 'okTx') + ')') + ';opacity:' + (pi.life ? '.5' : '1') + '"></i></div>' +
       '<div class="pb">' + [['7d', '+7 days'], ['1m', '+1 month'], ['1y', '+1 year'], ['life', 'Lifetime']].map((x) => '<button class="b" type="button" data-a="ext" data-id="' + esc(id) + '" data-x="' + x[0] + '">' + (pi.st === 'cancel' ? 'Restart: ' : '') + x[1] + '</button>').join('') + stBtns(id) + '<button class="b pri" type="button" data-a="plan" data-id="' + esc(id) + '">Edit</button></div></div>'; }).join('') : '<section class="card"><div class="empty">No businesses yet. A business appears here when you approve its first device.</div></section>') +
-    '<div class="note">Sellers see a reminder in the app 3 days before their plan ends. If the Lock is on, the app locks when the plan ends.</div>';
+    '<div class="note">Sellers see a reminder in the app 3 days before their plan ends. If the device lock is on, the app locks when the plan ends.</div>';
 }
 function repRange() { const r = S.rep, now = Date.now(); if (r.r === '1') return [sod(), now]; if (r.r === '7') return [sod(now - 6 * DAY), now]; if (r.r === '30') return [sod(now - 29 * DAY), now]; const f = r.from ? new Date(r.from + 'T00:00').getTime() : sod(now - 6 * DAY), t = r.to ? new Date(r.to + 'T23:59:59').getTime() : now; return [f, t]; }
 async function repLoad() {
@@ -743,7 +802,7 @@ function vMsg() {
 function vSet() {
   const P = S.pub, ads = Object.entries(S.admins);
   const sw = (k, on, b, s) => '<div class="setr"><span class="st"><b>' + b + '</b><span>' + s + '</span></span><button class="sw" type="button" role="switch" aria-checked="' + !!on + '" aria-label="' + b + '" data-a="' + k + '"></button></div>';
-  return '<section class="card">' + sw('lock', P.lock, 'Lock', 'On: the app works only on approved devices. Off: everyone can use it and new devices are only added to the list.') + sw('qra', P.qrAuto, 'Phones linked by a PC QR start at once', 'Only through the QR of an approved PC. You see who joined in Devices and in notifications. When off, you approve every phone yourself.') +
+  return '<section class="card">' + sw('lock', P.lock, 'Device lock', 'On: the app works only on approved devices. Off: everyone can use it and new devices are only added to the list.') + sw('qra', P.qrAuto, 'Phones linked by a PC QR start at once', 'Only through the QR of an approved PC. You see who joined in Devices and in notifications. When off, you approve every phone yourself.') +
     '<div class="setr"><span class="st"><b>Revoke inactive devices</b><span>A device not opened for this long is stopped.</span></span>' + cdd('sdays', P.days == null ? 30 : P.days, [[0, 'Never'], [7, '7 days'], [15, '15 days'], [30, '30 days'], [60, '60 days'], [90, '90 days']], '') + '</div>' +
     '<div class="setr"><span class="st"><b>Device limit for new businesses</b><span>You are asked before approving more devices than this.</span></span><span class="step"><button type="button" data-a="lim" data-x="-1" aria-label="Fewer">-</button>' + (P.limit || 3) + '<button type="button" data-a="lim" data-x="1" aria-label="More">+</button></span></div></section>' +
     '<section class="card"><div class="ch"><h2>Admin security</h2></div><div class="setr"><span class="st"><b>Change PIN</b><span>Enter your current PIN, then choose a new one.</span></span><button class="b" type="button" data-a="chpin">Change</button></div><div class="setr"><span class="st"><b>New recovery code</b><span>The old code stops working.</span></span><button class="b" type="button" data-a="newrec">Create</button></div>' +
@@ -756,7 +815,7 @@ function vSet() {
 }
 
 /* ---------- list popups (tap a number) ---------- */
-function closePop() { const k = S.pop; S.pop = ''; const w = $('#popw'); if (w) w.remove(); const b = document.querySelector('[data-a=pop][data-x="' + k + '"]'); if (b) b.focus(); }
+function closePop(fromBack, keep) { const k = S.pop; S.pop = ''; const w = $('#popw'); if (w) { w.id = ''; gone(w); } if (k && !fromBack && !keep) popOverlay(); const b = document.querySelector('[data-a=pop][data-x="' + k + '"]'); if (b) b.focus(); }
 function popDevRow(d) {
   const on = online(d.id), st = { approved: on ? ['Online', 'p-ok'] : ['Offline', 'p-g'], pending: ['Pending', 'p-w'], revoked: ['Revoked', 'p-r'], rejected: ['Rejected', 'p-r'] }[d.status] || ['?', 'p-g'], t = todayOf(d.id);
   const sub = [d.biz || bizName(d.bizId), typeTx(d), on && t ? 'online since ' + tm(t.s) : d.last ? 'last seen ' + dtt(d.last) : 'joined ' + dtt(d.at)].filter(Boolean).join(', ');
@@ -767,6 +826,17 @@ function drawPop() {
   if (!k) { if (w) w.remove(); return; }
   const all = devs().sort((a, b) => a.name.localeCompare(b.name)), ttl = { all: 'All devices', appr: 'Approved devices', onl: 'Online now', pend: 'Pending requests', work: 'Work today', end: 'Plans ending soon' }[k];
   let list = '', n = 0;
+  if (k === 'more') {
+    const row = (v, icn, t1, t2) => '<button class="prow" type="button" data-v="' + v + '"' + (S.view === v ? ' aria-current="page"' : '') + '><span class="ini mi2">' + ic(icn, 20) + '</span><span class="rt"><b>' + t1 + '</b><span>' + t2 + '</span></span><span class="chev" aria-hidden="true">&rsaquo;</span></button>';
+    const lockOn = !!S.pub.lock;
+    const h2 = '<div class="popb" role="dialog" aria-modal="true" aria-labelledby="popt"><div class="poph"><h3 id="popt">More</h3><button class="dx" type="button" data-a="pclose" aria-label="Close">&times;</button></div><div class="popl">' +
+      row('rep', 'chart', 'Reports', 'Work hours, labels, boxes and parcels') + row('msg', 'msg', 'Messages', S.pub.msgOn ? 'On' : 'Optional, now off') + row('set', 'set', 'Settings', 'App lock, PIN, themes, updates and legal') +
+      '<button class="prow" type="button" data-a="lock" role="switch" aria-checked="' + lockOn + '"><span class="ini mi2">' + ic('devices', 20) + '</span><span class="rt"><b>Device lock</b><span>' + (lockOn ? 'Only approved devices can use Label Cropper' : 'Anyone can use Label Cropper') + '</span></span><span class="sw" aria-hidden="true" aria-checked="' + lockOn + '" style="pointer-events:none"></span></button>' +
+      '<button class="prow" type="button" data-a="lockapp"><span class="ini mi2">' + ic('lock', 20) + '</span><span class="rt"><b>Lock app now</b><span>' + (alGet() && alGet().on ? 'Ask for the 4-digit app lock PIN' : 'Ask for the admin PIN') + '</span></span></button></div></div>';
+    const fresh2 = !w;
+    if (!w) { w = document.createElement('div'); w.id = 'popw'; w.className = 'dlg popw more fresh'; document.body.appendChild(w); setTimeout(() => w.classList.remove('fresh'), 400); }
+    w.innerHTML = h2; if (fresh2) w.querySelector('.dx').focus(); return;
+  }
   if (k === 'pend') { const P = pending(); n = P.length; list = P.map(reqRow).join(''); }
   else if (k === 'work') {
     const ids = Array.from(new Set(S.sess.map((s) => s.uid))).map((id) => [id, todayOf(id)]).sort((a, b) => b[1].w - a[1].w); n = ids.length;
@@ -780,20 +850,20 @@ function drawPop() {
   const empty = { all: 'No devices yet.', appr: 'No approved devices yet.', onl: 'Nobody is using the app right now.', pend: 'No requests waiting.', work: 'No work yet today.', end: 'No plan ends in the next 3 days.' }[k];
   const html = '<div class="popb" role="dialog" aria-modal="true" aria-labelledby="popt"><div class="poph"><h3 id="popt">' + ttl + ' <span class="pill p-a">' + n + '</span></h3><button class="dx" type="button" data-a="pclose" aria-label="Close">&times;</button></div><div class="popl">' + (list || '<div class="empty">' + empty + '</div>') + '</div>' + (k === 'end' && n ? '<div class="rb" style="margin-top:12px"><button class="b pri" type="button" data-go="plans">Open plans</button></div>' : '') + '</div>';
   const fresh = !w;
-  if (!w) { w = document.createElement('div'); w.id = 'popw'; w.className = 'dlg popw'; document.body.appendChild(w); }
+  if (!w) { w = document.createElement('div'); w.id = 'popw'; w.className = 'dlg popw fresh' + (k === 'more' ? ' more' : ''); document.body.appendChild(w); setTimeout(() => w.classList.remove('fresh'), 400); }
   const sc = w.querySelector('.popl') ? w.querySelector('.popl').scrollTop : 0;
   w.innerHTML = html; const pl = w.querySelector('.popl'); if (pl) pl.scrollTop = sc;
   if (fresh) w.querySelector('.dx').focus();
 }
 
 /* ---------- drawer ---------- */
-function openDrawer(d) { S.drawer = d; S.hist = null; if (d.k === 'dev') loadHist(d.id); drawDrawer(); }
-function closeDrawer() { S.drawer = null; const s = $('#shade'); if (s) s.remove(); }
+function openDrawer(d) { if (!S.drawer) pushOverlay(); S.drawer = d; S.hist = null; if (d.k === 'dev') loadHist(d.id); drawDrawer(); }
+function closeDrawer(fromBack, keep) { const was = !!S.drawer; S.drawer = null; const s = $('#shade'); if (s) { s.id = ''; gone(s); } if (was && !fromBack && !keep) popOverlay(); }
 async function loadHist(id) { try { const s = await S.fs.getDocs(S.fs.query(C('sess'), S.fs.where('uid', '==', id))); S.hist = s.docs.map((x) => x.data()).sort((a, b) => b.s - a.s); } catch (e) { S.hist = []; } drawDrawer(); }
 function drawDrawer() {
   const dr = S.drawer; if (!dr) return;
   let sh = $('#shade'); const fresh = !sh;
-  if (!sh) { sh = document.createElement('div'); sh.id = 'shade'; sh.className = 'shade'; sh.addEventListener('click', (e) => { if (e.target === sh) closeDrawer(); }); document.body.appendChild(sh); }
+  if (!sh) { sh = document.createElement('div'); sh.id = 'shade'; sh.className = 'shade fresh'; setTimeout(() => sh.classList.remove('fresh'), 400); sh.addEventListener('click', (e) => { if (e.target === sh) closeDrawer(); }); document.body.appendChild(sh); }
   let h = '';
   if (dr.k === 'dev') {
     const d = S.devices[dr.id]; if (!d) { closeDrawer(); return; }
@@ -814,7 +884,7 @@ function drawDrawer() {
       '<div class="kv"><span>Ends on</span><b>' + esc(f.plan === 'lifetime' ? 'Never (Lifetime)' : dt(planEnd(f))) + '</b></div>' +
       '<div class="setr"><span class="st"><b>Device limit</b><span>You are asked before approving more devices than this</span></span><span class="step"><button type="button" data-a="pl" data-x="-1" aria-label="Fewer">-</button>' + f.limit + '<button type="button" data-a="pl" data-x="1" aria-label="More">+</button></span></div>' +
       (S.biz[dr.id] ? '<div class="kv"><span>Plan status</span><b>' + (S.biz[dr.id].state === 'hold' ? 'On hold since ' + esc(dtt(S.biz[dr.id].held)) : S.biz[dr.id].state === 'cancel' ? 'Cancelled ' + esc(dtt(S.biz[dr.id].cancelled)) + '. Saving a plan restarts it.' : 'Active') + '</b></div><div class="pb" style="margin:10px 0">' + stBtns(dr.id) + '</div>' : '') +
-      '<div class="note" style="margin:6px 0 14px">The seller sees a reminder 3 days before the plan ends. If the Lock is on, the app locks when the plan ends.</div><div class="rb"><button class="b pri full" type="button" data-a="psave">Save</button></div>';
+      '<div class="note" style="margin:6px 0 14px">The seller sees a reminder 3 days before the plan ends. If the device lock is on, the app locks when the plan ends.</div><div class="rb"><button class="b pri full" type="button" data-a="psave">Save</button></div>';
   }
   sh.innerHTML = '<div class="drawer" role="dialog" aria-modal="true">' + h + '</div>';
   if (fresh) { const x = sh.querySelector('.dx'); if (x) x.focus(); }
@@ -881,9 +951,9 @@ async function onClick(e) {
   const id = t.dataset.id;
   if (t.dataset.k) { const k = t.dataset.k; if (k === 'del') L.pin = L.pin.slice(0, -1); else if (L.pin.length < L.len) L.pin += k; const pi = $('#pinIn'); if (pi) pi.value = L.pin; dots(); if (L.pin.length === L.len) pinDone(); return; }
   if (t.dataset.l) { const l = t.dataset.l; if (l === 'retry') boot(); else if (l === 'back' && L.after === 'alreset') { L.after = ''; lockScreen('al'); } else if (l === 'back') { L.after = ''; L.reset = false; start(); } else if (l === 'alforgot') { L.after = 'alreset'; lockScreen('pin', { admin: true }); } else if (l === 'alskip') { ls.set('alAsk', 1); L.alSkip = false; start(); } else if (l === 'alback') { L.after = ''; start(); } else if (l === 'alnew1') { lockScreen('alnew1'); } else if (l === 'setup') { L.pin = ''; L.reset = false; lockScreen('new1'); } else if (l === 'pin') { L.pin = ''; L.reset = false; lockScreen('pin'); } else if (l === 'new1') { L.pin = ''; lockScreen('new1'); } else if (l === 'rec') lockScreen('rec'); else if (l === 'recgo') recGo(); else if (l === 'finish') finishSetup(); return; }
-  if (t.dataset.th) { setTheme(t.dataset.th); S.menu = ''; render(); return; }
-  if (t.dataset.go) { S.menu = ''; if (S.pop) closePop(); S.view = t.dataset.go; render(); return; }
-  if (t.dataset.v) { S.view = t.dataset.v; S.menu = ''; closeDrawer(); render(); window.scrollTo(0, 0); return; }
+  if (t.dataset.th) { const de = document.documentElement; de.classList.add('thx'); setTheme(t.dataset.th); clearTimeout(S.thT); S.thT = setTimeout(() => de.classList.remove('thx'), 450); S.menu = ''; render(); return; }
+  if (t.dataset.go) { S.menu = ''; if (S.pop) closePop(false, true); if (S.drawer) closeDrawer(false, true); setView(t.dataset.go); render(); window.scrollTo(0, 0); return; }
+  if (t.dataset.v) { S.menu = ''; if (S.pop) closePop(false, true); if (S.drawer) closeDrawer(false, true); setView(t.dataset.v); render(); window.scrollTo(0, 0); return; }
   const a = t.dataset.a;
   if (S.menu && S.menu.startsWith('dd:') && a !== 'ddo' && a !== 'ddp') S.menu = '';
   if (a === 'ddo') { S.menu = S.menu === 'dd:' + id ? '' : 'dd:' + id; S.ddq = ''; S.ddf = 1; render(); return; }
@@ -893,21 +963,22 @@ async function onClick(e) {
     else if (id === 'rb') { S.rep.biz = x; S.rep.dev = ''; } else if (id === 'rd') S.rep.dev = x; else if (id === 'mto') S.mto = x; else if (id === 'sdays') await setPub({ days: +x });
     render(); return;
   }
+  if (a === 'lockapp') { if (S.pop) closePop(false, true); if (S.drawer) closeDrawer(false, true); ls.set('bg', 0); if (alGet() && alGet().on) alLock(); else { ls.set('un', 0); S.menu = ''; L.pin = ''; L.after = ''; lockScreen('pin', { admin: true }); } return; }
   if (a === 'altog') { const A = alGet(); if (!A) return; if (A.on && !(await ask('Turn off the app lock?', 'Admin will open on this device without the 4-digit PIN.', 'Turn off', true, null, 'Keep it on'))) return; A.on = !A.on; ls.set('al', A); toast(A.on ? 'App lock is on.' : 'App lock is off.'); render(); return; }
   if (a === 'alch') { L.after = 'alch'; L.pin = ''; lockScreen('al', { admin: true }); return; }
   if (a === 'alset') { L.after = 'alset'; L.alSkip = false; L.pin = ''; lockScreen('alnew1'); return; }
-  if (a === 'pop') { S.pop = t.dataset.x; S.menu = ''; render(); return; }
+  if (a === 'pop') { if (!S.pop) pushOverlay(); S.pop = t.dataset.x; S.menu = ''; render(); return; }
   if (a === 'pclose') { closePop(); return; }
-  if (a === 'pdev') { closePop(); openDrawer({ k: 'dev', id }); return; }
+  if (a === 'pdev') { closePop(false, true); openDrawer({ k: 'dev', id }); return; }
   if (a === 'hold' || a === 'resume' || a === 'pcancel') { await planState(id, a); return; }
   if (a === 'thm' || a === 'ntm') { S.menu = S.menu === (a === 'thm' ? 'th' : 'nt') ? '' : (a === 'thm' ? 'th' : 'nt'); render(); return; }
   if (a === 'readall') { await S.fs.setDoc(D('config/astate'), { read: Date.now() }, { merge: true }).catch(() => toast('That did not work.')); return; }
   if (a === 'clearall') { const n = Date.now(); await S.fs.setDoc(D('config/astate'), { read: n, clr: n }, { merge: true }).catch(() => toast('That did not work.')); return; }
   if (a === 'lock') {
     const on = !S.pub.lock;
-    if (on) { const notOk = devs().filter((d) => d.status !== 'approved').length; if (!(await ask('Turn the Lock on?', 'Label Cropper will work only on approved devices.' + (notOk ? '\n' + notOk + ' devices are not approved yet. The app will lock on them.' : ''), 'Turn on'))) return; }
-    else if (!(await ask('Turn the Lock off?', 'The app will work on all devices. New devices are only added to the list.', 'Turn off'))) return;
-    if (await setPub({ lock: on })) toast(on ? 'Lock on: approved devices only.' : 'Lock off: list only.'); return;
+    if (on) { const notOk = devs().filter((d) => d.status !== 'approved').length; if (!(await ask('Turn the device lock on?', 'Label Cropper will work only on approved devices.' + (notOk ? '\n' + notOk + ' devices are not approved yet. The app will lock on them.' : ''), 'Turn on'))) return; }
+    else if (!(await ask('Turn the device lock off?', 'The app will work on all devices. New devices are only added to the list.', 'Turn off'))) return;
+    if (await setPub({ lock: on })) toast(on ? 'Device lock on: approved devices only.' : 'Device lock off: list only.'); return;
   }
   if (a === 'approve') { await approve(id); return; }
   if (a === 'reject') { if (await ask('Reject this request?', 'The app will not work on ' + devName(id) + '. The device can send a new request.', 'Reject', true)) await upd('devices/' + id, { status: 'rejected' }, 'Request rejected.'); return; }
@@ -945,7 +1016,7 @@ async function onClick(e) {
 }
 function onInput(e) {
   const t = e.target;
-  if (t.id === 'q' || t.id === 'q2') { S.q = t.value; if (t.id === 'q' && S.view !== 'dev') S.view = 'dev'; render(); }
+  if (t.id === 'q' || t.id === 'q2') { S.q = t.value; if (t.id === 'q' && S.view !== 'dev') setView('dev'); render(); }
   if (t.id === 'ddq') { S.ddq = t.value; render(); }
   if (t.id === 'rf' || t.id === 'rt') { S.rep[t.id === 'rf' ? 'from' : 'to'] = t.value; S.repData = null; S.repKey = ''; render(); }
   if (t.id === 'mtx') S.mdraft = t.value;
@@ -959,9 +1030,9 @@ const isIOS = () => /iPhone|iPad|iPod/i.test(navigator.userAgent || '') || (navi
 const standalone = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
 function installed() { if (standalone()) ls.set('inst', 1); return !!ls.get('inst', 0); }
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); instEv = e; if (S.started) { installAsk(); render(); } });
-window.addEventListener('appinstalled', () => { ls.set('inst', 1); instEv = null; const d = $('#instDlg'); if (d) d.remove(); toast('Pranshu Layek Admin is installed.'); render(); });
+window.addEventListener('appinstalled', () => { ls.set('inst', 1); instEv = null; const d = $('#instDlg'); if (d) gone(d); toast('Pranshu Layek Admin is installed.'); render(); });
 async function doInstall() {
-  if (instEv) { instEv.prompt(); const r = await instEv.userChoice.catch(() => null); instEv = null; if (r && r.outcome === 'accepted') ls.set('inst', 1); const d = $('#instDlg'); if (d) d.remove(); render(); return; }
+  if (instEv) { instEv.prompt(); const r = await instEv.userChoice.catch(() => null); instEv = null; if (r && r.outcome === 'accepted') ls.set('inst', 1); const d = $('#instDlg'); if (d) gone(d); render(); return; }
   ask('How to install', isIOS() ? 'In Safari, tap the Share button at the bottom, then choose "Add to Home Screen".' : 'In Chrome, tap the ⋮ menu at the top, then choose "Install app" or "Add to Home screen".', 'OK');
 }
 /* shown on phones only, once a day, until the app is installed */
@@ -971,7 +1042,7 @@ function installAsk() {
   if (ls.get('instAsk', '') === day()) return; ls.set('instAsk', day());
   const d = document.createElement('div'); d.id = 'instDlg'; d.className = 'dlg wn'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
   d.innerHTML = '<div><div class="brand" style="justify-content:flex-start;margin-bottom:10px"><span class="logo">PL</span>Pranshu Layek Admin</div><h3>Install on your phone</h3><p>Pranshu Layek Admin gets its own icon on your home screen and opens in one tap, without the browser.' + (instEv ? '' : '\n\nIn Safari, tap the Share button at the bottom, then choose "Add to Home Screen".') + '</p><div class="rb"><button class="b" type="button" data-i="0">Later</button>' + (instEv ? '<button class="b pri" type="button" data-i="1">Install</button>' : '<button class="b pri" type="button" data-i="0">OK</button>') + '</div></div>';
-  d.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (!b) return; if (b.dataset.i === '1') doInstall(); else d.remove(); });
+  d.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (!b) return; if (b.dataset.i === '1') doInstall(); else gone(d); });
   document.body.appendChild(d);
 }
 
@@ -985,14 +1056,15 @@ function whatsNew() {
   const seen = ls.get('seen', ''); if (seen && !newer(VER, seen)) return; ls.set('seen', VER);
   const d = document.createElement('div'); d.className = 'dlg wn'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
   d.innerHTML = '<div><h3>&#127881; What&rsquo;s new in v' + VER + '</h3><ul>' + WHATS_NEW.map((x) => '<li>' + x + '</li>').join('') + '</ul><p class="thx">&#10084;&#65039; Thank you for using this app. Made with care by <b>Pranshu Layek</b> &#10084;&#65039;</p><div class="rb"><button class="b pri" type="button">OK</button></div></div>';
-  d.querySelector('button').addEventListener('click', () => { d.remove(); setTimeout(installAsk, 400); }); document.body.appendChild(d); d.querySelector('button').focus();
+  d.querySelector('button').addEventListener('click', () => { gone(d); setTimeout(installAsk, 400); }); document.body.appendChild(d); d.querySelector('button').focus();
 }
 
 document.addEventListener('click', onClick);
 document.addEventListener('input', onInput);
 document.addEventListener('change', onInput);
 document.addEventListener('keydown', (e) => {
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); const q = $('#q'); if (q && q.offsetParent) q.focus(); else { S.view = 'dev'; render(); setTimeout(() => { const q2 = $('#q2'); if (q2) q2.focus(); }, 50); } }
+  if (e.altKey && !e.ctrlKey && e.key.toLowerCase() === 'l' && S.started && !$('#app').hidden) { e.preventDefault(); const lb = $('#top [data-a=lockapp]'); if (lb) lb.click(); return; }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); const q = $('#q'); if (q && q.offsetParent) q.focus(); else { setView('dev'); render(); setTimeout(() => { const q2 = $('#q2'); if (q2) q2.focus(); }, 50); } }
   if (e.key === 'Escape') { if (S.menu) { const m = S.menu; S.menu = ''; if (m.startsWith('dd:')) S.ddb = m.slice(3); render(); } else if (S.pop && !document.querySelector('.dlg:not(#popw)')) closePop(); else if (S.drawer && !document.querySelector('.dlg')) closeDrawer(); }
   if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && S.menu && S.menu.startsWith('dd:')) { const it = Array.from(document.querySelectorAll('.cddm .mi')); if (it.length) { e.preventDefault(); const i = it.indexOf(document.activeElement); it[(i + (e.key === 'ArrowDown' ? 1 : -1) + it.length) % it.length].focus(); } }
   if (!$('#lock').hidden && /^[0-9]$/.test(e.key) && document.activeElement && document.activeElement.id !== 'pinIn' && document.activeElement.tagName !== 'INPUT' && ['pin', 'new1', 'new2', 'al', 'alnew1', 'alnew2'].includes(L.mode) && L.pin.length < L.len) { L.pin += e.key; dots(); if (L.pin.length === L.len) pinDone(); }
